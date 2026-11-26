@@ -47,23 +47,44 @@
 
     {{-- Structured Data (JSON-LD) without unverified registration claims --}}
     @php
+        $faqEntities = [];
+        foreach (($faqs ?? []) as $faqItem) {
+            $faqEntities[] = [
+                '@type' => 'Question',
+                'name' => $faqItem['question'],
+                'acceptedAnswer' => [
+                    '@type' => 'Answer',
+                    'text' => $faqItem['answer'],
+                ],
+            ];
+        }
+
+        $graph = [
+            [
+                '@type' => 'Organization',
+                'name' => 'FlowIQ Technologies',
+                'alternateName' => 'FlowIQ',
+                'url' => config('app.url', 'https://flowiq.test'),
+                'slogan' => 'Intelligence in Motion.',
+                'description' => $seo['description'] ?? '',
+            ],
+            [
+                '@type' => 'WebSite',
+                'name' => 'FlowIQ Technologies',
+                'url' => config('app.url', 'https://flowiq.test'),
+            ],
+        ];
+
+        if (! empty($faqEntities)) {
+            $graph[] = [
+                '@type' => 'FAQPage',
+                'mainEntity' => $faqEntities,
+            ];
+        }
+
         $jsonLd = [
             '@context' => 'https://schema.org',
-            '@graph' => [
-                [
-                    '@type' => 'Organization',
-                    'name' => 'FlowIQ Technologies',
-                    'alternateName' => 'FlowIQ',
-                    'url' => config('app.url', 'https://flowiq.test'),
-                    'slogan' => 'Intelligence in Motion.',
-                    'description' => $seo['description'] ?? '',
-                ],
-                [
-                    '@type' => 'WebSite',
-                    'name' => 'FlowIQ Technologies',
-                    'url' => config('app.url', 'https://flowiq.test'),
-                ],
-            ],
+            '@graph' => $graph,
         ];
     @endphp
     <script type="application/ld+json">{!! json_encode($jsonLd, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) !!}</script>
@@ -86,9 +107,17 @@
         :solution-pillars="$solutionPillars ?? []"
     />
 
-    {{-- Main Page Landmark --}}
+    {{-- Main Page Landmark (Sections 02 through 13) --}}
     <main id="main-content" class="relative overflow-x-clip">
         @yield('content')
     </main>
+
+    {{-- Section 14: Structured Footer --}}
+    <x-layout.footer
+        :navigation="$navigation ?? []"
+        :proposed-services="$proposedServices ?? []"
+        :solution-pillars="$solutionPillars ?? []"
+        :footer="$footer ?? []"
+    />
 </body>
 </html>

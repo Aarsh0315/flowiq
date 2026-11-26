@@ -77,7 +77,7 @@
                             <div class="grid grid-cols-2 gap-2">
                                 @foreach ($proposedServices as $service)
                                     <a
-                                        href="#services-preview"
+                                        href="#services"
                                         data-architecture-focus="services"
                                         class="group flex items-start gap-3 rounded-xl p-2.5 transition-colors hover:bg-[var(--bg-chip)]"
                                     >
@@ -129,7 +129,7 @@
                             <div class="space-y-1.5">
                                 @foreach ($solutionPillars as $pillar)
                                     <a
-                                        href="#solutions-preview"
+                                        href="{{ $pillar['href'] ?? '#automation-lab' }}"
                                         data-architecture-focus="solutions"
                                         class="group flex items-start gap-3 rounded-xl p-2.5 transition-colors hover:bg-[var(--bg-chip)]"
                                     >
@@ -182,7 +182,7 @@
 
             {{-- Primary Navbar CTA --}}
             <a
-                href="#consultation-preview"
+                href="#consultation"
                 data-architecture-focus="consultation"
                 class="hidden sm:inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-xs font-semibold tracking-wide flowiq-btn-primary"
             >
@@ -243,7 +243,7 @@
                     <div id="mobile-services-list" class="hidden space-y-1 border-t border-[var(--border-subtle)] px-3 py-2.5">
                         @foreach ($proposedServices as $service)
                             <a
-                                href="#services-preview"
+                                href="#services"
                                 data-architecture-focus="services"
                                 class="flex items-center gap-2.5 rounded-lg px-2.5 py-2 text-xs font-medium text-[var(--text-secondary)] hover:bg-[var(--bg-chip)] hover:text-[var(--text-primary)]"
                             >
@@ -269,7 +269,7 @@
                     <div id="mobile-solutions-list" class="hidden space-y-1 border-t border-[var(--border-subtle)] px-3 py-2.5">
                         @foreach ($solutionPillars as $pillar)
                             <a
-                                href="#solutions-preview"
+                                href="{{ $pillar['href'] ?? '#automation-lab' }}"
                                 data-architecture-focus="solutions"
                                 class="flex items-center gap-2.5 rounded-lg px-2.5 py-2 text-xs font-medium text-[var(--text-secondary)] hover:bg-[var(--bg-chip)] hover:text-[var(--text-primary)]"
                             >
@@ -281,28 +281,28 @@
                 </div>
 
                 <a
-                    href="#industries-preview"
+                    href="#industries"
                     data-architecture-focus="industries"
                     class="rounded-xl px-3.5 py-2.5 text-sm font-medium text-[var(--text-secondary)] hover:bg-[var(--bg-chip)] hover:text-[var(--text-primary)]"
                 >
                     Industries
                 </a>
                 <a
-                    href="#about-preview"
+                    href="#about"
                     data-architecture-focus="about"
                     class="rounded-xl px-3.5 py-2.5 text-sm font-medium text-[var(--text-secondary)] hover:bg-[var(--bg-chip)] hover:text-[var(--text-primary)]"
                 >
                     About
                 </a>
                 <a
-                    href="#resources-preview"
+                    href="#demonstrations"
                     data-architecture-focus="resources"
                     class="rounded-xl px-3.5 py-2.5 text-sm font-medium text-[var(--text-secondary)] hover:bg-[var(--bg-chip)] hover:text-[var(--text-primary)]"
                 >
                     Resources
                 </a>
                 <a
-                    href="#contact-preview"
+                    href="#consultation"
                     data-architecture-focus="consultation"
                     class="rounded-xl px-3.5 py-2.5 text-sm font-medium text-[var(--text-secondary)] hover:bg-[var(--bg-chip)] hover:text-[var(--text-primary)]"
                 >
@@ -312,7 +312,7 @@
 
             <div class="border-t border-[var(--border-subtle)] pt-4">
                 <a
-                    href="#consultation-preview"
+                    href="#consultation"
                     data-architecture-focus="consultation"
                     class="flex w-full items-center justify-center gap-2 rounded-xl px-4 py-3 text-sm font-semibold flowiq-btn-primary"
                 >

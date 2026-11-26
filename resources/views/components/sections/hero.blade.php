@@ -66,7 +66,7 @@
                     class="mt-8 flex flex-col gap-3.5 sm:flex-row sm:items-center"
                 >
                     <a
-                        href="#solutions-preview"
+                        href="#services"
                         data-architecture-focus="solutions"
                         class="inline-flex items-center justify-center gap-2.5 rounded-xl px-6 py-3.5 text-sm font-semibold flowiq-btn-primary"
                     >
@@ -75,7 +75,7 @@
                     </a>
 
                     <a
-                        href="#consultation-preview"
+                        href="#consultation"
                         data-architecture-focus="consultation"
                         class="inline-flex items-center justify-center gap-2.5 rounded-xl px-6 py-3.5 text-sm font-semibold flowiq-btn-secondary"
                     >

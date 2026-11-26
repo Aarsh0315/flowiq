@@ -1,33 +1,30 @@
-import {
-    ACESFilmicToneMapping,
-    AmbientLight,
-    BufferAttribute,
-    BufferGeometry,
-    Clock,
-    Color,
-    CubicBezierCurve3,
-    DoubleSide,
-    Group,
-    IcosahedronGeometry,
-    Line,
-    LineBasicMaterial,
-    MathUtils,
-    Mesh,
-    MeshBasicMaterial,
-    MeshPhysicalMaterial,
-    OctahedronGeometry,
-    PerspectiveCamera,
-    PointLight,
-    Points,
-    PointsMaterial,
-    RingGeometry,
-    Scene,
-    SphereGeometry,
-    TorusGeometry,
-    Vector2,
-    Vector3,
-    WebGLRenderer,
-} from 'three';
+import { ACESFilmicToneMapping, DoubleSide } from 'three/src/constants.js';
+import { AmbientLight } from 'three/src/lights/AmbientLight.js';
+import { PointLight } from 'three/src/lights/PointLight.js';
+import { BufferAttribute } from 'three/src/core/BufferAttribute.js';
+import { BufferGeometry } from 'three/src/core/BufferGeometry.js';
+import { Clock } from 'three/src/core/Clock.js';
+import { Color } from 'three/src/math/Color.js';
+import { MathUtils } from 'three/src/math/MathUtils.js';
+import { Vector2 } from 'three/src/math/Vector2.js';
+import { Vector3 } from 'three/src/math/Vector3.js';
+import { CubicBezierCurve3 } from 'three/src/extras/curves/CubicBezierCurve3.js';
+import { Group } from 'three/src/objects/Group.js';
+import { Line } from 'three/src/objects/Line.js';
+import { Mesh } from 'three/src/objects/Mesh.js';
+import { Points } from 'three/src/objects/Points.js';
+import { IcosahedronGeometry } from 'three/src/geometries/IcosahedronGeometry.js';
+import { OctahedronGeometry } from 'three/src/geometries/OctahedronGeometry.js';
+import { RingGeometry } from 'three/src/geometries/RingGeometry.js';
+import { SphereGeometry } from 'three/src/geometries/SphereGeometry.js';
+import { TorusGeometry } from 'three/src/geometries/TorusGeometry.js';
+import { LineBasicMaterial } from 'three/src/materials/LineBasicMaterial.js';
+import { MeshBasicMaterial } from 'three/src/materials/MeshBasicMaterial.js';
+import { MeshPhysicalMaterial } from 'three/src/materials/MeshPhysicalMaterial.js';
+import { PointsMaterial } from 'three/src/materials/PointsMaterial.js';
+import { PerspectiveCamera } from 'three/src/cameras/PerspectiveCamera.js';
+import { Scene } from 'three/src/scenes/Scene.js';
+import { WebGLRenderer } from 'three/src/renderers/WebGLRenderer.js';
 import { getActiveTheme } from '../ui/themeToggle';
 
 /**

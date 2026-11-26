@@ -5,24 +5,27 @@ namespace App\Services\Content;
 class LandingPageContentService
 {
     /**
-     * Returns structured, database-ready landing page content for Sections 01 through 14.
-     * In Phase 4, this service will query Eloquent models with fallback to these defaults.
+     * Returns structured, database-ready landing page content.
+     * Combines simplified business-facing homepage structures with preserved detailed
+     * architectural data for future dedicated pages and Phase 4 MySQL seeders.
      */
     public function getLandingPageData(): array
     {
         return [
             'seo' => $this->getSeoMetadata(),
             'navigation' => $this->getNavigation(),
+            'primaryServices' => $this->getPrimaryServiceCategories(),
+            'proposedServices' => $this->getDetailedServiceSubcategories(),
             'solutionPillars' => $this->getSolutionPillars(),
             'ecosystem' => $this->getTechnologyEcosystem(),
-            'proposedServices' => $this->getProposedServices(),
             'automationLab' => $this->getAutomationLabConfig(),
             'industries' => $this->getIndustries(),
-            'whyFlowiq' => $this->getWhyFlowiqPrinciples(),
-            'processSteps' => $this->getProcessTimeline(),
-            'securityTrust' => $this->getSecurityAndTrust(),
-            'aboutFlowiq' => $this->getAboutFlowiq(),
             'demonstrations' => $this->getDemonstrations(),
+            'whyFlowiq' => $this->getWhyFlowiqPrinciples(),
+            'securityTrust' => $this->getSecurityAndTrust(),
+            'publicProcessSteps' => $this->getPublicProcessSteps(),
+            'processSteps' => $this->getProcessTimeline(),
+            'aboutFlowiq' => $this->getAboutFlowiq(),
             'faqs' => $this->getFaqs(),
             'consultation' => $this->getConsultationOptions(),
             'footer' => $this->getFooterData(),
@@ -33,23 +36,24 @@ class LandingPageContentService
     {
         return [
             'title' => 'FlowIQ Technologies — Intelligence in Motion | AI, Automation & Custom Software',
-            'description' => 'FlowIQ designs intelligent automation systems, AI-powered solutions and custom digital technologies that help businesses simplify operations, connect systems and scale efficiently.',
+            'description' => 'We build intelligent automation, AI solutions and custom technology that simplify operations and help businesses grow.',
             'canonical' => config('app.url', 'https://flowiq.test'),
             'og_type' => 'website',
             'site_name' => 'FlowIQ Technologies',
         ];
     }
 
+    /**
+     * Simplified 5-item primary navigation structure.
+     */
     public function getNavigation(): array
     {
         return [
-            ['label' => 'Home', 'href' => '#hero-top', 'focus' => null, 'type' => 'link'],
-            ['label' => 'Services', 'href' => '#services', 'focus' => 'services', 'type' => 'dropdown-services'],
-            ['label' => 'Solutions', 'href' => '#automation-lab', 'focus' => 'solutions', 'type' => 'dropdown-solutions'],
-            ['label' => 'Industries', 'href' => '#industries', 'focus' => 'industries', 'type' => 'link'],
-            ['label' => 'About', 'href' => '#about', 'focus' => 'about', 'type' => 'link'],
-            ['label' => 'Resources', 'href' => '#demonstrations', 'focus' => 'resources', 'type' => 'link'],
-            ['label' => 'Contact', 'href' => '#consultation', 'focus' => 'consultation', 'type' => 'link'],
+            ['label' => 'Home', 'href' => '#hero-top', 'type' => 'link'],
+            ['label' => 'Services', 'href' => '#services', 'type' => 'dropdown-services'],
+            ['label' => 'Solutions', 'href' => '#solutions', 'type' => 'dropdown-solutions'],
+            ['label' => 'About', 'href' => '#about', 'type' => 'link'],
+            ['label' => 'Contact', 'href' => '#consultation', 'type' => 'link'],
         ];
     }
 
@@ -57,383 +61,308 @@ class LandingPageContentService
     {
         return [
             [
-                'title' => 'Intelligent Operations Architecture',
-                'summary' => 'Unify disparate software stacks into a single event-driven operational fabric.',
-                'icon' => 'layers',
-                'href' => '#ecosystem',
-            ],
-            [
-                'title' => 'Vendor-Agnostic Workflow Engineering',
-                'summary' => 'Select the right orchestration engine—custom code, APIs, or workflow platforms—without lock-in.',
-                'icon' => 'sliders',
-                'href' => '#services',
-            ],
-            [
-                'title' => 'FlowIQ Automation Lab (Interactive Simulator)',
-                'summary' => 'Test an end-to-end simulated enquiry pipeline from AI classification to CRM sync.',
-                'icon' => 'sparkles',
+                'title' => 'Interactive Workflow Demo',
+                'summary' => 'See how a customer enquiry flows automatically from intake to business result.',
+                'icon' => 'play',
                 'href' => '#automation-lab',
             ],
             [
-                'title' => 'Security-First Custom Platforms',
-                'summary' => 'Bespoke Laravel applications engineered for performance, governance, and long-term scale.',
+                'title' => 'Business & Industry Solutions',
+                'summary' => 'Practical automation blueprints for operations, finance, support, and sales.',
+                'icon' => 'layers',
+                'href' => '#solutions',
+            ],
+            [
+                'title' => 'Why FlowIQ & Our Process',
+                'summary' => 'Technology-independent engineering, security-first design, and a 4-step delivery model.',
                 'icon' => 'shield-check',
-                'href' => '#security',
+                'href' => '#why-flowiq',
             ],
         ];
     }
 
     /**
-     * Section 03 — Technology Ecosystem
-     * Explicitly distinguishes verified active stack capabilities from proposed integration targets.
+     * Compact Technology Ecosystem Showcase (Preserves domain structure for Phase 4).
      */
     public function getTechnologyEcosystem(): array
     {
         return [
+            'showcase' => [
+                ['name' => 'Laravel', 'category' => 'Custom Software & APIs', 'status' => 'Core Stack'],
+                ['name' => 'PHP', 'category' => 'Backend Engineering', 'status' => 'Core Stack'],
+                ['name' => 'Python', 'category' => 'AI & Data Processing', 'status' => 'Proposed Capability'],
+                ['name' => 'OpenAI', 'category' => 'AI Reasoning & Assistants', 'status' => 'Proposed Integration'],
+                ['name' => 'Google Gemini', 'category' => 'Multimodal AI Workflows', 'status' => 'Proposed Integration'],
+                ['name' => 'n8n', 'category' => 'Workflow Orchestration', 'status' => 'Proposed Capability'],
+                ['name' => 'Make', 'category' => 'Cloud Process Automation', 'status' => 'Proposed Capability'],
+                ['name' => 'Zapier', 'category' => 'App Connectivity', 'status' => 'Proposed Capability'],
+                ['name' => 'MySQL', 'category' => 'Relational Data Architecture', 'status' => 'Core Architecture'],
+                ['name' => 'Docker', 'category' => 'Cloud & Container Infrastructure', 'status' => 'Proposed Capability'],
+                ['name' => 'Playwright', 'category' => 'Browser & Process Automation', 'status' => 'Proposed Capability'],
+            ],
             'domains' => [
                 [
                     'key' => 'backend',
                     'name' => 'Backend Development',
-                    'description' => 'Server-side application engineering, modular APIs, and domain services.',
-                    'icon' => 'code-2',
                     'status_label' => 'Verified Active Stack',
                     'is_verified' => true,
-                    'technologies' => [
-                        ['name' => 'Laravel 12', 'role' => 'Core Application Framework', 'status' => 'Verified Active'],
-                        ['name' => 'PHP 8.2+', 'role' => 'Server-Side Runtime', 'status' => 'Verified Active'],
-                        ['name' => 'Python', 'role' => 'Data & AI Microservices', 'status' => 'Proposed Capability'],
-                    ],
+                    'technologies' => ['Laravel 12', 'PHP 8.2+', 'Python'],
                 ],
                 [
                     'key' => 'ai',
                     'name' => 'Artificial Intelligence',
-                    'description' => 'Structured LLM reasoning, classification, extraction, and human-in-the-loop agents.',
-                    'icon' => 'sparkles',
-                    'status_label' => 'Proposed Integration Layer',
+                    'status_label' => 'Proposed Capabilities',
                     'is_verified' => false,
-                    'technologies' => [
-                        ['name' => 'OpenAI API', 'role' => 'Reasoning & Structured Outputs', 'status' => 'Proposed Integration'],
-                        ['name' => 'Google Gemini', 'role' => 'Multimodal & Context Processing', 'status' => 'Proposed Integration'],
-                    ],
+                    'technologies' => ['OpenAI API', 'Google Gemini'],
                 ],
                 [
                     'key' => 'workflow',
-                    'name' => 'Workflow Automation',
-                    'description' => 'Event-driven orchestration across internal microservices and third-party business tools.',
-                    'icon' => 'workflow',
-                    'status_label' => 'Proposed Integration Layer',
+                    'name' => 'Workflow & Process Automation',
+                    'status_label' => 'Proposed Capabilities',
                     'is_verified' => false,
-                    'technologies' => [
-                        ['name' => 'n8n', 'role' => 'Client-Hosted Workflow Orchestration', 'status' => 'Proposed Capability'],
-                        ['name' => 'Make', 'role' => 'Cloud Scenario Automation', 'status' => 'Proposed Capability'],
-                        ['name' => 'Zapier', 'role' => 'SaaS Trigger & Action Connectors', 'status' => 'Proposed Capability'],
-                    ],
+                    'technologies' => ['n8n', 'Make', 'Zapier', 'Playwright'],
                 ],
                 [
-                    'key' => 'api',
-                    'name' => 'API Integrations',
-                    'description' => 'Contract-first REST, webhook, and message queue bridges with idempotency and retries.',
-                    'icon' => 'network',
-                    'status_label' => 'Verified Active Stack',
+                    'key' => 'infrastructure',
+                    'name' => 'Database & Cloud Infrastructure',
+                    'status_label' => 'Core Architecture',
                     'is_verified' => true,
-                    'technologies' => [
-                        ['name' => 'REST & Webhooks', 'role' => 'Signed Event Payloads', 'status' => 'Verified Active'],
-                        ['name' => 'Axios / HTTP Client', 'role' => 'Service-to-Service Transport', 'status' => 'Verified Active'],
-                    ],
-                ],
-                [
-                    'key' => 'rpa',
-                    'name' => 'Robotic Process Automation',
-                    'description' => 'Headless browser automation and deterministic UI workflows for systems without APIs.',
-                    'icon' => 'cpu',
-                    'status_label' => 'Proposed Capability',
-                    'is_verified' => false,
-                    'technologies' => [
-                        ['name' => 'Playwright', 'role' => 'Headless Browser & UI Automation', 'status' => 'Proposed Capability'],
-                    ],
-                ],
-                [
-                    'key' => 'database',
-                    'name' => 'Database Technologies',
-                    'description' => 'Relational data modeling, transactional integrity, and structured audit trails.',
-                    'icon' => 'database',
-                    'status_label' => 'Verified Architecture',
-                    'is_verified' => true,
-                    'technologies' => [
-                        ['name' => 'MySQL', 'role' => 'Primary Relational Database (Phase 4 Target)', 'status' => 'Planned Target'],
-                        ['name' => 'SQLite', 'role' => 'Local Development & Test Engine', 'status' => 'Verified Active'],
-                    ],
-                ],
-                [
-                    'key' => 'cloud',
-                    'name' => 'Cloud Infrastructure',
-                    'description' => 'Reproducible container environments, CI/CD pipelines, and observability.',
-                    'icon' => 'cloud',
-                    'status_label' => 'Proposed Infrastructure',
-                    'is_verified' => false,
-                    'technologies' => [
-                        ['name' => 'Docker', 'role' => 'Containerized Runtime Packaging', 'status' => 'Proposed Capability'],
-                        ['name' => 'Linux Cloud VPS', 'role' => 'Production Application Hosting', 'status' => 'Proposed Capability'],
-                    ],
+                    'technologies' => ['MySQL', 'Docker'],
                 ],
             ],
         ];
     }
 
     /**
-     * Section 04 — Our Services (10 Proposed Service Categories in Bento Layout)
+     * Six Primary Business-Focused Service Categories for the Homepage.
      */
-    public function getProposedServices(): array
+    public function getPrimaryServiceCategories(): array
+    {
+        return [
+            [
+                'slug' => 'ai-solutions-and-agents',
+                'title' => 'AI Solutions and Agents',
+                'description' => 'Practical AI assistants and intelligent workflows that classify requests, summarize documents, and help your team respond faster.',
+                'icon' => 'sparkles',
+                'benefits' => [
+                    'Faster response times on customer and internal requests',
+                    'Instant answers from your company documents and policies',
+                    'Built-in review controls so your team stays in charge',
+                ],
+                'subcategories' => ['AI Agents and Intelligent Assistants'],
+                'status' => 'Proposed Service',
+            ],
+            [
+                'slug' => 'business-and-workflow-automation',
+                'title' => 'Business and Workflow Automation',
+                'description' => 'Streamline repetitive daily tasks across operations, approvals, and legacy portals so your staff can focus on high-value work.',
+                'icon' => 'workflow',
+                'benefits' => [
+                    'Eliminate manual copy-paste work between spreadsheets and tools',
+                    'Automate routine approvals, handoffs, and browser tasks',
+                    'Consistent execution with fewer human errors',
+                ],
+                'subcategories' => [
+                    'Business Process Automation',
+                    'Workflow Automation',
+                    'Robotic Process Automation',
+                ],
+                'status' => 'Proposed Service',
+            ],
+            [
+                'slug' => 'software-and-api-integrations',
+                'title' => 'Software and API Integrations',
+                'description' => 'Connect your CRM, ERP, accounting software, and internal databases so information updates automatically everywhere.',
+                'icon' => 'network',
+                'benefits' => [
+                    'One accurate source of truth across all your business apps',
+                    'Real-time synchronization when orders or records change',
+                    'Secure, reliable connections engineered for your stack',
+                ],
+                'subcategories' => ['API and Software Integrations'],
+                'status' => 'Proposed Service',
+            ],
+            [
+                'slug' => 'custom-software-development',
+                'title' => 'Custom Software Development',
+                'description' => 'Tailored web applications, client portals, and internal management systems built with Laravel when off-the-shelf software falls short.',
+                'icon' => 'code-2',
+                'benefits' => [
+                    'Software designed around the exact way your business runs',
+                    'Clean, fast, and easy-to-use interfaces for staff and clients',
+                    'Full ownership of your platform without per-seat SaaS bloat',
+                ],
+                'subcategories' => ['Custom Software Development'],
+                'status' => 'Core Capability',
+            ],
+            [
+                'slug' => 'sales-and-communication-automation',
+                'title' => 'Sales and Communication Automation',
+                'description' => 'Capture every lead, send timely WhatsApp and email updates, and keep your sales pipeline moving without manual chasing.',
+                'icon' => 'message-square',
+                'benefits' => [
+                    'Instant lead capture and routing to the right team member',
+                    'Automated appointment reminders and status updates',
+                    'Consistent follow-ups that improve conversion rates',
+                ],
+                'subcategories' => [
+                    'Marketing and Sales Automation',
+                    'WhatsApp and Communication Automation',
+                ],
+                'status' => 'Proposed Service',
+            ],
+            [
+                'slug' => 'data-and-cloud-solutions',
+                'title' => 'Data and Cloud Solutions',
+                'description' => 'Automate invoice and document processing, consolidate business reports, and keep your cloud applications running reliably.',
+                'icon' => 'cloud',
+                'benefits' => [
+                    'Extract structured data from invoices, forms, and PDFs',
+                    'Automated weekly and monthly management reporting',
+                    'Dependable cloud deployment and system monitoring',
+                ],
+                'subcategories' => [
+                    'Document and Data Automation',
+                    'Cloud and IT Automation',
+                ],
+                'status' => 'Proposed Service',
+            ],
+        ];
+    }
+
+    /**
+     * Preserved 10 Detailed Service Subcategories for future dedicated service pages & Phase 4 DB seeding.
+     */
+    public function getDetailedServiceSubcategories(): array
     {
         return [
             [
                 'id' => 'SRV-01',
                 'slug' => 'ai-agents-intelligent-assistants',
                 'title' => 'AI Agents and Intelligent Assistants',
-                'short_description' => 'Context-aware assistants and reasoning pipelines that triage requests, draft responses, and assist internal teams.',
-                'detailed_description' => 'Designed with strict validation guardrails and human-in-the-loop checkpoints so AI outputs remain accurate, auditable, and aligned with business policy.',
+                'short_description' => 'Context-aware assistants and reasoning workflows tailored to enterprise knowledge.',
                 'icon' => 'bot',
-                'bento_span' => 'lg:col-span-7',
-                'accent' => 'cyan',
                 'status' => 'Development Preview',
-                'is_verified' => false,
-                'benefits' => [
-                    'Reduce first-response triage time on high-volume enquiries',
-                    'Standardize knowledge retrieval across internal documentation',
-                    'Keep final decision authority with human operators via approval gates',
-                ],
-                'use_cases' => [
-                    'Customer enquiry classification & intent routing',
-                    'Internal SOP and policy knowledge assistant',
-                    'Automated summary generation for service tickets',
-                ],
-                'integrations' => ['OpenAI API', 'Google Gemini', 'Laravel Queues', 'Custom Webhooks'],
             ],
             [
                 'id' => 'SRV-02',
                 'slug' => 'business-process-automation',
                 'title' => 'Business Process Automation',
-                'short_description' => 'End-to-end orchestration of multi-department operations to replace manual handoffs and spreadsheet tracking.',
-                'detailed_description' => 'Maps complex operational workflows into structured state machines with clear SLAs, role-based approvals, and exception alerts.',
+                'short_description' => 'End-to-end orchestration of multi-department operations to eliminate manual bottlenecks.',
                 'icon' => 'workflow',
-                'bento_span' => 'lg:col-span-5',
-                'accent' => 'violet',
                 'status' => 'Development Preview',
-                'is_verified' => false,
-                'benefits' => [
-                    'Eliminate repetitive copy-paste tasks between departments',
-                    'Gain real-time visibility into operational bottlenecks',
-                    'Enforce consistent validation rules at every process step',
-                ],
-                'use_cases' => [
-                    'Client onboarding & document collection workflows',
-                    'Multi-stage purchase and vendor approval pipelines',
-                    'Cross-team task handoff and escalation tracking',
-                ],
-                'integrations' => ['Custom Laravel Workflows', 'n8n', 'REST APIs', 'MySQL'],
             ],
             [
                 'id' => 'SRV-03',
                 'slug' => 'workflow-automation',
                 'title' => 'Workflow Automation',
-                'short_description' => 'Event-driven pipelines connecting application triggers, data transformations, and cross-platform actions.',
-                'detailed_description' => 'Connects your everyday SaaS tools and internal databases so events in one system automatically update downstream applications.',
+                'short_description' => 'Event-driven pipelines connecting triggers, approvals, and cross-application actions.',
                 'icon' => 'git-branch',
-                'bento_span' => 'lg:col-span-4',
-                'accent' => 'cyan',
                 'status' => 'Development Preview',
-                'is_verified' => false,
-                'benefits' => [
-                    'Instant synchronization when records change across tools',
-                    'Automated error retries and dead-letter logging',
-                    'Vendor-agnostic choice of code or visual workflow engines',
-                ],
-                'use_cases' => [
-                    'Form submission to CRM and project board provisioning',
-                    'Order status change triggers and team alerts',
-                    'Scheduled data cleanup and synchronization jobs',
-                ],
-                'integrations' => ['n8n', 'Make', 'Zapier', 'Laravel Events'],
             ],
             [
                 'id' => 'SRV-04',
                 'slug' => 'robotic-process-automation',
                 'title' => 'Robotic Process Automation',
-                'short_description' => 'Deterministic browser and interface automation for legacy portals that lack modern API endpoints.',
-                'detailed_description' => 'Bridges older web portals and administrative interfaces with modern applications through scripted, monitored headless browser routines.',
+                'short_description' => 'Deterministic task automation for legacy interfaces and high-volume rule-based routines.',
                 'icon' => 'cpu',
-                'bento_span' => 'lg:col-span-4',
-                'accent' => 'violet',
                 'status' => 'Development Preview',
-                'is_verified' => false,
-                'benefits' => [
-                    'Automate data entry into legacy web portals without APIs',
-                    'Schedule recurring report downloads and data extraction',
-                    'Reduce human fatigue on repetitive form submissions',
-                ],
-                'use_cases' => [
-                    'Automated portal report extraction and archiving',
-                    'Legacy system record verification routines',
-                    'Scheduled compliance or status lookups',
-                ],
-                'integrations' => ['Playwright', 'Python', 'Scheduled Workers'],
             ],
             [
                 'id' => 'SRV-05',
                 'slug' => 'marketing-sales-automation',
                 'title' => 'Marketing and Sales Automation',
-                'short_description' => 'Intelligent lead capture, qualification, CRM synchronization, and structured follow-up sequences.',
-                'detailed_description' => 'Ensures no incoming business inquiry goes unanswered by validating lead data, scoring intent, and alerting sales teams immediately.',
+                'short_description' => 'Intelligent lead routing, CRM lifecycle synchronization, and pipeline enrichment.',
                 'icon' => 'trending-up',
-                'bento_span' => 'lg:col-span-4',
-                'accent' => 'cyan',
                 'status' => 'Development Preview',
-                'is_verified' => false,
-                'benefits' => [
-                    'Consistent lead qualification and deduplication',
-                    'Immediate assignment to the right sales representative',
-                    'Structured follow-up tracking across touchpoints',
-                ],
-                'use_cases' => [
-                    'Inbound consultation enrichment and CRM deal creation',
-                    'Automated prospect follow-up reminders',
-                    'Campaign attribution and pipeline reporting',
-                ],
-                'integrations' => ['CRM Webhooks', 'Email APIs', 'n8n / Make'],
             ],
             [
                 'id' => 'SRV-06',
                 'slug' => 'whatsapp-communication-automation',
                 'title' => 'WhatsApp and Communication Automation',
-                'short_description' => 'Structured messaging workflows, appointment reminders, and omnichannel customer notifications.',
-                'detailed_description' => 'Integrates official messaging APIs with your core business database to deliver timely transactional updates and interactive routing.',
+                'short_description' => 'Omnichannel conversational routing, automated notifications, and customer response flows.',
                 'icon' => 'message-square',
-                'bento_span' => 'lg:col-span-6',
-                'accent' => 'cyan',
                 'status' => 'Development Preview',
-                'is_verified' => false,
-                'benefits' => [
-                    'Deliver instant transactional updates on channels customers read',
-                    'Capture structured customer replies into your backend system',
-                    'Seamlessly escalate complex conversations to human agents',
-                ],
-                'use_cases' => [
-                    'Booking confirmation and schedule reminder flows',
-                    'Order dispatch and delivery status notifications',
-                    'Interactive FAQ and support ticket intake',
-                ],
-                'integrations' => ['WhatsApp Business API', 'Transactional Email', 'Webhook Routers'],
             ],
             [
                 'id' => 'SRV-07',
                 'slug' => 'document-data-automation',
                 'title' => 'Document and Data Automation',
-                'short_description' => 'Automated parsing, schema validation, and generation of invoices, contracts, and operational reports.',
-                'detailed_description' => 'Transforms unstructured PDFs, forms, and spreadsheets into validated relational records while automating templated document output.',
+                'short_description' => 'Structured data extraction, validation pipelines, and automated document generation.',
                 'icon' => 'file-spreadsheet',
-                'bento_span' => 'lg:col-span-6',
-                'accent' => 'violet',
                 'status' => 'Development Preview',
-                'is_verified' => false,
-                'benefits' => [
-                    'Eliminate manual re-keying of invoice and form fields',
-                    'Catch formatting and calculation discrepancies early',
-                    'Generate branded PDFs and proposals from verified data',
-                ],
-                'use_cases' => [
-                    'Inbound invoice extraction and anomaly flagging',
-                    'Automated proposal and contract PDF assembly',
-                    'Multi-source spreadsheet consolidation and validation',
-                ],
-                'integrations' => ['Python Data Pipelines', 'LLM Extraction', 'MySQL'],
             ],
             [
                 'id' => 'SRV-08',
                 'slug' => 'api-software-integrations',
                 'title' => 'API and Software Integrations',
-                'short_description' => 'Custom middleware and webhook bridges unifying ERPs, accounting tools, CRMs, and proprietary apps.',
-                'detailed_description' => 'Engineered with authentication security, payload schema validation, rate-limit handling, and comprehensive execution logs.',
+                'short_description' => 'Resilient REST, GraphQL, and webhook middleware unifying fragmented software ecosystems.',
                 'icon' => 'network',
-                'bento_span' => 'lg:col-span-4',
-                'accent' => 'violet',
                 'status' => 'Development Preview',
-                'is_verified' => false,
-                'benefits' => [
-                    'Eliminate data silos between core software platforms',
-                    'Protect downstream APIs with queuing and rate limiting',
-                    'Maintain clear audit logs of every cross-system sync',
-                ],
-                'use_cases' => [
-                    'Two-way CRM and accounting invoice synchronization',
-                    'E-commerce inventory and fulfillment bridge',
-                    'Custom webhook relay with HMAC signature verification',
-                ],
-                'integrations' => ['Laravel HTTP / Queues', 'REST / GraphQL', 'Webhook Bridges'],
             ],
             [
                 'id' => 'SRV-09',
                 'slug' => 'custom-software-development',
                 'title' => 'Custom Software Development',
-                'short_description' => 'Bespoke web applications, client portals, operational dashboards, and SaaS platforms built on Laravel.',
-                'detailed_description' => 'When off-the-shelf tools do not fit your operations, we architect clean, maintainable full-stack applications tailored to your exact domain.',
+                'short_description' => 'Full-stack web applications, internal portals, and proprietary SaaS platforms built on Laravel.',
                 'icon' => 'code-2',
-                'bento_span' => 'lg:col-span-4',
-                'accent' => 'cyan',
-                'status' => 'Verified Core Capability',
-                'is_verified' => true,
-                'benefits' => [
-                    'Full ownership of business logic and data architecture',
-                    'Built on Laravel and MySQL for long-term maintainability',
-                    'Responsive, accessible UI tailored to your team and customers',
-                ],
-                'use_cases' => [
-                    'Custom B2B client portals and service dashboards',
-                    'Internal operations and resource management systems',
-                    'Proprietary SaaS product engineering from MVP to scale',
-                ],
-                'integrations' => ['Laravel 12', 'PHP 8.2+', 'Tailwind CSS', 'MySQL'],
+                'status' => 'Core Capability',
             ],
             [
                 'id' => 'SRV-10',
                 'slug' => 'cloud-it-automation',
                 'title' => 'Cloud and IT Automation',
-                'short_description' => 'Automated environment provisioning, deployment workflows, backup verification, and health checks.',
-                'detailed_description' => 'Standardizes development and production environments so software updates deploy reliably with minimal manual intervention.',
+                'short_description' => 'Containerized deployments, infrastructure workflows, and automated system monitoring.',
                 'icon' => 'cloud',
-                'bento_span' => 'lg:col-span-4',
-                'accent' => 'violet',
                 'status' => 'Development Preview',
-                'is_verified' => false,
-                'benefits' => [
-                    'Repeatable, documented deployment pipelines',
-                    'Automated database backup and health monitoring alerts',
-                    'Consistent environments across development and production',
-                ],
-                'use_cases' => [
-                    'Zero-downtime Laravel deployment workflows',
-                    'Automated queue worker and service health checks',
-                    'Scheduled backup verification and alert routing',
-                ],
-                'integrations' => ['Docker', 'Git Workflows', 'Linux Server Automation'],
             ],
         ];
     }
 
     /**
-     * Section 05 — FlowIQ Automation Lab (Interactive Frontend Simulation Config)
+     * Interactive Automation Demonstration:
+     * Public-facing 4-step business flow + preserved 6-node technical simulation in Advanced View.
      */
     public function getAutomationLabConfig(): array
     {
         return [
-            'disclaimer' => 'Interactive Frontend Simulation · Uses Fictional Example Data Only · No External APIs Connected',
-            'scenarios' => [
-                'success' => [
-                    'label' => 'Standard Qualified Enquiry (Success Path)',
-                    'description' => 'Simulates a valid B2B automation enquiry flowing cleanly through all 6 pipeline stages.',
+            'disclaimer' => 'Interactive Simulation · Fictional Example Data Only',
+            'business_steps' => [
+                [
+                    'step' => 1,
+                    'title' => 'Customer Enquiry',
+                    'subtitle' => 'Request Received',
+                    'description' => 'A prospective client submits an inquiry on your website asking to automate invoice and dispatch tracking.',
+                    'outcome' => 'Captured instantly without manual inbox checking',
+                    'icon' => 'globe',
+                    'mapped_nodes' => [1],
                 ],
-                'failure' => [
-                    'label' => 'Schema Validation Guardrail (Simulated Failure State)',
-                    'description' => 'Simulates an incomplete payload halted safely at Stage 03 (Data Validation) before polluting the CRM.',
+                [
+                    'step' => 2,
+                    'title' => 'Intelligent Processing',
+                    'subtitle' => 'AI Triage & Verification',
+                    'description' => 'The system identifies the needed service, extracts key company details, and verifies that contact information is complete.',
+                    'outcome' => ' Categorized & verified in under a second',
+                    'icon' => 'sparkles',
+                    'mapped_nodes' => [2, 3],
+                ],
+                [
+                    'step' => 3,
+                    'title' => 'Automated Action',
+                    'subtitle' => 'CRM Update & Team Alert',
+                    'description' => 'A clean lead record is created in your CRM and the right specialist receives an organized summary automatically.',
+                    'outcome' => 'Zero manual copy-pasting across tools',
+                    'icon' => 'workflow',
+                    'mapped_nodes' => [4, 5],
+                ],
+                [
+                    'step' => 4,
+                    'title' => 'Business Result',
+                    'subtitle' => 'Fast Follow-up Scheduled',
+                    'description' => 'The customer receives a tailored confirmation and your team begins the conversation with full context ready.',
+                    'outcome' => 'Faster response & higher conversion confidence',
+                    'icon' => 'check-circle-2',
+                    'mapped_nodes' => [6],
                 ],
             ],
             'nodes' => [
@@ -441,10 +370,10 @@ class LandingPageContentService
                     'step' => 1,
                     'key' => 'customer_enquiry',
                     'title' => 'Customer Enquiry',
-                    'subtitle' => 'Inbound Webhook Capture',
+                    'subtitle' => 'Inbound Request Capture',
                     'icon' => 'globe',
                     'latency' => '45 ms',
-                    'summary' => 'Captures a structured consultation request from the web portal and assigns an idempotency key.',
+                    'summary' => 'Captures a consultation request from the web form and assigns a unique reference ID.',
                     'input_payload' => [
                         'source' => 'flowiq.test/consultation-preview',
                         'company' => 'Aether Logistics Pvt. Ltd. (Fictional)',
@@ -453,8 +382,6 @@ class LandingPageContentService
                     ],
                     'output_payload' => [
                         'event_id' => 'evt_sim_9042',
-                        'received_at' => '2026-11-26T10:30:00Z',
-                        'idempotency_key' => 'idem_8f3a19c2',
                         'status' => 'CAPTURED',
                     ],
                 ],
@@ -462,62 +389,56 @@ class LandingPageContentService
                     'step' => 2,
                     'key' => 'ai_processing',
                     'title' => 'AI Processing',
-                    'subtitle' => 'Intent & Category Classification',
+                    'subtitle' => 'Intent Classification',
                     'icon' => 'sparkles',
                     'latency' => '380 ms',
-                    'summary' => 'Classifies service domain, extracts structured entities, and assigns an architectural complexity tier.',
+                    'summary' => 'Identifies the primary service domain and summarizes key requirements for the team.',
                     'input_payload' => [
                         'event_id' => 'evt_sim_9042',
                         'raw_text' => 'Automate dispatch manifest extraction and ERP sync.',
                     ],
                     'output_payload' => [
-                        'primary_domain' => 'Document & Data Automation',
-                        'secondary_domain' => 'API & Software Integrations',
-                        'intent_confidence' => 0.96,
-                        'human_review_required' => false,
+                        'primary_domain' => 'Data and Cloud Solutions',
+                        'secondary_domain' => 'Software and API Integrations',
+                        'confidence' => 0.96,
                     ],
                 ],
                 [
                     'step' => 3,
                     'key' => 'data_validation',
                     'title' => 'Data Validation',
-                    'subtitle' => 'Schema & Policy Gate',
+                    'subtitle' => 'Completeness & Policy Check',
                     'icon' => 'shield-check',
                     'latency' => '28 ms',
-                    'summary' => 'Verifies required business fields, email domain formatting, and explicit privacy consent before persistence.',
+                    'summary' => 'Verifies required business contact fields and consent before updating downstream systems.',
                     'input_payload' => [
                         'contact_email' => 'arjun.mehta@aether-example.invalid',
                         'privacy_consent' => true,
-                        'schema_version' => 'v1.4',
                     ],
                     'output_payload' => [
                         'validation_passed' => true,
-                        'sanitized_fields' => ['company', 'contact', 'requirement'],
                         'policy_gate' => 'APPROVED',
                     ],
                     'failure_output_payload' => [
                         'validation_passed' => false,
                         'error_code' => 'ERR_SCHEMA_CONSENT_MISSING',
-                        'halted_reason' => 'Simulated failure: Required business domain or consent token missing. Downstream CRM write blocked.',
-                        'action_taken' => 'QUARANTINED_FOR_REVIEW',
+                        'halted_reason' => 'Simulated failure: Incomplete fields halted safely before updating CRM.',
                     ],
                 ],
                 [
                     'step' => 4,
                     'key' => 'crm_update',
                     'title' => 'CRM Update',
-                    'subtitle' => 'Relational Record Sync',
+                    'subtitle' => 'Record Synchronization',
                     'icon' => 'database',
                     'latency' => '115 ms',
-                    'summary' => 'Upserts the organization and inquiry record with tagged service associations in the central database.',
+                    'summary' => 'Creates or updates the company and inquiry record in the central database.',
                     'input_payload' => [
-                        'operation' => 'UPSERT_LEAD_RECORD',
                         'organization' => 'Aether Logistics Pvt. Ltd. (Fictional)',
-                        'tags' => ['document-automation', 'api-integration'],
+                        'tags' => ['data-automation', 'api-integration'],
                     ],
                     'output_payload' => [
                         'crm_record_id' => 'lead_sim_4410',
-                        'pipeline_stage' => 'Discovery Queue',
                         'sync_status' => 'COMMITTED',
                     ],
                 ],
@@ -525,18 +446,16 @@ class LandingPageContentService
                     'step' => 5,
                     'key' => 'notification',
                     'title' => 'Notification',
-                    'subtitle' => 'Solutions Architect Alert',
+                    'subtitle' => 'Team Briefing Alert',
                     'icon' => 'message-square',
                     'latency' => '62 ms',
-                    'summary' => 'Dispatches a structured briefing card to the assigned solutions engineering channel.',
+                    'summary' => 'Sends an organized summary to the assigned specialist.',
                     'input_payload' => [
-                        'channel' => '#solutions-architecture-alerts',
                         'lead_ref' => 'lead_sim_4410',
-                        'priority' => 'STANDARD_B2B',
+                        'assigned_team' => 'Solutions Engineering',
                     ],
                     'output_payload' => [
                         'notification_id' => 'ntf_sim_7721',
-                        'assigned_role' => 'Solutions Architect',
                         'delivery_state' => 'DISPATCHED',
                     ],
                 ],
@@ -544,18 +463,16 @@ class LandingPageContentService
                     'step' => 6,
                     'key' => 'follow_up',
                     'title' => 'Follow-up',
-                    'subtitle' => 'Discovery Briefing Scheduled',
+                    'subtitle' => 'Customer Confirmation',
                     'icon' => 'calendar',
                     'latency' => '54 ms',
-                    'summary' => 'Queues an acknowledgment with a discovery agenda tailored to the prospect’s technical requirements.',
+                    'summary' => 'Queues an instant acknowledgment and next-steps overview for the prospective client.',
                     'input_payload' => [
                         'recipient' => 'arjun.mehta@aether-example.invalid',
-                        'template' => 'discovery_architecture_brief_v2',
                     ],
                     'output_payload' => [
                         'workflow_state' => 'COMPLETED',
                         'total_pipeline_time' => '684 ms (Simulated)',
-                        'next_action' => 'Human Architect Review',
                     ],
                 ],
             ],
@@ -563,421 +480,261 @@ class LandingPageContentService
     }
 
     /**
-     * Section 06 — Industries (8 Target Sectors without unsupported compliance claims)
+     * Industries supported (Combined into Business Solutions on the homepage).
      */
     public function getIndustries(): array
     {
         return [
-            [
-                'name' => 'Real Estate',
-                'slug' => 'real-estate',
-                'icon' => 'layers',
-                'summary' => 'Centralize property inquiries, automate site-visit scheduling, and keep listing portals synchronized.',
-                'opportunities' => [
-                    'Multi-channel property inquiry capture and agent routing',
-                    'Automated site-visit confirmation and follow-up sequences',
-                    'Document checklist tracking for lease and sale agreements',
-                ],
-            ],
-            [
-                'name' => 'Healthcare',
-                'slug' => 'healthcare',
-                'icon' => 'activity',
-                'summary' => 'Streamline administrative appointment coordination, patient intake forms, and internal operational alerts.',
-                'opportunities' => [
-                    'Appointment booking confirmations and schedule reminders',
-                    'Digital intake form pre-validation for administrative teams',
-                    'Internal laboratory or department status notifications',
-                ],
-            ],
-            [
-                'name' => 'E-commerce',
-                'slug' => 'e-commerce',
-                'icon' => 'boxes',
-                'summary' => 'Connect storefronts, inventory databases, fulfillment partners, and customer order notifications.',
-                'opportunities' => [
-                    'Real-time inventory sync across storefront and warehouse',
-                    'Automated order status and return-request triage workflows',
-                    'Supplier restock alerts and purchase order drafting',
-                ],
-            ],
-            [
-                'name' => 'Education',
-                'slug' => 'education',
-                'icon' => 'globe',
-                'summary' => 'Simplify admissions inquiry handling, student onboarding workflows, and academic calendar communications.',
-                'opportunities' => [
-                    'Admissions inquiry routing and application document checklists',
-                    'Automated batch enrollment and welcome communication flows',
-                    'Attendance and administrative report consolidation',
-                ],
-            ],
-            [
-                'name' => 'Retail',
-                'slug' => 'retail',
-                'icon' => 'trending-up',
-                'summary' => 'Unify point-of-sale data, supplier invoicing, and multi-branch sales reporting.',
-                'opportunities' => [
-                    'Automated daily branch sales aggregation and dashboards',
-                    'Vendor invoice extraction and stock discrepancy alerts',
-                    'Customer feedback and loyalty inquiry routing',
-                ],
-            ],
-            [
-                'name' => 'Hospitality',
-                'slug' => 'hospitality',
-                'icon' => 'calendar',
-                'summary' => 'Coordinate guest pre-arrival communications, service requests, and internal housekeeping handoffs.',
-                'opportunities' => [
-                    'Pre-arrival check-in instructions and guest FAQ responses',
-                    'Internal maintenance and room-readiness status workflows',
-                    'Post-stay feedback collection and review routing',
-                ],
-            ],
-            [
-                'name' => 'Professional Services',
-                'slug' => 'professional-services',
-                'icon' => 'file-spreadsheet',
-                'summary' => 'Automate client onboarding, engagement letter assembly, milestone reminders, and time-to-invoice flows.',
-                'opportunities' => [
-                    'Client intake questionnaire and document collection flows',
-                    'Automated proposal and engagement document assembly',
-                    'Project milestone alerts and recurring billing preparation',
-                ],
-            ],
-            [
-                'name' => 'Small and Medium Businesses',
-                'slug' => 'small-medium-businesses',
-                'icon' => 'zap',
-                'summary' => 'Pragmatic, high-impact automations that free growing teams from repetitive manual administration.',
-                'opportunities' => [
-                    'Connect spreadsheets, email, and accounting into one flow',
-                    'Automated lead capture and instant WhatsApp/email replies',
-                    'Custom lightweight Laravel portals replacing scattered trackers',
-                ],
-            ],
+            ['name' => 'Real Estate', 'icon' => 'layers', 'use_case' => 'Lead capture, site-visit scheduling, and listing sync'],
+            ['name' => 'Healthcare', 'icon' => 'activity', 'use_case' => 'Appointment coordination, intake forms, and admin alerts'],
+            ['name' => 'E-commerce', 'icon' => 'boxes', 'use_case' => 'Order routing, inventory sync, and customer notifications'],
+            ['name' => 'Education', 'icon' => 'globe', 'use_case' => 'Admissions inquiries, student onboarding, and schedules'],
+            ['name' => 'Retail', 'icon' => 'trending-up', 'use_case' => 'Multi-branch sales reporting and supplier invoice extraction'],
+            ['name' => 'Hospitality', 'icon' => 'calendar', 'use_case' => 'Guest pre-arrival messages and service request routing'],
+            ['name' => 'Professional Services', 'icon' => 'file-spreadsheet', 'use_case' => 'Client onboarding, document collection, and billing flows'],
+            ['name' => 'Small and Medium Businesses', 'icon' => 'zap', 'use_case' => 'Connecting spreadsheets, email, CRM, and accounting'],
         ];
     }
 
     /**
-     * Section 07 — Why FlowIQ (7 Core Brand Principles, Zero Fabricated Metrics)
-     */
-    public function getWhyFlowiqPrinciples(): array
-    {
-        return [
-            [
-                'number' => '01',
-                'title' => 'Technology Independence',
-                'description' => 'We are not locked into a single automation platform. Whether your problem calls for custom Laravel code, Python services, direct APIs, or workflow tools like n8n, Make, or Zapier, we recommend the architecture that best fits your business.',
-                'icon' => 'layers',
-                'span' => 'lg:col-span-6',
-                'tag' => 'Vendor-Agnostic Philosophy',
-            ],
-            [
-                'number' => '02',
-                'title' => 'Customized Solutions',
-                'description' => 'Every business operates differently. We engineer workflows and software around your actual operational processes rather than forcing rigid, generic templates.',
-                'icon' => 'sliders',
-                'span' => 'lg:col-span-6',
-                'tag' => 'Tailored Engineering',
-            ],
-            [
-                'number' => '03',
-                'title' => 'Responsible AI',
-                'description' => 'We treat AI as a bounded reasoning component—paired with deterministic validation schemas, human-in-the-loop review gates, and clear fallback logic.',
-                'icon' => 'sparkles',
-                'span' => 'lg:col-span-4',
-                'tag' => 'Controlled Intelligence',
-            ],
-            [
-                'number' => '04',
-                'title' => 'Security-Conscious Development',
-                'description' => 'From environment-based secret management and CSRF/XSS protection to least-privilege API scopes, security is built into the foundation of every deliverable.',
-                'icon' => 'shield-check',
-                'span' => 'lg:col-span-4',
-                'tag' => 'Defense in Depth',
-            ],
-            [
-                'number' => '05',
-                'title' => 'Scalable Architecture',
-                'description' => 'Clean, modular codebases, relational data integrity, and asynchronous job queues ensure your systems grow smoothly alongside your transaction volume.',
-                'icon' => 'server',
-                'span' => 'lg:col-span-4',
-                'tag' => 'Built for Growth',
-            ],
-            [
-                'number' => '06',
-                'title' => 'Transparent Communication',
-                'description' => 'Clear technical documentation, honest feasibility assessments, and realistic milestones—with zero inflated claims or hidden platform dependencies.',
-                'icon' => 'message-square',
-                'span' => 'lg:col-span-6',
-                'tag' => 'Engineering Clarity',
-            ],
-            [
-                'number' => '07',
-                'title' => 'Reliable Support',
-                'description' => 'Structured post-deployment handover, system documentation, and ongoing maintenance options to keep your integrations resilient as third-party APIs evolve.',
-                'icon' => 'refresh-cw',
-                'span' => 'lg:col-span-6',
-                'tag' => 'Long-Term Continuity',
-            ],
-        ];
-    }
-
-    /**
-     * Section 08 — How We Work (7-Stage Delivery Timeline)
-     */
-    public function getProcessTimeline(): array
-    {
-        return [
-            [
-                'step' => '01',
-                'phase' => 'Discovery',
-                'title' => 'Operational Audit & Bottleneck Mapping',
-                'description' => 'We analyze your current manual workflows, existing software stack, data formats, and operational pain points.',
-                'deliverable' => 'Process Discovery Brief',
-                'icon' => 'terminal',
-            ],
-            [
-                'step' => '02',
-                'phase' => 'Strategy',
-                'title' => 'Technology-Independent Stack Selection',
-                'description' => 'We evaluate whether custom code, direct API integration, or a workflow engine offers the cleanest, most licensing-compliant path.',
-                'deliverable' => 'Architecture & Licensing Blueprint',
-                'icon' => 'git-branch',
-            ],
-            [
-                'step' => '03',
-                'phase' => 'Design',
-                'title' => 'Data Schema, UI & Failure-State Design',
-                'description' => 'We define database schemas, API contracts, validation gates, fallback paths, and intuitive user interfaces.',
-                'deliverable' => 'Technical Specification',
-                'icon' => 'layers',
-            ],
-            [
-                'step' => '04',
-                'phase' => 'Development',
-                'title' => 'Modular Engineering & Integration',
-                'description' => 'We build the automation pipelines, middleware APIs, AI prompts, and custom Laravel modules in version-controlled increments.',
-                'deliverable' => 'Versioned Codebase & Workflows',
-                'icon' => 'code-2',
-            ],
-            [
-                'step' => '05',
-                'phase' => 'Testing',
-                'title' => 'Validation, Edge-Case & Security QA',
-                'description' => 'We test malformed payloads, API rate limits, timeout recovery, access controls, and responsive user interfaces.',
-                'deliverable' => 'Verified QA Test Suite',
-                'icon' => 'shield-check',
-            ],
-            [
-                'step' => '06',
-                'phase' => 'Deployment',
-                'title' => 'Controlled Rollout & Cutover',
-                'description' => 'We deploy to your production environment with environment secret isolation, logging, and team walkthroughs.',
-                'deliverable' => 'Production Release & Runbook',
-                'icon' => 'cloud',
-            ],
-            [
-                'step' => '07',
-                'phase' => 'Support',
-                'title' => 'Monitoring, Iteration & Continuity',
-                'description' => 'We provide ongoing support options to adapt workflows as your business scales and external APIs update.',
-                'deliverable' => 'Ongoing Engineering Support',
-                'icon' => 'refresh-cw',
-            ],
-        ];
-    }
-
-    /**
-     * Section 09 — Security and Trust (Implemented Controls vs. Architectural Commitments)
-     */
-    public function getSecurityAndTrust(): array
-    {
-        return [
-            [
-                'title' => 'Data Privacy',
-                'icon' => 'lock',
-                'status_badge' => 'Implemented Control',
-                'is_implemented' => true,
-                'summary' => 'Strict data minimization and self-hosted assets.',
-                'details' => 'Typography and core UI assets are self-hosted locally to avoid third-party tracking requests. The Milestone 2 consultation preview form intentionally does not transmit or persist personal data until backend consent and storage workflows are activated.',
-            ],
-            [
-                'title' => 'Secure Integrations',
-                'icon' => 'network',
-                'status_badge' => 'Implemented Architecture',
-                'is_implemented' => true,
-                'summary' => 'Zero frontend API keys or exposed webhook secrets.',
-                'details' => 'All application secrets and environment configurations reside strictly in server-side .env files excluded from version control. External webhook and API dispatches are architected exclusively as backend services.',
-            ],
-            [
-                'title' => 'Access Control',
-                'icon' => 'shield-check',
-                'status_badge' => 'Implemented & Phase 6 Planned',
-                'is_implemented' => true,
-                'summary' => 'HTTPS enforcement, CSRF protection, and upcoming RBAC.',
-                'details' => 'Served over HTTPS with Laravel CSRF token protection, HTTP-only secure session cookies, and Blade XSS auto-escaping active today. Role-based administrative access control (RBAC) is scheduled for Phase 6.',
-            ],
-            [
-                'title' => 'Responsible AI',
-                'icon' => 'sparkles',
-                'status_badge' => 'Architectural Commitment',
-                'is_implemented' => false,
-                'summary' => 'Schema validation gates and human-in-the-loop review.',
-                'details' => 'When integrating AI models into client workflows, we enforce structured output validation, prompt data minimization, and deterministic fallback paths so critical business operations never rely on unverified model outputs.',
-            ],
-            [
-                'title' => 'Client Confidentiality',
-                'icon' => 'file-spreadsheet',
-                'status_badge' => 'Operational Standard',
-                'is_implemented' => false,
-                'summary' => 'Isolated environments and clear data ownership.',
-                'details' => 'Client credentials, business logic, and proprietary workflows are scoped to isolated environments. Clients retain full ownership of their data and hosted accounts.',
-            ],
-            [
-                'title' => 'Software Licensing',
-                'icon' => 'check-circle-2',
-                'status_badge' => 'Verified Inventory Active',
-                'is_implemented' => true,
-                'summary' => 'Audited third-party licenses and fair-code compliance.',
-                'details' => 'We maintain a live dependency licensing inventory (MIT, ISC, OFL-1.1, GSAP Standard License) and strictly respect fair-code commercial boundaries such as the n8n Sustainable Use License.',
-            ],
-        ];
-    }
-
-    /**
-     * Section 10 — About FlowIQ (No Fabricated Founders, Locations, or Registration Numbers)
-     */
-    public function getAboutFlowiq(): array
-    {
-        return [
-            'headline' => 'Engineering Intelligence into Everyday Operations.',
-            'lead' => 'FlowIQ Technologies is an AI, automation, and custom software company built to help Indian and international businesses eliminate repetitive manual work, connect fragmented software ecosystems, and scale with confidence.',
-            'name_meaning' => [
-                'flow' => 'Flow represents seamless workflows, connected systems, and continuous operational movement without friction.',
-                'iq' => 'IQ represents structured intelligence, contextual reasoning, and disciplined engineering problem-solving.',
-            ],
-            'mission' => 'To design reliable, technology-independent automation systems and custom software that turn complex operational bottlenecks into clear, maintainable digital workflows.',
-            'vision' => 'To grow into a trusted global technology partner delivering automation consulting, bespoke full-stack software, applied AI systems, and proprietary SaaS products.',
-            'core_values' => [
-                ['title' => 'Architectural Honesty', 'desc' => 'We recommend what works best for your system—not what locks you into a single tool.'],
-                ['title' => 'Quality Over Shortcuts', 'desc' => 'Clean Laravel and modular code, documented APIs, and tested failure recovery.'],
-                ['title' => 'Pragmatic Innovation', 'desc' => 'Applying AI and automation only where they deliver measurable operational clarity.'],
-            ],
-        ];
-    }
-
-    /**
-     * Section 11 — Projects and Demonstrations (Clearly Labelled Proposed Demonstration Blueprints)
+     * Proposed Solution Blueprints (Clearly labeled as proposed demonstrations).
      */
     public function getDemonstrations(): array
     {
         return [
             [
                 'code' => 'DEMO-01',
-                'status_label' => 'Proposed Demonstration Concept',
-                'title' => 'Intelligent Lead Management & Routing',
-                'category' => 'Sales & CRM Automation',
+                'status_label' => 'Proposed Solution Blueprint',
+                'title' => 'Intelligent Lead Management',
+                'category' => 'Sales & CRM',
                 'icon' => 'trending-up',
-                'problem' => 'Inbound enquiries arriving across web forms and email often sit in shared inboxes without structured qualification or timely assignment.',
-                'architecture' => 'Webhook intake → AI intent & service classification → Schema validation gate → Relational CRM record creation → Instant architect notification.',
-                'pipeline_steps' => ['Enquiry Capture', 'AI Triage', 'Validation Gate', 'CRM Sync', 'Team Alert'],
-                'stack' => ['Laravel', 'REST Webhooks', 'LLM Classification', 'MySQL'],
+                'problem' => 'Website and email inquiries get delayed in shared inboxes before reaching the right salesperson.',
+                'solution' => 'Automatically capture inquiries, organize requirements, update your CRM, and notify your team immediately.',
+                'outcome' => 'Faster lead response without manual data entry.',
             ],
             [
                 'code' => 'DEMO-02',
-                'status_label' => 'Proposed Demonstration Concept',
-                'title' => 'Automated Invoice & Document Processing',
-                'category' => 'Document & Data Automation',
+                'status_label' => 'Proposed Solution Blueprint',
+                'title' => 'Automated Invoice Processing',
+                'category' => 'Finance & Operations',
                 'icon' => 'file-spreadsheet',
-                'problem' => 'Finance and operations teams spend hours manually keying line items from vendor PDF invoices into accounting spreadsheets and ERP tools.',
-                'architecture' => 'Document upload queue → Structured field extraction → Mathematical total & tax cross-check → Exception quarantine or ERP draft creation.',
-                'pipeline_steps' => ['PDF Intake', 'Field Extraction', 'Math Verification', 'Human Approval', 'Accounting Sync'],
-                'stack' => ['Laravel Queues', 'Python / Extraction API', 'MySQL'],
+                'problem' => 'Staff spend hours typing vendor invoice numbers, totals, and dates into spreadsheets or accounting tools.',
+                'solution' => 'Extract key fields from incoming PDFs automatically, check totals for discrepancies, and prepare draft records for approval.',
+                'outcome' => 'Fewer data entry errors and faster month-end closing.',
             ],
             [
                 'code' => 'DEMO-03',
-                'status_label' => 'Proposed Demonstration Concept',
-                'title' => 'AI Customer Support Triage Assistant',
-                'category' => 'AI Agents & Communication',
+                'status_label' => 'Proposed Solution Blueprint',
+                'title' => 'AI Customer Support Assistant',
+                'category' => 'Customer Experience',
                 'icon' => 'bot',
-                'problem' => 'Support teams repeatedly answer recurring status and policy questions while urgent technical escalations wait in the same queue.',
-                'architecture' => 'Support ticket intake → Knowledge-base context lookup → Draft response assembly with confidence score → Agent approval or direct escalation.',
-                'pipeline_steps' => ['Ticket Ingress', 'Context Retrieval', 'Draft Generation', 'Confidence Check', 'Agent Hand-off'],
-                'stack' => ['Laravel', 'OpenAI / Gemini API', 'Webhook Router'],
+                'problem' => 'Support teams answer the same routine questions repeatedly while urgent customer issues wait in line.',
+                'solution' => 'Draft accurate answers from your approved help guides and route complex issues directly to a human specialist.',
+                'outcome' => 'Quicker answers for customers and less repetitive workload.',
             ],
             [
                 'code' => 'DEMO-04',
-                'status_label' => 'Proposed Demonstration Concept',
-                'title' => 'Multi-Source Business Reporting Automation',
-                'category' => 'Business Process & Data',
+                'status_label' => 'Proposed Solution Blueprint',
+                'title' => 'Business Reporting Automation',
+                'category' => 'Management & Analytics',
                 'icon' => 'activity',
-                'problem' => 'Weekly executive reporting requires exporting CSVs from multiple platforms, cleaning columns manually, and emailing static spreadsheets.',
-                'architecture' => 'Scheduled collector jobs → Schema normalization → Relational aggregation → Automated dashboard refresh and summary dispatch.',
-                'pipeline_steps' => ['Scheduled Fetch', 'Data Normalization', 'KPI Aggregation', 'Dashboard Update', 'Digest Dispatch'],
-                'stack' => ['Laravel Scheduler', 'REST APIs', 'MySQL'],
+                'problem' => 'Creating weekly performance reports requires downloading CSV files from multiple tools and fixing formulas by hand.',
+                'solution' => 'Collect data automatically on a schedule and deliver clean, up-to-date summaries to decision-makers.',
+                'outcome' => 'Clear operational visibility without manual spreadsheet work.',
             ],
         ];
     }
 
     /**
-     * Section 12 — Frequently Asked Questions (No Fixed Pricing or Delivery Guarantees)
+     * Why FlowIQ Principles (Concise business value + preserved 7 principles).
+     */
+    public function getWhyFlowiqPrinciples(): array
+    {
+        return [
+            [
+                'title' => 'Technology Independence',
+                'description' => 'We are not tied to one automation tool. Whether your business needs custom Laravel software, direct API integrations, or workflow platforms like n8n, Make, or Zapier, we choose what fits you best.',
+                'icon' => 'layers',
+            ],
+            [
+                'title' => 'Customized Solutions',
+                'description' => 'We design software and workflows around how your team actually works rather than forcing you into rigid templates.',
+                'icon' => 'sliders',
+            ],
+            [
+                'title' => 'Responsible AI',
+                'description' => 'We combine AI capabilities with clear validation checks and human approval steps so your business stays in control.',
+                'icon' => 'sparkles',
+            ],
+            [
+                'title' => 'Security-Conscious Development',
+                'description' => 'We protect credentials on the server, enforce encrypted connections, and build with strict access controls from day one.',
+                'icon' => 'shield-check',
+            ],
+            [
+                'title' => 'Scalable Architecture',
+                'description' => 'Modular code and structured databases ensure your systems remain fast and maintainable as your business grows.',
+                'icon' => 'server',
+            ],
+            [
+                'title' => 'Transparent Communication & Reliable Support',
+                'description' => 'Clear documentation, realistic project milestones, and dependable post-launch support to keep your systems running smoothly.',
+                'icon' => 'refresh-cw',
+            ],
+        ];
+    }
+
+    /**
+     * Security & Trust summary points integrated into Why FlowIQ.
+     */
+    public function getSecurityAndTrust(): array
+    {
+        return [
+            [
+                'title' => 'Data Privacy & Protection',
+                'status' => 'Implemented Control',
+                'description' => 'Self-hosted typography, HTTPS encryption, and zero unauthorized data collection.',
+            ],
+            [
+                'title' => 'Server-Side Secret Isolation',
+                'status' => 'Implemented Control',
+                'description' => 'API keys and integration credentials never appear in browser code.',
+            ],
+            [
+                'title' => 'Audited Software Licensing',
+                'status' => 'Verified Inventory',
+                'description' => 'Full compliance with open-source and fair-code licenses, including n8n commercial terms.',
+            ],
+            [
+                'title' => 'Client Confidentiality & Governance',
+                'status' => 'Operational Standard',
+                'description' => 'Isolated environments where clients retain ownership of their systems and data.',
+            ],
+        ];
+    }
+
+    /**
+     * Simplified 4-Step Public Process for the Homepage.
+     */
+    public function getPublicProcessSteps(): array
+    {
+        return [
+            [
+                'step' => '01',
+                'title' => 'Discover',
+                'description' => 'We review your current workflows, existing software tools, and biggest operational bottlenecks.',
+                'icon' => 'terminal',
+            ],
+            [
+                'step' => '02',
+                'title' => 'Design',
+                'description' => 'We map a clear, technology-independent blueprint selecting the right mix of automation, AI, or custom code.',
+                'icon' => 'layers',
+            ],
+            [
+                'step' => '03',
+                'title' => 'Build',
+                'description' => 'We develop, connect, and thoroughly test your solution in structured milestones with zero disruption to daily work.',
+                'icon' => 'code-2',
+            ],
+            [
+                'step' => '04',
+                'title' => 'Optimize',
+                'description' => 'We launch your system, train your team, and refine performance as your business continues to grow.',
+                'icon' => 'trending-up',
+            ],
+        ];
+    }
+
+    /**
+     * Preserved 7-Stage Internal Delivery Process for Phase 4 DB architecture & dedicated process page.
+     */
+    public function getProcessTimeline(): array
+    {
+        return [
+            ['step' => '01', 'phase' => 'Discovery', 'title' => 'Operational Audit'],
+            ['step' => '02', 'phase' => 'Strategy', 'title' => 'Stack Selection'],
+            ['step' => '03', 'phase' => 'Design', 'title' => 'Architecture & UI Design'],
+            ['step' => '04', 'phase' => 'Development', 'title' => 'Modular Engineering'],
+            ['step' => '05', 'phase' => 'Testing', 'title' => 'Validation & Security QA'],
+            ['step' => '06', 'phase' => 'Deployment', 'title' => 'Controlled Rollout'],
+            ['step' => '07', 'phase' => 'Support', 'title' => 'Monitoring & Continuity'],
+        ];
+    }
+
+    /**
+     * Concise About FlowIQ Section.
+     */
+    public function getAboutFlowiq(): array
+    {
+        return [
+            'headline' => 'Technology That Moves With Your Business.',
+            'lead' => 'FlowIQ Technologies helps Indian and international businesses reduce repetitive manual work, connect everyday applications, and scale through intelligent automation and custom software.',
+            'name_meaning' => [
+                'flow' => 'Flow stands for seamless workflows, connected systems, and continuous progress across your operations.',
+                'iq' => 'IQ stands for practical intelligence, thoughtful reasoning, and smart engineering problem-solving.',
+            ],
+            'mission' => 'To replace disconnected manual processes with dependable, easy-to-use digital systems tailored to how real businesses operate.',
+            'vision' => 'To be a trusted long-term technology partner delivering automation consulting, custom software development, applied AI solutions, and proprietary SaaS products.',
+        ];
+    }
+
+    /**
+     * Clean, Concise Frequently Asked Questions.
      */
     public function getFaqs(): array
     {
         return [
             [
                 'id' => 'faq-what-is-automation',
-                'category' => 'Fundamentals',
-                'question' => 'What is business automation and how does FlowIQ approach it?',
-                'answer' => 'Business automation uses software, APIs, workflow engines, and rule-based or AI-assisted logic to execute repetitive operational tasks automatically. FlowIQ approaches automation from a software architecture perspective—designing reliable data flows between your applications with validation checks, error handling, and audit visibility.',
+                'question' => 'What is business automation and how can it help my company?',
+                'answer' => 'Business automation connects your software apps and uses smart rules or AI to handle repetitive tasks—like data entry, lead routing, invoice processing, and status updates—so your team saves time and avoids manual errors.',
             ],
             [
                 'id' => 'faq-services-provided',
-                'category' => 'Services',
-                'question' => 'What services does FlowIQ Technologies provide?',
-                'answer' => 'Our architecture supports end-to-end automation and software capabilities including custom Laravel software development, API and software integrations, business process and workflow automation, AI agents and assistants, document and data automation, communication workflows, RPA, and cloud/IT automation. Each engagement is scoped to your verified technical requirements.',
+                'question' => 'What services does FlowIQ provide?',
+                'answer' => 'We design and build AI solutions and assistants, business and workflow automation, software and API integrations, custom web applications (built on Laravel), sales and communication automation, and data and cloud solutions.',
             ],
             [
                 'id' => 'faq-technologies-used',
-                'category' => 'Technology Selection',
-                'question' => 'Which technologies does FlowIQ use—are you exclusively an n8n agency?',
-                'answer' => 'No. FlowIQ is strictly technology-independent. While we can design workflows using platforms such as n8n (respecting its Sustainable Use License for client-hosted deployments), Make, or Zapier when appropriate, we are full-stack software engineers first—building custom solutions with Laravel, PHP, Python, MySQL, REST APIs, and modern AI models based on what best fits your architecture.',
+                'question' => 'Which technologies does FlowIQ use?',
+                'answer' => 'FlowIQ is technology-independent. Depending on your needs, we build with Laravel, PHP, Python, MySQL, and direct APIs, or configure workflow platforms like n8n, Make, Zapier, and modern AI models such as OpenAI and Google Gemini.',
             ],
             [
                 'id' => 'faq-automation-cost',
-                'category' => 'Pricing',
-                'question' => 'How much does a custom automation or software solution cost?',
-                'answer' => 'Because every organization has different systems, integration complexity, security requirements, and volume needs, we do not offer one-size-fits-all fixed pricing packages. Following an initial discovery consultation and technical audit, we provide a transparent, itemized proposal aligned with your specific scope.',
+                'question' => 'How much does a custom solution cost?',
+                'answer' => 'Every project is scoped to the systems you use and the complexity of your workflows. After a short discovery conversation, we provide a clear proposal outlining the recommended approach and investment before any work begins.',
             ],
             [
                 'id' => 'faq-implementation-time',
-                'category' => 'Implementation',
-                'question' => 'How long does implementation typically take?',
-                'answer' => 'Implementation timelines depend on the number of external systems involved, API readiness, data cleanliness, and custom UI requirements. A focused two-system workflow integration takes significantly less time than a multi-module custom web application. We break projects into clear, testable milestones during the strategy phase rather than making generic timeline guarantees.',
+                'question' => 'How long does implementation take?',
+                'answer' => 'A focused workflow connecting two applications can be built much faster than a full custom web platform. We break every project into clear milestones during our Design phase so you always know what to expect.',
             ],
             [
                 'id' => 'faq-customer-data',
-                'category' => 'Data Privacy & Security',
-                'question' => 'How is our business and customer data handled?',
-                'answer' => 'We follow security-conscious engineering practices including environment-isolated credentials, least-privilege API tokens, encrypted transport (HTTPS), and strict input validation. When third-party AI or automation tools are part of a proposed solution, we review data flow boundaries with you upfront so you remain in control of where your data resides.',
+                'question' => 'How is our business data protected?',
+                'answer' => 'We follow strict security practices: encrypted connections, server-side credential protection, and least-privilege access. You maintain full ownership and control over your data and connected accounts.',
             ],
             [
                 'id' => 'faq-ongoing-support',
-                'category' => 'Support',
-                'question' => 'Is documentation and ongoing support available after deployment?',
-                'answer' => 'Yes. Every project includes technical handover documentation covering workflow architecture and environment configuration. We also offer structured post-deployment support and maintenance arrangements to keep your integrations running smoothly as your business evolves or external APIs change.',
+                'question' => 'Do you provide documentation and ongoing support?',
+                'answer' => 'Yes. Every delivery includes clear documentation and handover guidance, with optional ongoing support to keep your integrations and software running smoothly as your business grows.',
             ],
         ];
     }
 
-    /**
-     * Section 13 — Consultation Form Preview Options
-     */
     public function getConsultationOptions(): array
     {
         return [
+            'services' => [
+                'AI Solutions and Agents',
+                'Business and Workflow Automation',
+                'Software and API Integrations',
+                'Custom Software Development',
+                'Sales and Communication Automation',
+                'Data and Cloud Solutions',
+                'Not sure yet — need architectural guidance',
+            ],
             'industries' => [
                 'Real Estate',
                 'Healthcare',
@@ -987,42 +744,26 @@ class LandingPageContentService
                 'Hospitality',
                 'Professional Services',
                 'Small and Medium Business (SMB)',
-                'Technology / SaaS',
                 'Other Industry',
             ],
-            'services' => [
-                'AI Agents & Intelligent Assistants',
-                'Business Process Automation',
-                'Workflow Automation',
-                'Robotic Process Automation (RPA)',
-                'Marketing & Sales Automation',
-                'WhatsApp & Communication Automation',
-                'Document & Data Automation',
-                'API & Software Integrations',
-                'Custom Software Development (Laravel)',
-                'Cloud & IT Automation',
-            ],
             'budget_ranges' => [
-                'Exploring Feasibility / To Be Scoped',
-                'Focused Workflow Pilot',
-                'Multi-System Integration Project',
-                'Custom Software / Platform Build',
+                'Exploring feasibility / need guidance',
+                'Focused workflow automation project',
+                'Multi-system integration',
+                'Custom web application / platform',
             ],
         ];
     }
 
-    /**
-     * Section 14 — Footer Structure (Zero Broken Links, Zero Fake Contact/Social Details)
-     */
     public function getFooterData(): array
     {
         return [
             'legal_links' => [
-                ['label' => 'Privacy Policy', 'status' => 'Draft in Review', 'href' => '#security'],
-                ['label' => 'Terms of Service', 'status' => 'Draft in Review', 'href' => '#security'],
-                ['label' => 'Cookie Policy', 'status' => 'Draft in Review', 'href' => '#security'],
-                ['label' => 'Software Licensing', 'status' => 'Verified Inventory', 'href' => '#security'],
-                ['label' => 'Security & Data Privacy', 'status' => 'Active Controls', 'href' => '#security'],
+                ['label' => 'Privacy Policy', 'href' => '#why-flowiq'],
+                ['label' => 'Terms of Service', 'href' => '#why-flowiq'],
+                ['label' => 'Cookie Policy', 'href' => '#why-flowiq'],
+                ['label' => 'Software Licensing', 'href' => '#why-flowiq'],
+                ['label' => 'Security & Data Privacy', 'href' => '#why-flowiq'],
             ],
         ];
     }

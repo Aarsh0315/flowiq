@@ -1,40 +1,31 @@
-import { ACESFilmicToneMapping, DoubleSide } from 'three/src/constants.js';
+import { ACESFilmicToneMapping } from 'three/src/constants.js';
 import { AmbientLight } from 'three/src/lights/AmbientLight.js';
+import { DirectionalLight } from 'three/src/lights/DirectionalLight.js';
 import { PointLight } from 'three/src/lights/PointLight.js';
-import { BufferAttribute } from 'three/src/core/BufferAttribute.js';
-import { BufferGeometry } from 'three/src/core/BufferGeometry.js';
 import { Clock } from 'three/src/core/Clock.js';
-import { Color } from 'three/src/math/Color.js';
 import { MathUtils } from 'three/src/math/MathUtils.js';
 import { Vector2 } from 'three/src/math/Vector2.js';
 import { Vector3 } from 'three/src/math/Vector3.js';
-import { CubicBezierCurve3 } from 'three/src/extras/curves/CubicBezierCurve3.js';
+import { CatmullRomCurve3 } from 'three/src/extras/curves/CatmullRomCurve3.js';
 import { Group } from 'three/src/objects/Group.js';
-import { Line } from 'three/src/objects/Line.js';
 import { Mesh } from 'three/src/objects/Mesh.js';
-import { Points } from 'three/src/objects/Points.js';
-import { IcosahedronGeometry } from 'three/src/geometries/IcosahedronGeometry.js';
-import { OctahedronGeometry } from 'three/src/geometries/OctahedronGeometry.js';
-import { RingGeometry } from 'three/src/geometries/RingGeometry.js';
 import { SphereGeometry } from 'three/src/geometries/SphereGeometry.js';
-import { TorusGeometry } from 'three/src/geometries/TorusGeometry.js';
-import { LineBasicMaterial } from 'three/src/materials/LineBasicMaterial.js';
+import { TubeGeometry } from 'three/src/geometries/TubeGeometry.js';
 import { MeshBasicMaterial } from 'three/src/materials/MeshBasicMaterial.js';
 import { MeshPhysicalMaterial } from 'three/src/materials/MeshPhysicalMaterial.js';
-import { PointsMaterial } from 'three/src/materials/PointsMaterial.js';
 import { PerspectiveCamera } from 'three/src/cameras/PerspectiveCamera.js';
 import { Scene } from 'three/src/scenes/Scene.js';
 import { WebGLRenderer } from 'three/src/renderers/WebGLRenderer.js';
 import { getActiveTheme } from '../ui/themeToggle';
 
 /**
- * FlowIQ "Intelligence in Motion" Interactive 3D Hero Engine.
+ * FlowIQ "Intelligence in Motion" Sculptural 3D Ribbon & Connected Flow Engine.
  *
- * Uses explicit named Three.js ESM imports for maximum Rollup tree-shaking.
- * Visualizes a 3-tier cognitive automation topology:
- *   Tier 1 (Left/Ingress)  : Enterprise Signals & Connected Systems
- *   Tier 2 (Center/Core)   : FlowIQ Cognitive Reasoning & AI Hub
- *   Tier 3 (Right/Output)  : Automated Execution & Business Scale
+ * Designed for a clean, modern enterprise aesthetic:
+ *   - Smooth flowing 3D ribbons (TubeGeometry along harmonic Catmull-Rom curves)
+ *   - Soft glass-like connected nodes gliding smoothly along the curves
+ *   - Refined corporate blue palette (#2563EB, #3B82F6, #60A5FA) that adapts to Light and Dark themes
+ *   - Subtle cursor parallax and off-screen IntersectionObserver pausing
  */
 export class HeroFlowScene {
     constructor(container, options = {}) {
@@ -42,11 +33,9 @@ export class HeroFlowScene {
         this.canvas = container.querySelector('[data-hero-canvas]');
         this.fallbackEl = container.querySelector('[data-hero-fallback]');
         this.statusBadgeEl = document.querySelector('[data-webgl-status-label]');
-        this.motionToggleBtn = document.querySelector('[data-hero-motion-toggle]');
 
         this.prefersReducedMotion = Boolean(options.prefersReducedMotion);
         this.isRunning = false;
-        this.isPausedByUser = false;
         this.isInViewport = true;
         this.animationFrameId = null;
 
@@ -55,9 +44,9 @@ export class HeroFlowScene {
         this.clock = new Clock();
         this.elapsed = 0;
 
-        this.nodes = [];
-        this.conduits = [];
-        this.packets = [];
+        this.ribbons = [];
+        this.gliders = [];
+        this.anchorNodes = [];
 
         this.handleResize = this.onResize.bind(this);
         this.handlePointerMove = this.onPointerMove.bind(this);
@@ -85,7 +74,7 @@ export class HeroFlowScene {
         }
 
         const width = this.container.clientWidth || 640;
-        const height = this.container.clientHeight || 520;
+        const height = this.container.clientHeight || 460;
         const maxPixelRatio = width < 768 ? 1.5 : 1.75;
 
         this.renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, maxPixelRatio));
@@ -93,21 +82,19 @@ export class HeroFlowScene {
         this.canvas.style.width = '100%';
         this.canvas.style.height = '100%';
         this.renderer.toneMapping = ACESFilmicToneMapping;
-        this.renderer.toneMappingExposure = 1.15;
+        this.renderer.toneMappingExposure = 1.1;
 
         this.scene = new Scene();
 
-        this.camera = new PerspectiveCamera(42, width / height, 0.1, 100);
-        this.camera.position.set(0, 0.2, 13.8);
+        this.camera = new PerspectiveCamera(38, width / height, 0.1, 100);
+        this.camera.position.set(0, 0.1, 12.2);
 
         this.rootGroup = new Group();
         this.scene.add(this.rootGroup);
 
         this.setupLights();
-        this.buildCoreHub();
-        this.buildTopologyNodes(width < 768);
-        this.buildConduitsAndPackets(width < 768);
-        this.buildAmbientParticleField(width < 768);
+        this.buildFlowingRibbons();
+        this.buildAnchorNodes();
 
         this.applyThemePalette(getActiveTheme());
         this.bindEvents();
@@ -119,346 +106,200 @@ export class HeroFlowScene {
         this.canvas.classList.add('opacity-100');
 
         if (this.statusBadgeEl) {
-            this.statusBadgeEl.textContent = this.prefersReducedMotion
-                ? '3D Topology · Static Frame'
-                : 'Live 3D Telemetry · 60 FPS';
+            this.statusBadgeEl.textContent = 'Live 3D Flow Visual Active';
         }
 
-        this.renderSingleFrame(0.65);
+        this.renderSingleFrame(0.5);
 
         if (!this.prefersReducedMotion) {
             this.start();
-        } else {
-            this.isPausedByUser = true;
-            this.syncMotionToggleUI();
         }
 
         return true;
     }
 
     setupLights() {
-        this.ambientLight = new AmbientLight(0xffffff, 1.3);
+        this.ambientLight = new AmbientLight(0xffffff, 1.8);
         this.scene.add(this.ambientLight);
 
-        this.cyanLight = new PointLight(0x22d3ee, 14, 24, 1.6);
-        this.cyanLight.position.set(-4.5, 3.2, 5.0);
-        this.scene.add(this.cyanLight);
+        this.dirLight = new DirectionalLight(0xffffff, 2.2);
+        this.dirLight.position.set(4, 6, 7);
+        this.scene.add(this.dirLight);
 
-        this.violetLight = new PointLight(0x818cf8, 14, 24, 1.6);
-        this.violetLight.position.set(4.8, -2.5, 4.5);
-        this.scene.add(this.violetLight);
+        this.blueLight = new PointLight(0x2563eb, 12, 22, 1.4);
+        this.blueLight.position.set(-3.5, 2.5, 4.5);
+        this.scene.add(this.blueLight);
 
-        this.coreLight = new PointLight(0x38bdf8, 10, 12, 1.5);
-        this.coreLight.position.set(0, 0, 2.2);
-        this.scene.add(this.coreLight);
+        this.skyLight = new PointLight(0x60a5fa, 10, 22, 1.4);
+        this.skyLight.position.set(3.8, -2.2, 4.2);
+        this.scene.add(this.skyLight);
     }
 
-    buildCoreHub() {
-        this.coreGroup = new Group();
-        this.rootGroup.add(this.coreGroup);
-
-        const coreGeo = new IcosahedronGeometry(1.18, 1);
-        this.coreMat = new MeshPhysicalMaterial({
-            color: 0x111827,
-            emissive: 0x22d3ee,
-            emissiveIntensity: 0.38,
-            metalness: 0.75,
-            roughness: 0.22,
-            clearcoat: 0.9,
-            wireframe: false,
-            flatShading: true,
-        });
-        this.coreMesh = new Mesh(coreGeo, this.coreMat);
-        this.coreGroup.add(this.coreMesh);
-
-        const cageGeo = new IcosahedronGeometry(1.52, 1);
-        this.cageMat = new MeshBasicMaterial({
-            color: 0x22d3ee,
-            wireframe: true,
-            transparent: true,
-            opacity: 0.32,
-        });
-        this.cageMesh = new Mesh(cageGeo, this.cageMat);
-        this.coreGroup.add(this.cageMesh);
-
-        const ringGeo1 = new TorusGeometry(2.15, 0.016, 12, 96);
-        const ringGeo2 = new TorusGeometry(2.65, 0.014, 12, 96);
-
-        this.ringMat1 = new MeshBasicMaterial({
-            color: 0x22d3ee,
-            transparent: true,
-            opacity: 0.42,
-        });
-        this.ringMat2 = new MeshBasicMaterial({
-            color: 0x818cf8,
-            transparent: true,
-            opacity: 0.34,
-        });
-
-        this.ring1 = new Mesh(ringGeo1, this.ringMat1);
-        this.ring1.rotation.set(Math.PI * 0.32, Math.PI * 0.12, 0);
-
-        this.ring2 = new Mesh(ringGeo2, this.ringMat2);
-        this.ring2.rotation.set(-Math.PI * 0.28, -Math.PI * 0.22, Math.PI * 0.15);
-
-        this.coreGroup.add(this.ring1, this.ring2);
-    }
-
-    buildTopologyNodes(isCompact) {
-        this.nodesGroup = new Group();
-        this.rootGroup.add(this.nodesGroup);
-
-        const layout = [
-            { pos: [-4.6, 2.1, -0.4], tier: 'ingress', size: 0.28, phase: 0.2 },
-            { pos: [-5.1, 0.2, 0.5], tier: 'ingress', size: 0.32, phase: 1.1 },
-            { pos: [-4.3, -1.9, -0.2], tier: 'ingress', size: 0.27, phase: 2.3 },
-            { pos: [-3.0, 2.7, 0.6], tier: 'ingress', size: 0.22, phase: 3.0 },
-            { pos: [-3.1, -2.6, 0.4], tier: 'ingress', size: 0.22, phase: 4.2 },
-
-            { pos: [-2.1, 1.35, 1.1], tier: 'cognitive', size: 0.34, phase: 0.8 },
-            { pos: [-2.0, -1.25, 0.9], tier: 'cognitive', size: 0.33, phase: 1.9 },
-            { pos: [0.0, 2.85, -0.4], tier: 'cognitive', size: 0.30, phase: 2.7 },
-            { pos: [0.0, -2.8, -0.3], tier: 'cognitive', size: 0.30, phase: 3.6 },
-            { pos: [2.1, 1.3, 1.0], tier: 'cognitive', size: 0.34, phase: 4.5 },
-            { pos: [2.0, -1.3, 0.85], tier: 'cognitive', size: 0.33, phase: 5.1 },
-
-            { pos: [4.5, 2.0, -0.3], tier: 'output', size: 0.30, phase: 0.5 },
-            { pos: [5.1, 0.0, 0.6], tier: 'output', size: 0.35, phase: 1.7 },
-            { pos: [4.4, -2.0, -0.2], tier: 'output', size: 0.29, phase: 2.9 },
-            { pos: [3.2, 2.65, 0.5], tier: 'output', size: 0.23, phase: 3.9 },
-            { pos: [3.2, -2.55, 0.4], tier: 'output', size: 0.23, phase: 4.8 },
+    buildFlowingRibbons() {
+        const ribbonConfigs = [
+            {
+                points: [
+                    [-5.2, -0.9, -0.6],
+                    [-2.4, 1.45, 0.7],
+                    [0.2, -0.35, 1.1],
+                    [2.6, 1.25, 0.3],
+                    [5.2, 0.3, -0.5],
+                ],
+                radius: 0.095,
+                color: 0x2563eb,
+                gliderCount: 3,
+                speed: 0.14,
+            },
+            {
+                points: [
+                    [-5.0, 1.2, -0.4],
+                    [-2.1, -1.15, 0.5],
+                    [0.4, 0.95, 0.8],
+                    [2.8, -0.95, 0.5],
+                    [5.1, -0.2, -0.4],
+                ],
+                radius: 0.075,
+                color: 0x3b82f6,
+                gliderCount: 2,
+                speed: 0.11,
+            },
+            {
+                points: [
+                    [-4.8, 0.15, -1.1],
+                    [-1.8, 0.35, -0.3],
+                    [0.0, -1.35, 0.4],
+                    [2.2, 0.25, 0.9],
+                    [4.9, 1.1, -0.7],
+                ],
+                radius: 0.055,
+                color: 0x60a5fa,
+                gliderCount: 2,
+                speed: 0.17,
+            },
         ];
 
-        const activeLayout = isCompact ? layout.filter((_, idx) => idx % 4 !== 3) : layout;
+        const gliderGeo = new SphereGeometry(0.18, 24, 24);
 
-        const nodeGeo = new OctahedronGeometry(1, 1);
-        const haloGeo = new RingGeometry(1.35, 1.55, 24);
+        ribbonConfigs.forEach((cfg, idx) => {
+            const vectors = cfg.points.map((p) => new Vector3(p[0], p[1], p[2]));
+            const curve = new CatmullRomCurve3(vectors);
+            const tubeGeo = new TubeGeometry(curve, 84, cfg.radius, 16, false);
 
-        activeLayout.forEach((item, index) => {
-            const isCyan = item.tier !== 'cognitive';
-            const mat = new MeshPhysicalMaterial({
-                color: isCyan ? 0x22d3ee : 0x818cf8,
-                emissive: isCyan ? 0x22d3ee : 0x818cf8,
-                emissiveIntensity: 0.55,
-                roughness: 0.25,
-                metalness: 0.6,
+            const tubeMat = new MeshPhysicalMaterial({
+                color: cfg.color,
+                roughness: 0.22,
+                metalness: 0.15,
+                clearcoat: 0.85,
+                clearcoatRoughness: 0.15,
+                transparent: true,
+                opacity: idx === 0 ? 0.92 : 0.76,
             });
 
-            const mesh = new Mesh(nodeGeo, mat);
-            mesh.scale.setScalar(item.size);
-            mesh.position.set(item.pos[0], item.pos[1], item.pos[2]);
+            const mesh = new Mesh(tubeGeo, tubeMat);
+            this.rootGroup.add(mesh);
+            this.ribbons.push({ mesh, mat: tubeMat, curve, baseColor: cfg.color, idx });
 
+            for (let g = 0; g < cfg.gliderCount; g++) {
+                const gliderMat = new MeshPhysicalMaterial({
+                    color: 0xffffff,
+                    emissive: cfg.color,
+                    emissiveIntensity: 0.55,
+                    roughness: 0.15,
+                    metalness: 0.1,
+                    clearcoat: 1.0,
+                });
+                const gliderMesh = new Mesh(gliderGeo, gliderMat);
+                const progress = (idx * 0.23 + g / cfg.gliderCount) % 1;
+                gliderMesh.position.copy(curve.getPointAt(progress));
+
+                this.rootGroup.add(gliderMesh);
+                this.gliders.push({
+                    mesh: gliderMesh,
+                    mat: gliderMat,
+                    curve,
+                    progress,
+                    speed: cfg.speed * (0.9 + g * 0.12),
+                });
+            }
+        });
+    }
+
+    buildAnchorNodes() {
+        const nodePositions = [
+            { pos: [-2.2, 1.15, 0.7], size: 0.34, primary: true, phase: 0.4 },
+            { pos: [0.25, 0.3, 1.05], size: 0.46, primary: true, phase: 1.5 },
+            { pos: [2.5, 0.85, 0.5], size: 0.36, primary: false, phase: 2.6 },
+            { pos: [-1.7, -0.95, 0.5], size: 0.28, primary: false, phase: 3.4 },
+            { pos: [2.1, -0.8, 0.6], size: 0.30, primary: true, phase: 4.2 },
+        ];
+
+        const sphereGeo = new SphereGeometry(1, 28, 28);
+
+        nodePositions.forEach((n) => {
+            const mat = new MeshPhysicalMaterial({
+                color: n.primary ? 0x2563eb : 0x60a5fa,
+                roughness: 0.18,
+                metalness: 0.12,
+                clearcoat: 0.95,
+                clearcoatRoughness: 0.1,
+            });
+
+            const mesh = new Mesh(sphereGeo, mat);
+            mesh.scale.setScalar(n.size);
+            mesh.position.set(n.pos[0], n.pos[1], n.pos[2]);
+
+            // Subtle outer ring halo
+            const haloGeo = new SphereGeometry(1.32, 20, 20);
             const haloMat = new MeshBasicMaterial({
-                color: isCyan ? 0x22d3ee : 0x818cf8,
+                color: n.primary ? 0x2563eb : 0x60a5fa,
                 transparent: true,
-                opacity: 0.38,
-                side: DoubleSide,
+                opacity: 0.14,
             });
             const halo = new Mesh(haloGeo, haloMat);
             mesh.add(halo);
 
-            this.nodesGroup.add(mesh);
-            this.nodes.push({
-                id: index,
+            this.rootGroup.add(mesh);
+            this.anchorNodes.push({
                 mesh,
-                halo,
                 mat,
                 haloMat,
-                tier: item.tier,
-                basePos: new Vector3(item.pos[0], item.pos[1], item.pos[2]),
-                baseScale: item.size,
-                phase: item.phase,
+                basePos: new Vector3(n.pos[0], n.pos[1], n.pos[2]),
+                baseScale: n.size,
+                primary: n.primary,
+                phase: n.phase,
             });
         });
-    }
-
-    buildConduitsAndPackets(isCompact) {
-        this.conduitsGroup = new Group();
-        this.packetsGroup = new Group();
-        this.rootGroup.add(this.conduitsGroup, this.packetsGroup);
-
-        const coreOrigin = new Vector3(0, 0, 0);
-        const ingressNodes = this.nodes.filter((n) => n.tier === 'ingress');
-        const cognitiveNodes = this.nodes.filter((n) => n.tier === 'cognitive');
-        const outputNodes = this.nodes.filter((n) => n.tier === 'output');
-
-        const pairs = [];
-
-        ingressNodes.forEach((ing, i) => {
-            const target = cognitiveNodes[i % cognitiveNodes.length];
-            if (target) {
-                pairs.push({ from: ing.basePos, to: target.basePos, color: 0x22d3ee, speed: 0.34 });
-            }
-        });
-
-        cognitiveNodes.forEach((cog, i) => {
-            const isLeft = cog.basePos.x <= 0;
-            pairs.push({
-                from: isLeft ? cog.basePos : coreOrigin,
-                to: isLeft ? coreOrigin : cog.basePos,
-                color: i % 2 === 0 ? 0x22d3ee : 0x818cf8,
-                speed: 0.42,
-            });
-        });
-
-        outputNodes.forEach((out, i) => {
-            const source = cognitiveNodes[(i + 2) % cognitiveNodes.length];
-            if (source) {
-                pairs.push({ from: source.basePos, to: out.basePos, color: 0x818cf8, speed: 0.38 });
-            }
-        });
-
-        for (let i = 0; i < cognitiveNodes.length - 1; i++) {
-            pairs.push({
-                from: cognitiveNodes[i].basePos,
-                to: cognitiveNodes[i + 1].basePos,
-                color: 0x22d3ee,
-                speed: 0.26,
-            });
-        }
-
-        const packetGeo = new SphereGeometry(0.085, 10, 10);
-
-        pairs.forEach((pair, idx) => {
-            const mid = new Vector3().addVectors(pair.from, pair.to).multiplyScalar(0.5);
-            mid.y += idx % 2 === 0 ? 0.55 : -0.55;
-            mid.z += 0.45;
-
-            const curve = new CubicBezierCurve3(
-                pair.from.clone(),
-                pair.from.clone().lerp(mid, 0.65),
-                pair.to.clone().lerp(mid, 0.65),
-                pair.to.clone()
-            );
-
-            const points = curve.getPoints(36);
-            const lineGeo = new BufferGeometry().setFromPoints(points);
-            const lineMat = new LineBasicMaterial({
-                color: pair.color,
-                transparent: true,
-                opacity: 0.26,
-            });
-
-            const line = new Line(lineGeo, lineMat);
-            this.conduitsGroup.add(line);
-            this.conduits.push({ line, lineMat, curve, baseColor: pair.color });
-
-            const packetsPerConduit = isCompact ? 1 : 2;
-            for (let p = 0; p < packetsPerConduit; p++) {
-                const packetMat = new MeshBasicMaterial({
-                    color: p % 2 === 0 ? 0x22d3ee : 0x818cf8,
-                    transparent: true,
-                    opacity: 0.95,
-                });
-                const packetMesh = new Mesh(packetGeo, packetMat);
-                const progress = (idx * 0.17 + p * 0.5) % 1;
-                const pos = curve.getPointAt(progress);
-                packetMesh.position.copy(pos);
-
-                this.packetsGroup.add(packetMesh);
-                this.packets.push({
-                    mesh: packetMesh,
-                    mat: packetMat,
-                    curve,
-                    progress,
-                    speed: pair.speed * (0.85 + (idx % 3) * 0.12),
-                });
-            }
-        });
-    }
-
-    buildAmbientParticleField(isCompact) {
-        const count = isCompact ? 70 : 140;
-        const positions = new Float32Array(count * 3);
-        const colors = new Float32Array(count * 3);
-
-        const colorCyan = new Color(0x22d3ee);
-        const colorViolet = new Color(0x818cf8);
-
-        for (let i = 0; i < count; i++) {
-            positions[i * 3] = (Math.random() - 0.5) * 14.5;
-            positions[i * 3 + 1] = (Math.random() - 0.5) * 8.5;
-            positions[i * 3 + 2] = (Math.random() - 0.5) * 5.0 - 1.0;
-
-            const c = i % 2 === 0 ? colorCyan : colorViolet;
-            colors[i * 3] = c.r;
-            colors[i * 3 + 1] = c.g;
-            colors[i * 3 + 2] = c.b;
-        }
-
-        const particleGeo = new BufferGeometry();
-        particleGeo.setAttribute('position', new BufferAttribute(positions, 3));
-        particleGeo.setAttribute('color', new BufferAttribute(colors, 3));
-
-        this.particleMat = new PointsMaterial({
-            size: 0.065,
-            vertexColors: true,
-            transparent: true,
-            opacity: 0.55,
-            sizeAttenuation: true,
-        });
-
-        this.particleSystem = new Points(particleGeo, this.particleMat);
-        this.rootGroup.add(this.particleSystem);
     }
 
     applyThemePalette(theme) {
-        const isLight = theme === 'light';
+        const isDark = theme === 'dark';
 
-        if (this.coreMat) {
-            this.coreMat.color.setHex(isLight ? 0x0f172a : 0x111827);
-            this.coreMat.emissive.setHex(isLight ? 0x0891b2 : 0x22d3ee);
-            this.coreMat.emissiveIntensity = isLight ? 0.65 : 0.42;
-        }
-
-        if (this.cageMat) {
-            this.cageMat.color.setHex(isLight ? 0x0e7490 : 0x22d3ee);
-            this.cageMat.opacity = isLight ? 0.72 : 0.36;
-        }
-
-        if (this.ringMat1 && this.ringMat2) {
-            this.ringMat1.color.setHex(isLight ? 0x0e7490 : 0x22d3ee);
-            this.ringMat1.opacity = isLight ? 0.75 : 0.45;
-            this.ringMat2.color.setHex(isLight ? 0x4338ca : 0x818cf8);
-            this.ringMat2.opacity = isLight ? 0.68 : 0.38;
-        }
-
-        this.conduits.forEach((c, idx) => {
-            c.lineMat.color.setHex(
-                idx % 2 === 0
-                    ? isLight ? 0x0e7490 : 0x22d3ee
-                    : isLight ? 0x4338ca : 0x818cf8
-            );
-            c.lineMat.opacity = isLight ? 0.62 : 0.32;
+        this.ribbons.forEach((r) => {
+            if (r.idx === 0) {
+                r.mat.color.setHex(isDark ? 0x3b82f6 : 0x2563eb);
+            } else if (r.idx === 1) {
+                r.mat.color.setHex(isDark ? 0x60a5fa : 0x3b82f6);
+            } else {
+                r.mat.color.setHex(isDark ? 0x93c5fd : 0x60a5fa);
+            }
         });
 
-        this.nodes.forEach((n) => {
-            const isCyan = n.tier !== 'cognitive';
-            const hex = isCyan
-                ? isLight ? 0x0e7490 : 0x22d3ee
-                : isLight ? 0x4338ca : 0x818cf8;
+        this.anchorNodes.forEach((n) => {
+            const hex = n.primary
+                ? isDark ? 0x3b82f6 : 0x2563eb
+                : isDark ? 0x60a5fa : 0x3b82f6;
             n.mat.color.setHex(hex);
-            n.mat.emissive.setHex(hex);
-            n.mat.emissiveIntensity = isLight ? 0.75 : 0.55;
             n.haloMat.color.setHex(hex);
-            n.haloMat.opacity = isLight ? 0.72 : 0.42;
+            n.haloMat.opacity = isDark ? 0.22 : 0.14;
         });
 
-        this.packets.forEach((p, idx) => {
-            p.mat.color.setHex(
-                idx % 2 === 0
-                    ? isLight ? 0x0891b2 : 0x22d3ee
-                    : isLight ? 0x4338ca : 0x818cf8
-            );
+        this.gliders.forEach((g) => {
+            g.mat.color.setHex(isDark ? 0xf8fafc : 0xffffff);
+            g.mat.emissive.setHex(isDark ? 0x60a5fa : 0x2563eb);
         });
-
-        if (this.particleMat) {
-            this.particleMat.opacity = isLight ? 0.82 : 0.58;
-            this.particleMat.size = isLight ? 0.085 : 0.068;
-        }
 
         if (!this.isRunning) {
-            this.renderSingleFrame(this.elapsed || 0.65);
+            this.renderSingleFrame(this.elapsed || 0.5);
         }
     }
 
@@ -482,43 +323,10 @@ export class HeroFlowScene {
             );
             this.observer.observe(this.container);
         }
-
-        if (this.motionToggleBtn) {
-            this.motionToggleBtn.addEventListener('click', () => {
-                this.isPausedByUser = !this.isPausedByUser;
-                this.syncMotionToggleUI();
-                this.evaluateRunState();
-            });
-        }
-    }
-
-    syncMotionToggleUI() {
-        if (!this.motionToggleBtn) {
-            return;
-        }
-
-        this.motionToggleBtn.setAttribute('aria-pressed', String(this.isPausedByUser));
-        this.motionToggleBtn.setAttribute(
-            'aria-label',
-            this.isPausedByUser ? 'Resume 3D workflow animation' : 'Pause 3D workflow animation'
-        );
-
-        const label = this.motionToggleBtn.querySelector('[data-motion-label]');
-        if (label) {
-            label.textContent = this.isPausedByUser ? 'Resume Motion' : 'Pause Motion';
-        }
-
-        if (this.statusBadgeEl) {
-            this.statusBadgeEl.textContent = this.isPausedByUser
-                ? '3D Topology · Motion Paused'
-                : 'Live 3D Telemetry · Active';
-        }
     }
 
     onPointerMove(event) {
-        if (this.prefersReducedMotion || this.isPausedByUser) {
-            return;
-        }
+        if (this.prefersReducedMotion) return;
         const rect = this.container.getBoundingClientRect();
         const x = ((event.clientX - rect.left) / rect.width) * 2 - 1;
         const y = -((event.clientY - rect.top) / rect.height) * 2 + 1;
@@ -543,29 +351,22 @@ export class HeroFlowScene {
     }
 
     onResize() {
-        if (!this.renderer || !this.camera || !this.container) {
-            return;
-        }
+        if (!this.renderer || !this.camera || !this.container) return;
         const width = this.container.clientWidth || 640;
-        const height = this.container.clientHeight || 520;
+        const height = this.container.clientHeight || 460;
 
         this.camera.aspect = width / height;
-        this.camera.position.z = width < 640 ? 16.2 : width < 1024 ? 14.8 : 13.8;
+        this.camera.position.z = width < 640 ? 14.2 : 12.2;
         this.camera.updateProjectionMatrix();
 
         this.renderer.setSize(width, height, false);
         if (!this.isRunning) {
-            this.renderSingleFrame(this.elapsed || 0.65);
+            this.renderSingleFrame(this.elapsed || 0.5);
         }
     }
 
     evaluateRunState() {
-        const shouldRun =
-            !this.prefersReducedMotion &&
-            !this.isPausedByUser &&
-            this.isInViewport &&
-            !document.hidden;
-
+        const shouldRun = !this.prefersReducedMotion && this.isInViewport && !document.hidden;
         if (shouldRun && !this.isRunning) {
             this.start();
         } else if (!shouldRun && this.isRunning) {
@@ -574,9 +375,7 @@ export class HeroFlowScene {
     }
 
     start() {
-        if (this.isRunning) {
-            return;
-        }
+        if (this.isRunning) return;
         this.isRunning = true;
         this.clock.getDelta();
         this.animationFrameId = window.requestAnimationFrame(this.animate);
@@ -599,83 +398,39 @@ export class HeroFlowScene {
 
     updateScene(delta) {
         this.elapsed += delta;
-        this.pointer.lerp(this.targetPointer, 0.06);
+        this.pointer.lerp(this.targetPointer, 0.05);
 
         if (this.rootGroup) {
-            this.rootGroup.rotation.y = this.pointer.x * 0.22 + Math.sin(this.elapsed * 0.25) * 0.06;
-            this.rootGroup.rotation.x = -this.pointer.y * 0.14 + Math.cos(this.elapsed * 0.2) * 0.04;
+            this.rootGroup.rotation.y = this.pointer.x * 0.16 + Math.sin(this.elapsed * 0.35) * 0.05;
+            this.rootGroup.rotation.x = -this.pointer.y * 0.10 + Math.cos(this.elapsed * 0.28) * 0.03;
         }
 
-        if (this.coreMesh && this.cageMesh) {
-            this.coreMesh.rotation.y += delta * 0.35;
-            this.coreMesh.rotation.x += delta * 0.18;
-            this.cageMesh.rotation.y -= delta * 0.24;
-            this.cageMesh.rotation.z += delta * 0.15;
-        }
-
-        if (this.ring1 && this.ring2) {
-            this.ring1.rotation.z += delta * 0.42;
-            this.ring2.rotation.z -= delta * 0.32;
-        }
-
-        const pointerWorldX = this.pointer.x * 5.2;
-        const pointerWorldY = this.pointer.y * 3.2;
-
-        this.nodes.forEach((node) => {
-            const floatOffset = Math.sin(this.elapsed * 1.4 + node.phase) * 0.11;
-            node.mesh.position.y = node.basePos.y + floatOffset;
-            node.mesh.rotation.y += delta * 0.6;
-
-            const dx = node.mesh.position.x - pointerWorldX;
-            const dy = node.mesh.position.y - pointerWorldY;
-            const distSq = dx * dx + dy * dy;
-            const proximityBoost = Math.max(0, 1 - distSq / 9.0);
-
-            const pulseScale =
-                node.baseScale *
-                (1 + Math.sin(this.elapsed * 2.1 + node.phase) * 0.07 + proximityBoost * 0.24);
-            node.mesh.scale.setScalar(pulseScale);
-
-            node.halo.lookAt(this.camera.position);
+        this.anchorNodes.forEach((node) => {
+            node.mesh.position.y = node.basePos.y + Math.sin(this.elapsed * 1.2 + node.phase) * 0.12;
+            const scale = node.baseScale * (1 + Math.sin(this.elapsed * 1.6 + node.phase) * 0.05);
+            node.mesh.scale.setScalar(scale);
         });
 
-        this.packets.forEach((packet) => {
-            packet.progress = (packet.progress + delta * packet.speed) % 1;
-            const point = packet.curve.getPointAt(packet.progress);
-            packet.mesh.position.copy(point);
-
-            const midBoost = Math.sin(packet.progress * Math.PI);
-            packet.mesh.scale.setScalar(0.85 + midBoost * 0.45);
+        this.gliders.forEach((glider) => {
+            glider.progress = (glider.progress + delta * glider.speed) % 1;
+            const pos = glider.curve.getPointAt(glider.progress);
+            glider.mesh.position.copy(pos);
         });
-
-        if (this.particleSystem) {
-            this.particleSystem.rotation.y = this.elapsed * 0.03;
-        }
     }
 
     renderLoop() {
-        if (!this.isRunning) {
-            return;
-        }
-
+        if (!this.isRunning) return;
         const delta = Math.min(this.clock.getDelta(), 0.05);
         this.renderSingleFrame(delta);
         this.animationFrameId = window.requestAnimationFrame(this.animate);
     }
 
-    activateFallback(reason = 'fallback') {
+    activateFallback() {
         this.stop();
-        if (this.canvas) {
-            this.canvas.classList.add('hidden');
-        }
+        if (this.canvas) this.canvas.classList.add('hidden');
         if (this.fallbackEl) {
             this.fallbackEl.classList.remove('hidden');
-        }
-        if (this.statusBadgeEl) {
-            this.statusBadgeEl.textContent =
-                reason === 'reduced-motion'
-                    ? 'Static Architecture Schematic · Reduced Motion'
-                    : 'Vector Topology Schematic · WebGL Fallback';
+            this.fallbackEl.classList.add('flex');
         }
     }
 }

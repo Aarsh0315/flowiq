@@ -1,10 +1,10 @@
 const STORAGE_KEY = 'flowiq-theme';
-const DARK_THEME = 'dark';
 const LIGHT_THEME = 'light';
+const DARK_THEME = 'dark';
 
 /**
- * Resolves the active theme ('dark' by default per FlowIQ brand identity,
- * unless the user explicitly persisted 'light' or 'dark').
+ * Resolves the active theme.
+ * Light theme (#FFFFFF / #F8FAFC) is the default unless the user explicitly persisted 'dark'.
  */
 export function getActiveTheme() {
     const htmlTheme = document.documentElement.getAttribute('data-theme');
@@ -18,18 +18,18 @@ export function getActiveTheme() {
             return stored;
         }
     } catch {
-        // Ignore storage errors in restricted environments
+        // Ignore storage errors
     }
 
-    return DARK_THEME;
+    return LIGHT_THEME;
 }
 
 /**
- * Applies the selected theme to <html>, updates all toggle buttons' ARIA states,
- * persists to localStorage, and dispatches a custom event for Three.js / canvas listeners.
+ * Applies the selected theme to <html>, updates toggle button ARIA states,
+ * persists to localStorage, and notifies the Three.js hero scene.
  */
 export function applyTheme(theme, persist = true) {
-    const normalized = theme === LIGHT_THEME ? LIGHT_THEME : DARK_THEME;
+    const normalized = theme === DARK_THEME ? DARK_THEME : LIGHT_THEME;
     const root = document.documentElement;
 
     root.setAttribute('data-theme', normalized);
@@ -46,11 +46,11 @@ export function applyTheme(theme, persist = true) {
 
     const toggles = document.querySelectorAll('[data-theme-toggle]');
     toggles.forEach((btn) => {
-        const isLight = normalized === LIGHT_THEME;
-        btn.setAttribute('aria-pressed', String(isLight));
+        const isDark = normalized === DARK_THEME;
+        btn.setAttribute('aria-pressed', String(isDark));
         btn.setAttribute(
             'aria-label',
-            isLight ? 'Switch to dark theme' : 'Switch to light theme'
+            isDark ? 'Switch to light theme' : 'Switch to dark theme'
         );
 
         const darkIcon = btn.querySelector('[data-theme-icon="dark"]');
@@ -58,13 +58,13 @@ export function applyTheme(theme, persist = true) {
         const labelEl = btn.querySelector('[data-theme-label]');
 
         if (darkIcon && lightIcon) {
-            // In dark theme, show Sun icon to switch to light; in light theme, show Moon icon to switch to dark
-            darkIcon.classList.toggle('hidden', !isLight);
-            lightIcon.classList.toggle('hidden', isLight);
+            // Show Moon icon when in Light mode (to switch to Dark), Sun icon when in Dark mode
+            darkIcon.classList.toggle('hidden', isDark);
+            lightIcon.classList.toggle('hidden', !isDark);
         }
 
         if (labelEl) {
-            labelEl.textContent = isLight ? 'Light' : 'Dark';
+            labelEl.textContent = isDark ? 'Dark' : 'Light';
         }
     });
 
@@ -85,7 +85,7 @@ export function initThemeToggle() {
     const toggles = document.querySelectorAll('[data-theme-toggle]');
     toggles.forEach((btn) => {
         btn.addEventListener('click', () => {
-            const nextTheme = getActiveTheme() === DARK_THEME ? LIGHT_THEME : DARK_THEME;
+            const nextTheme = getActiveTheme() === LIGHT_THEME ? DARK_THEME : LIGHT_THEME;
             applyTheme(nextTheme, true);
         });
     });

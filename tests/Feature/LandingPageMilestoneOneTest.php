@@ -14,23 +14,34 @@ class LandingPageMilestoneOneTest extends TestCase
         $response->assertSee('FlowIQ Technologies', false);
         $response->assertSee('Intelligence in', false);
         $response->assertSee('Motion.', false);
-        $response->assertSee('Transform Your Business with Intelligent Automation.', false);
         $response->assertSee(
-            'FlowIQ designs intelligent automation systems, AI-powered solutions and custom digital technologies that help businesses simplify operations, connect systems and scale efficiently.',
+            'We build intelligent automation, AI solutions and custom technology that simplify operations and help businesses grow.',
             false
         );
-        $response->assertSee('Explore Our Solutions', false);
-        $response->assertSee('Book a Consultation', false);
+        $response->assertSee('Explore Solutions', false);
+        $response->assertSee("Let's Talk", false);
     }
 
-    public function test_navigation_and_all_ten_proposed_services_render_with_preview_badge(): void
+    public function test_primary_and_detailed_service_categories_are_present(): void
     {
         $response = $this->get('/');
 
         $response->assertStatus(200);
-        $response->assertSee('Development Preview', false);
 
-        $expectedServices = [
+        $primaryCategories = [
+            'AI Solutions and Agents',
+            'Business and Workflow Automation',
+            'Software and API Integrations',
+            'Custom Software Development',
+            'Sales and Communication Automation',
+            'Data and Cloud Solutions',
+        ];
+
+        foreach ($primaryCategories as $category) {
+            $response->assertSee($category, false);
+        }
+
+        $detailedServices = [
             'AI Agents and Intelligent Assistants',
             'Business Process Automation',
             'Workflow Automation',
@@ -43,7 +54,7 @@ class LandingPageMilestoneOneTest extends TestCase
             'Cloud and IT Automation',
         ];
 
-        foreach ($expectedServices as $serviceTitle) {
+        foreach ($detailedServices as $serviceTitle) {
             $response->assertSee($serviceTitle, false);
         }
     }
@@ -67,13 +78,13 @@ class LandingPageMilestoneOneTest extends TestCase
         }
     }
 
-    public function test_seo_metadata_theme_boot_and_webgl_fallback_are_present(): void
+    public function test_seo_metadata_light_default_theme_and_webgl_fallback_are_present(): void
     {
         $response = $this->get('/');
 
         $response->assertStatus(200);
         $response->assertSee('application/ld+json', false);
-        $response->assertSee('data-theme="dark"', false);
+        $response->assertSee('data-theme="light"', false);
         $response->assertSee('data-theme-toggle', false);
         $response->assertSee('data-hero-canvas', false);
         $response->assertSee('data-hero-fallback', false);

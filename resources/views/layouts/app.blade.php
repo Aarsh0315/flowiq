@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<html lang="{{ str_replace('_', '-', app()->getLocale()) }}" data-theme="dark" class="dark">
+<html lang="{{ str_replace('_', '-', app()->getLocale()) }}" data-theme="light" class="light">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
 
-    {{-- Synchronous Theme Initialization to Prevent Theme Flash (FOUC) --}}
+    {{-- Synchronous Theme Initialization (Light Default + Persistent User Preference) --}}
     <script>
         (function () {
             try {
@@ -14,7 +14,7 @@
                 var saved = localStorage.getItem('flowiq-theme');
                 var theme = (queryTheme === 'light' || queryTheme === 'dark')
                     ? queryTheme
-                    : ((saved === 'light' || saved === 'dark') ? saved : 'dark');
+                    : ((saved === 'light' || saved === 'dark') ? saved : 'light');
                 if (queryTheme === 'light' || queryTheme === 'dark') {
                     localStorage.setItem('flowiq-theme', theme);
                 }
@@ -23,13 +23,13 @@
                 root.classList.toggle('dark', theme === 'dark');
                 root.classList.toggle('light', theme === 'light');
             } catch (e) {
-                document.documentElement.setAttribute('data-theme', 'dark');
+                document.documentElement.setAttribute('data-theme', 'light');
             }
         })();
     </script>
 
     <title>{{ $seo['title'] ?? 'FlowIQ Technologies — Intelligence in Motion.' }}</title>
-    <meta name="description" content="{{ $seo['description'] ?? 'FlowIQ designs intelligent automation systems, AI-powered solutions and custom digital technologies.' }}">
+    <meta name="description" content="{{ $seo['description'] ?? 'We build intelligent automation, AI solutions and custom technology that simplify operations and help businesses grow.' }}">
     <meta name="robots" content="index, follow">
     <link rel="canonical" href="{{ $seo['canonical'] ?? url()->current() }}">
 
@@ -45,7 +45,7 @@
     <meta name="twitter:title" content="{{ $seo['title'] ?? 'FlowIQ Technologies — Intelligence in Motion.' }}">
     <meta name="twitter:description" content="{{ $seo['description'] ?? '' }}">
 
-    {{-- Structured Data (JSON-LD) without unverified registration claims --}}
+    {{-- Structured Data (JSON-LD) --}}
     @php
         $faqEntities = [];
         foreach (($faqs ?? []) as $faqItem) {
@@ -91,7 +91,7 @@
 
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
-<body id="hero-top" class="antialiased selection:bg-[#22D3EE]/25 selection:text-[#22D3EE]">
+<body id="hero-top" class="antialiased selection:bg-[#2563EB]/15 selection:text-[#2563EB]">
     {{-- Keyboard Accessibility Skip Link --}}
     <a
         href="#main-content"
@@ -100,23 +100,22 @@
         Skip to main content
     </a>
 
-    {{-- Section 01: Sticky Responsive Navigation Bar --}}
+    {{-- Clean Sticky Navigation Bar --}}
     <x-layout.navbar
         :navigation="$navigation ?? []"
-        :proposed-services="$proposedServices ?? []"
+        :primary-services="$primaryServices ?? []"
         :solution-pillars="$solutionPillars ?? []"
     />
 
-    {{-- Main Page Landmark (Sections 02 through 13) --}}
+    {{-- Main Page Content --}}
     <main id="main-content" class="relative overflow-x-clip">
         @yield('content')
     </main>
 
-    {{-- Section 14: Structured Footer --}}
+    {{-- Minimal Enterprise Footer --}}
     <x-layout.footer
         :navigation="$navigation ?? []"
-        :proposed-services="$proposedServices ?? []"
-        :solution-pillars="$solutionPillars ?? []"
+        :primary-services="$primaryServices ?? []"
         :footer="$footer ?? []"
     />
 </body>

@@ -1,15 +1,9 @@
 /**
- * Section 05 — FlowIQ Automation Lab Interactive Frontend Simulator.
+ * FlowIQ Interactive Workflow Demonstration Engine.
  *
- * Simulates a 6-stage automation pipeline:
- *   01 Customer Enquiry -> 02 AI Processing -> 03 Data Validation -> 04 CRM Update -> 05 Notification -> 06 Follow-up
- *
- * Supports:
- *   - Standard Success Flow (all 6 stages complete)
- *   - Simulated Validation Failure State (halted at Stage 03 Data Validation)
- *   - Interactive node selection & keyboard navigation (ArrowLeft / ArrowRight / Home / End)
- *   - Step-by-step execution status, progress bar, live log stream, and simulated JSON input/output inspector
- *   - Respects prefers-reduced-motion
+ * Drives both:
+ *   1. The public-facing 4-step business workflow (Customer Enquiry -> Intelligent Processing -> Automated Action -> Business Result)
+ *   2. The expandable 6-node Advanced Technical View (including simulated failure guardrail & JSON payloads)
  */
 export function initAutomationLab() {
     const labRoot = document.querySelector('[data-automation-lab]');
@@ -28,6 +22,7 @@ export function initAutomationLab() {
     const nodes = Array.isArray(config.nodes) ? config.nodes : [];
     if (nodes.length === 0) return;
 
+    const businessCards = Array.from(labRoot.querySelectorAll('[data-lab-business-step]'));
     const nodeButtons = Array.from(labRoot.querySelectorAll('[data-lab-node]'));
     const scenarioButtons = Array.from(labRoot.querySelectorAll('[data-lab-scenario]'));
     const startBtn = labRoot.querySelector('[data-lab-start]');
@@ -46,7 +41,7 @@ export function initAutomationLab() {
     const outputJsonEl = labRoot.querySelector('[data-lab-output-json]');
     const outputBadgeEl = labRoot.querySelector('[data-lab-output-badge]');
 
-    let activeScenario = 'success'; // 'success' | 'failure'
+    let activeScenario = 'success';
     let selectedStep = 1;
     let isSimulating = false;
     let timers = [];
@@ -56,14 +51,52 @@ export function initAutomationLab() {
         timers = [];
     };
 
-    const appendLog = (message, tone = 'default') => {
+    // Maps technical 6-node step (1..6) to public 4-step business stage (1..4)
+    const mapTechnicalToBusinessStep = (techStep) => {
+        if (techStep <= 1) return 1;
+        if (techStep <= 3) return 2;
+        if (techStep <= 5) return 3;
+        return 4;
+    };
+
+    const updateBusinessCards = (activeBusStep, completedUpTo = 0, haltedAtBusStep = null) => {
+        businessCards.forEach((card) => {
+            const stepNum = Number(card.getAttribute('data-lab-business-step'));
+            const badge = labRoot.querySelector(`[data-lab-business-badge="${stepNum}"]`);
+            const isCurrent = stepNum === activeBusStep;
+            const isCompleted = stepNum <= completedUpTo;
+            const isHalted = haltedAtBusStep !== null && stepNum === haltedAtBusStep;
+
+            card.className = 'flex flex-col justify-between rounded-2xl border p-5 transition-all duration-200 ';
+            if (isHalted) {
+                card.className += 'border-rose-500 bg-rose-500/5';
+            } else if (isCurrent) {
+                card.className += 'border-[var(--accent-primary)] bg-[var(--bg-badge)]/40';
+            } else {
+                card.className += 'border-[var(--border-subtle)] bg-[var(--bg-elevated)]';
+            }
+
+            if (badge) {
+                if (isHalted) {
+                    badge.textContent = 'Halted';
+                    badge.className = 'rounded-full bg-rose-500/15 px-2.5 py-0.5 text-xs font-semibold text-rose-600 dark:text-rose-400';
+                } else if (isCompleted) {
+                    badge.textContent = 'Completed';
+                    badge.className = 'rounded-full bg-emerald-500/15 px-2.5 py-0.5 text-xs font-semibold text-emerald-600 dark:text-emerald-400';
+                } else if (isCurrent) {
+                    badge.textContent = isSimulating ? 'Active' : 'Ready';
+                    badge.className = 'rounded-full bg-[var(--bg-badge)] px-2.5 py-0.5 text-xs font-semibold text-[var(--accent-primary)]';
+                } else {
+                    badge.textContent = `Step ${stepNum}`;
+                    badge.className = 'rounded-full bg-[var(--bg-subtle)] px-2.5 py-0.5 text-xs font-medium text-[var(--text-secondary)]';
+                }
+            }
+        });
+    };
+
+    const appendLog = (message) => {
         if (!logListEl) return;
         const li = document.createElement('li');
-        if (tone === 'cyan') li.className = 'text-[var(--accent-cyan)]';
-        else if (tone === 'emerald') li.className = 'text-emerald-400';
-        else if (tone === 'amber') li.className = 'text-amber-300 font-semibold';
-        else if (tone === 'rose') li.className = 'text-rose-400 font-semibold';
-
         li.textContent = message;
         logListEl.appendChild(li);
         logListEl.scrollTop = logListEl.scrollHeight;
@@ -71,22 +104,19 @@ export function initAutomationLab() {
 
     const setNodeBadgeState = (stepNum, stateLabel, stateTone = 'idle') => {
         const badge = labRoot.querySelector(`[data-lab-node-badge="${stepNum}"]`);
-        const btn = labRoot.querySelector(`[data-lab-node="${stepNum}"]`);
-        if (!badge || !btn) return;
+        if (!badge) return;
 
         badge.textContent = stateLabel;
-        badge.className = 'rounded-md border px-1.5 py-0.5 font-mono text-[10px] ';
+        badge.className = 'rounded px-1.5 py-0.5 text-[11px] font-semibold ';
 
         if (stateTone === 'verified') {
-            badge.className += 'border-emerald-500/40 bg-emerald-500/15 text-emerald-400';
-        } else if (stateTone === 'running') {
-            badge.className += 'border-[#22D3EE] bg-[#22D3EE]/20 text-[var(--accent-cyan)]';
+            badge.className += 'bg-emerald-500/15 text-emerald-600 dark:text-emerald-400';
         } else if (stateTone === 'failed') {
-            badge.className += 'border-rose-500/40 bg-rose-500/15 text-rose-400';
+            badge.className += 'bg-rose-500/15 text-rose-600 dark:text-rose-400';
         } else if (stateTone === 'skipped') {
-            badge.className += 'border-amber-500/30 bg-amber-500/10 text-amber-300';
+            badge.className += 'bg-amber-500/15 text-amber-600 dark:text-amber-400';
         } else {
-            badge.className += 'border-[var(--border-subtle)] bg-[var(--bg-chip)] text-[var(--text-secondary)]';
+            badge.className += 'bg-[var(--bg-subtle)] text-[var(--text-secondary)]';
         }
     };
 
@@ -106,29 +136,17 @@ export function initAutomationLab() {
             const s = Number(btn.getAttribute('data-lab-node'));
             const isSelected = s === selectedStep;
             btn.setAttribute('aria-selected', String(isSelected));
-            btn.classList.toggle('border-[#22D3EE]', isSelected && !isFailureAtThisStep);
-            btn.classList.toggle('bg-[#22D3EE]/10', isSelected && !isFailureAtThisStep);
+            btn.classList.toggle('border-[var(--accent-primary)]', isSelected && !isFailureAtThisStep);
+            btn.classList.toggle('bg-[var(--bg-badge)]/40', isSelected && !isFailureAtThisStep);
             btn.classList.toggle('border-rose-500', isSelected && isFailureAtThisStep);
-            btn.classList.toggle('bg-rose-500/10', isSelected && isFailureAtThisStep);
             btn.classList.toggle('border-[var(--border-subtle)]', !isSelected);
-            btn.classList.toggle('bg-[var(--bg-surface)]/80', !isSelected);
         });
 
-        if (detailStepEl) {
-            detailStepEl.textContent = `Stage 0${node.step} · ${node.title}`;
-        }
-        if (detailLatencyEl) {
-            detailLatencyEl.textContent = `Simulated Latency: ${node.latency}`;
-        }
-        if (detailTitleEl) {
-            detailTitleEl.textContent = `${node.title} — ${node.subtitle}`;
-        }
-        if (detailSummaryEl) {
-            detailSummaryEl.textContent = node.summary;
-        }
-        if (inputJsonEl) {
-            inputJsonEl.textContent = JSON.stringify(node.input_payload || {}, null, 2);
-        }
+        if (detailStepEl) detailStepEl.textContent = `Stage 0${node.step} · ${node.title}`;
+        if (detailLatencyEl) detailLatencyEl.textContent = node.latency;
+        if (detailTitleEl) detailTitleEl.textContent = `${node.title} — ${node.subtitle}`;
+        if (detailSummaryEl) detailSummaryEl.textContent = node.summary;
+        if (inputJsonEl) inputJsonEl.textContent = JSON.stringify(node.input_payload || {}, null, 2);
 
         const useFailPayload =
             activeScenario === 'failure' &&
@@ -138,29 +156,21 @@ export function initAutomationLab() {
         const outPayload = useFailPayload
             ? node.failure_output_payload
             : activeScenario === 'failure' && Number(node.step) > 3
-              ? {
-                    status: 'SKIPPED_BY_UPSTREAM_GUARDRAIL',
-                    reason: 'Execution halted at Stage 03 (Data Validation). Downstream writes prevented.',
-                }
+              ? { status: 'SKIPPED', reason: 'Halted at Stage 03 validation check.' }
               : node.output_payload || {};
 
-        if (outputJsonEl) {
-            outputJsonEl.textContent = JSON.stringify(outPayload, null, 2);
-        }
+        if (outputJsonEl) outputJsonEl.textContent = JSON.stringify(outPayload, null, 2);
 
         if (outputBadgeEl) {
             if (useFailPayload) {
                 outputBadgeEl.textContent = '422 HALTED';
-                outputBadgeEl.className =
-                    'rounded bg-rose-500/15 px-1.5 py-0.5 font-mono text-[10px] font-semibold text-rose-400';
+                outputBadgeEl.className = 'rounded bg-rose-500/15 px-2 py-0.5 font-mono text-[11px] font-semibold text-rose-600 dark:text-rose-400';
             } else if (activeScenario === 'failure' && Number(node.step) > 3) {
                 outputBadgeEl.textContent = 'SKIPPED';
-                outputBadgeEl.className =
-                    'rounded bg-amber-500/15 px-1.5 py-0.5 font-mono text-[10px] font-semibold text-amber-300';
+                outputBadgeEl.className = 'rounded bg-amber-500/15 px-2 py-0.5 font-mono text-[11px] font-semibold text-amber-600 dark:text-amber-400';
             } else {
                 outputBadgeEl.textContent = '200 OK';
-                outputBadgeEl.className =
-                    'rounded bg-emerald-500/15 px-1.5 py-0.5 font-mono text-[10px] font-semibold text-emerald-400';
+                outputBadgeEl.className = 'rounded bg-emerald-500/15 px-2 py-0.5 font-mono text-[11px] font-semibold text-emerald-600 dark:text-emerald-400';
             }
         }
     };
@@ -168,13 +178,13 @@ export function initAutomationLab() {
     const resetSimulation = () => {
         clearTimers();
         isSimulating = false;
-        if (startLabel) startLabel.textContent = 'Start Simulation';
-        if (statusDot) statusDot.className = 'h-2 w-2 rounded-full bg-[#22D3EE]';
+        if (startLabel) startLabel.textContent = 'Start Demo';
+        if (statusDot) statusDot.className = 'h-2.5 w-2.5 rounded-full bg-[var(--accent-primary)]';
         if (statusText) {
             statusText.textContent =
                 activeScenario === 'failure'
-                    ? 'READY · FAILURE GUARDRAIL SCENARIO'
-                    : 'READY · STEP 1 OF 6 SELECTED';
+                    ? 'Ready · Validation failure scenario selected'
+                    : 'Ready to run demonstration';
         }
 
         nodes.forEach((n, idx) => {
@@ -183,14 +193,11 @@ export function initAutomationLab() {
 
         if (logListEl) {
             logListEl.innerHTML = '';
-            appendLog(
-                `[READY] Scenario set to "${activeScenario === 'failure' ? 'Validation Failure State' : 'Standard Success Flow'}".`,
-                'cyan'
-            );
-            appendLog('[INFO] Click "Start Simulation" to execute the fictional pipeline.');
+            appendLog('[READY] Simulation reset with fictional example data.');
         }
 
-        updateProgress(16);
+        updateProgress(25);
+        updateBusinessCards(1, 0, null);
         selectNode(1, false);
     };
 
@@ -198,83 +205,59 @@ export function initAutomationLab() {
         clearTimers();
         isSimulating = true;
         if (startLabel) startLabel.textContent = 'Running...';
-        if (statusDot) statusDot.className = 'h-2 w-2 rounded-full bg-[#22D3EE] animate-ping';
+        if (statusDot) statusDot.className = 'h-2.5 w-2.5 rounded-full bg-[var(--accent-primary)] animate-pulse';
 
-        if (logListEl) {
-            logListEl.innerHTML = '';
-        }
-        appendLog(
-            `[START] Executing simulated workflow (${activeScenario === 'failure' ? 'Failure Guardrail Path' : 'Standard Success Path'})...`,
-            'cyan'
-        );
+        if (logListEl) logListEl.innerHTML = '';
+        appendLog('[START] Running workflow demonstration...');
 
         nodes.forEach((n) => setNodeBadgeState(n.step, 'Queued', 'idle'));
 
         const prefersReduced =
             window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-        const stepDelay = prefersReduced ? 60 : 320;
+        const stepDelay = prefersReduced ? 50 : 280;
 
         nodes.forEach((node, index) => {
             const stepNum = Number(node.step);
+            const busStep = mapTechnicalToBusinessStep(stepNum);
 
             const t = window.setTimeout(() => {
-                // In failure scenario, halt at Stage 03 (Data Validation)
                 if (activeScenario === 'failure' && stepNum === 3) {
                     selectNode(3, true);
                     setNodeBadgeState(3, 'Halted', 'failed');
                     updateProgress(50);
+                    updateBusinessCards(2, 1, 2);
 
-                    // Mark stages 4, 5, 6 as Skipped
                     nodes
                         .filter((n) => Number(n.step) > 3)
-                        .forEach((downstream) => {
-                            setNodeBadgeState(downstream.step, 'Skipped', 'skipped');
-                        });
+                        .forEach((downstream) => setNodeBadgeState(downstream.step, 'Skipped', 'skipped'));
 
-                    appendLog(
-                        `[03 · ${node.title}] 422 ERR_SCHEMA_CONSENT_MISSING — Validation gate blocked malformed payload.`,
-                        'rose'
-                    );
-                    appendLog(
-                        '[GUARDRAIL] Stages 04–06 skipped automatically to prevent invalid CRM writes.',
-                        'amber'
-                    );
-
-                    if (statusDot) statusDot.className = 'h-2 w-2 rounded-full bg-rose-400';
+                    appendLog('[HALTED] Stage 03 Data Validation blocked incomplete payload.');
+                    if (statusDot) statusDot.className = 'h-2.5 w-2.5 rounded-full bg-rose-500';
                     if (statusText) statusText.textContent = 'HALTED AT STAGE 03 · VALIDATION GATE';
-                    if (startLabel) startLabel.textContent = 'Re-run Simulation';
+                    if (startLabel) startLabel.textContent = 'Run Demo Again';
                     isSimulating = false;
                     return;
                 }
 
-                if (activeScenario === 'failure' && stepNum > 3) {
-                    return;
-                }
+                if (activeScenario === 'failure' && stepNum > 3) return;
 
-                // Normal execution step
                 selectNode(stepNum, false);
                 setNodeBadgeState(stepNum, 'Verified', 'verified');
                 updateProgress(((index + 1) / nodes.length) * 100);
+                updateBusinessCards(busStep, stepNum === nodes.length ? 4 : busStep - 1, null);
 
-                appendLog(
-                    `[0${stepNum} · ${node.title}] Verified (${node.latency}) — ${node.subtitle}.`,
-                    'emerald'
-                );
+                appendLog(`[0${stepNum}] ${node.title} completed (${node.latency}).`);
 
                 if (statusText) {
                     statusText.textContent =
                         stepNum < nodes.length
-                            ? `EXECUTING · STAGE 0${stepNum} OF 0${nodes.length}`
+                            ? `Running step ${busStep} of 4: ${node.title}...`
                             : 'COMPLETED · ALL 6 STAGES VERIFIED (684 ms)';
                 }
 
                 if (stepNum === nodes.length) {
-                    if (statusDot) statusDot.className = 'h-2 w-2 rounded-full bg-emerald-400';
-                    if (startLabel) startLabel.textContent = 'Re-run Simulation';
-                    appendLog(
-                        '[COMPLETE] Fictional enquiry processed end-to-end in 684 ms (Simulated).',
-                        'cyan'
-                    );
+                    if (statusDot) statusDot.className = 'h-2.5 w-2.5 rounded-full bg-emerald-500';
+                    if (startLabel) startLabel.textContent = 'Run Demo Again';
                     isSimulating = false;
                 }
             }, index * stepDelay);
@@ -283,7 +266,6 @@ export function initAutomationLab() {
         });
     };
 
-    // Event bindings: Scenario toggle buttons
     scenarioButtons.forEach((btn) => {
         btn.addEventListener('click', () => {
             const mode = btn.getAttribute('data-lab-scenario');
@@ -294,7 +276,7 @@ export function initAutomationLab() {
                 const isActive = b.getAttribute('data-lab-scenario') === activeScenario;
                 b.setAttribute('aria-pressed', String(isActive));
                 b.className = isActive
-                    ? 'rounded-lg bg-[#22D3EE]/15 px-3 py-1.5 text-xs font-semibold text-[var(--accent-cyan)] transition-colors'
+                    ? 'rounded-lg bg-[var(--bg-badge)] px-3 py-1.5 text-xs font-semibold text-[var(--accent-primary)] transition-colors'
                     : 'rounded-lg px-3 py-1.5 text-xs font-medium text-[var(--text-secondary)] transition-colors hover:text-[var(--text-primary)]';
             });
 
@@ -302,15 +284,11 @@ export function initAutomationLab() {
         });
     });
 
-    // Event bindings: Individual node tabs + keyboard navigation
     nodeButtons.forEach((btn, idx) => {
         btn.addEventListener('click', () => {
             const stepNum = Number(btn.getAttribute('data-lab-node'));
             const isFailStep = activeScenario === 'failure' && stepNum === 3;
             selectNode(stepNum, isFailStep);
-            if (!isSimulating && statusText) {
-                statusText.textContent = `INSPECTING · STAGE 0${stepNum} (${nodes[idx]?.title || ''})`;
-            }
         });
 
         btn.addEventListener('keydown', (event) => {
@@ -333,15 +311,6 @@ export function initAutomationLab() {
         });
     });
 
-    if (startBtn) {
-        startBtn.addEventListener('click', () => {
-            runSimulation();
-        });
-    }
-
-    if (resetBtn) {
-        resetBtn.addEventListener('click', () => {
-            resetSimulation();
-        });
-    }
+    if (startBtn) startBtn.addEventListener('click', runSimulation);
+    if (resetBtn) resetBtn.addEventListener('click', resetSimulation);
 }

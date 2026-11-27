@@ -11,7 +11,7 @@ class MilestoneDBatchD1Test extends TestCase
         $matrix = [
             'ai-voice-agents' => [
                 'status' => 'Concept Preview',
-                'svg' => '/images/products/ai-voice-agents/hero-mockup.svg',
+                'voice_preview' => 'data-voice-demo',
             ],
             'ai-chatbots-and-assistants' => [
                 'status' => 'In Development',
@@ -35,6 +35,11 @@ class MilestoneDBatchD1Test extends TestCase
                 $response->assertDontSee('FAQPage', false);
             } else {
                 $response->assertSee('FAQPage', false);
+                if (isset($expected['voice_preview'])) {
+                    $response->assertSee($expected['voice_preview'], false);
+                    $response->assertSee('Simulated transcript', false);
+                    $response->assertSee('Awaiting human confirmation', false);
+                }
                 if (isset($expected['email_preview'])) {
                     $response->assertSee($expected['email_preview'], false);
                     $response->assertSee('Awaiting human approval', false);

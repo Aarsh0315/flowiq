@@ -54,6 +54,7 @@ class ProductController extends Controller
             'instagram-automation' => 'pages.products.instagram',
             'ai-chatbots-and-assistants' => 'pages.products.chatbots',
             'email-automation' => 'pages.products.email',
+            'ai-voice-agents' => 'pages.products.voice',
             default => 'pages.products.show',
         };
 

@@ -8,6 +8,7 @@ use App\Services\Content\Products\EmailAutomationData;
 use App\Services\Content\Products\BatchD2OperationsData;
 use App\Services\Content\Products\BatchD3AdvancedData;
 use App\Services\Content\Products\InstagramAutomationData;
+use App\Services\Content\Products\VoiceAutomationData;
 
 class ProductContentService
 {
@@ -353,6 +354,8 @@ class ProductContentService
             $detail = ChatbotAutomationData::getProductDetail($baseProduct, $appUrl);
         } elseif ($slug === 'email-automation') {
             $detail = EmailAutomationData::getProductDetail($baseProduct, $appUrl);
+        } elseif ($slug === 'ai-voice-agents') {
+            $detail = VoiceAutomationData::getProductDetail($baseProduct, $appUrl);
         } elseif ($d1 = BatchD1CommunicationData::getProductDetail($slug, $baseProduct, $publicProducts, $appUrl)) {
             $detail = $d1;
         } elseif ($d2 = BatchD2OperationsData::getProductDetail($slug, $baseProduct, $publicProducts, $appUrl)) {

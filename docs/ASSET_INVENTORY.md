@@ -127,3 +127,7 @@ The fictional Fieldnote Home storefront, product silhouettes, and website chat a
 ## Phase E2.4 Email Automation
 
 The Studio Vale inbox and quotation enquiry are original HTML and CSS mockups with fictional data. Gmail, Google Sheets and Google Calendar reuse the local CC0 1.0 Simple Icons assets. Microsoft Outlook is identified by name alongside a generic Lucide envelope icon. Icons represent proposed connections.
+
+## Phase E2.5 AI Voice Agents
+
+The Cedar Lane Studio call interface, transcript, waveform and appointment summary are original FlowIQ layouts with fictional information. The waveform is a visual animation of CSS bars and contains no audio asset. The page reuses the locally bundled CC0 1.0 Google Calendar and Google Sheets marks and the Lucide icon set for proposed integrations.

@@ -1,3 +1,4 @@
+import { initVoiceDemo } from './ui/voiceDemo';
 import { initEmailDemo } from './ui/emailDemo';
 import { initChatbotDemo } from './ui/chatbotDemo';
 import { initInstagramDemo } from './ui/instagramDemo';
@@ -18,6 +19,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     initInstagramDemo();
     initChatbotDemo();
     initEmailDemo();
+    initVoiceDemo();
 
     // Probe WebGL only on pages with a 3D canvas.
     const hasWebGLVisual = document.querySelector('[data-hero-stage], [data-product-hero-stage]');

@@ -1,6 +1,6 @@
 # FlowIQ Technologies — Visual Asset & Product Illustration Inventory
 
-All **44 visual product illustrations and interface mockups** in the FlowIQ repository are **100% original first-party vector artwork** engineered specifically for FlowIQ Technologies. No third-party stock photos, scraped screenshots, or external image URLs are used.
+All **49 visual product illustrations, company diagrams, and brand icons** in the FlowIQ repository are **100% original first-party vector artwork** engineered specifically for FlowIQ Technologies. No third-party stock photos, scraped screenshots, or external image URLs are used.
 
 Every product illustration carries an embedded **"Product Concept Preview"** or **"Concept Preview · Fictional Simulation"** notice so conceptual interfaces are never misrepresented as screenshots of completed commercial software, and contains zero unsupported numerical performance claims.
 
@@ -80,7 +80,19 @@ Every product illustration carries an embedded **"Product Concept Preview"** or 
 
 ---
 
-## 4. Typography & Iconography Licensing
+## 4. Company Pages & Brand Iconography (`public/images/company/` & `public/` — 5 Assets)
+
+| Asset File Path | Page / Usage | Visual Subject | Format & ViewBox |
+| :--- | :--- | :--- | :--- |
+| `/public/favicon.svg` | Sitewide Browser Icon | FlowIQ Intersecting Motion Vector Emblem | SVG (`32x32`) |
+| `/public/images/company/services-architecture.svg` | `/services` | 3-Layer Touchpoints, Orchestration & Enterprise Systems Blueprint | SVG (`640x460`) |
+| `/public/images/company/technology-ecosystem.svg` | `/technologies` | Verified Core Stack vs. Explored Integration Ecosystem Map | SVG (`640x460`) |
+| `/public/images/company/about-flowiq-vision.svg` | `/about` | Intelligence in Motion — Flow, IQ & Independence Illustration | SVG (`640x460`) |
+| `/public/images/company/contact-consultation.svg` | `/contact` | Structured Workflow Review, Architecture & Scoping Diagram | SVG (`640x420`) |
+
+---
+
+## 5. Typography & Iconography Licensing
 
 - **Typography**: Self-hosted `Space Grotesk` and `Inter` variable `.woff2` fonts via official `@fontsource-variable` packages, licensed under **SIL Open Font License 1.1** (`/public/fonts/OFL-LICENSES.txt`).
 - **Iconography**: Official `lucide` ESM vector icons, licensed under the **ISC License**.

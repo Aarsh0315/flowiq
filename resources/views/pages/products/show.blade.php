@@ -133,7 +133,7 @@
                                 alt="{{ $hero['mockup_alt'] ?? $product['image_alt'] }}"
                                 width="640"
                                 height="480"
-                                class="h-auto w-full rounded-2xl border border-[var(--border-subtle)] shadow-sm"
+                                class="h-auto w-full shadow-sm flowiq-visual-frame"
                             >
                         </div>
                     </div>

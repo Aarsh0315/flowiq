@@ -14,7 +14,7 @@
                 Automated Execution Pipeline
             </p>
             <p class="mt-0.5 text-xs text-[var(--text-secondary)]">
-                Watch how each incoming message moves from intent analysis to business system sync
+                {{ $workflow['subtitle'] ?? 'Watch how each scenario progresses step by step from trigger to completed business outcome' }}
             </p>
         </div>
         <span

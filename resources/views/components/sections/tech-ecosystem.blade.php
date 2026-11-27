@@ -68,8 +68,13 @@
             @endforeach
         </div>
 
-        <p class="mt-5 text-xs text-[var(--text-secondary)]">
-            FlowIQ is technology-independent. Listed technologies reflect verified core stack capabilities and integration platforms being explored—without implying official vendor partnerships or certifications.
-        </p>
+        <div class="mt-5 flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
+            <p class="text-xs text-[var(--text-secondary)]">
+                FlowIQ is technology-independent. Listed technologies reflect verified core stack capabilities and integration platforms being explored—without implying official vendor partnerships or certifications.
+            </p>
+            <a href="{{ route('technologies.index') }}" class="shrink-0 text-xs font-semibold text-[var(--accent-primary)] hover:underline">
+                View Full Technology Stack →
+            </a>
+        </div>
     </div>
 </section>

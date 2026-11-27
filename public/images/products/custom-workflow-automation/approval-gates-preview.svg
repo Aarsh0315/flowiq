@@ -1,22 +1,37 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" fill="none">
   <rect width="640" height="400" rx="22" fill="#F8FAFC"/>
-  <rect x="24" y="22" width="298" height="26" rx="13" fill="#EFF6FF" stroke="#BFDBFE"/>
-  <text x="40" y="39" font-family="Inter, system-ui, sans-serif" font-size="10.5" font-weight="600" fill="#1D4ED8">Concept Preview · Role-Based Approval Gates</text>
+  <rect x="24" y="20" width="298" height="26" rx="13" fill="#EFF6FF" stroke="#BFDBFE"/>
+  <text x="40" y="37" font-family="Inter, system-ui, sans-serif" font-size="10.5" font-weight="600" fill="#1D4ED8">Concept Preview · Role-Based Approval Gates</text>
 
-  <rect x="32" y="68" width="576" height="304" rx="22" fill="#FFFFFF" stroke="#E2E8F0"/>
-  <text x="58" y="102" font-family="Space Grotesk, system-ui, sans-serif" font-size="16" font-weight="700" fill="#0F172A">Structured Business Approvals Without Email Bottlenecks</text>
+  <rect x="28" y="62" width="584" height="314" rx="22" fill="#FFFFFF" stroke="#CBD5E1"/>
+  <text x="52" y="96" font-family="Space Grotesk, system-ui, sans-serif" font-size="15.5" font-weight="700" fill="#0F172A">Tiered Business Approvals With Full Governance Trail</text>
 
-  <rect x="58" y="130" width="250" height="212" rx="16" fill="#F8FAFC" stroke="#CBD5E1"/>
-  <text x="76" y="158" font-family="Inter, system-ui, sans-serif" font-size="10" font-weight="700" fill="#2563EB">POLICY DECISION RULES</text>
-  <text x="76" y="186" font-family="Inter, system-ui, sans-serif" font-size="11.5" fill="#0F172A">• Standard Request: Auto-routed</text>
-  <text x="76" y="212" font-family="Inter, system-ui, sans-serif" font-size="11.5" fill="#0F172A">• Threshold Exceeded: Finance Gate</text>
-  <text x="76" y="238" font-family="Inter, system-ui, sans-serif" font-size="11.5" fill="#0F172A">• Escalation Timer on Delays</text>
+  <!-- 3-Stage Approval Pipeline -->
+  <rect x="52" y="122" width="162" height="114" rx="14" fill="#F8FAFC" stroke="#CBD5E1"/>
+  <text x="68" y="146" font-family="Inter, system-ui, sans-serif" font-size="9.5" font-weight="700" fill="#475569">01 · REQUEST SUBMITTED</text>
+  <text x="68" y="170" font-family="Space Grotesk, system-ui, sans-serif" font-size="12.5" font-weight="700" fill="#0F172A">Ops Upgrade #PR-714</text>
+  <text x="68" y="190" font-family="Inter, system-ui, sans-serif" font-size="10.5" fill="#64748B">Vendor quote &amp; cost</text>
+  <text x="68" y="206" font-family="Inter, system-ui, sans-serif" font-size="10.5" fill="#64748B">center verified ✓</text>
 
-  <rect x="332" y="130" width="250" height="212" rx="16" fill="#0F172A"/>
-  <text x="350" y="158" font-family="Inter, system-ui, sans-serif" font-size="10" font-weight="700" fill="#6EE7B7">AUDIT &amp; GOVERNANCE</text>
-  <text x="350" y="186" font-family="Inter, system-ui, sans-serif" font-size="11.5" fill="#E2E8F0">Every approval records who</text>
-  <text x="350" y="206" font-family="Inter, system-ui, sans-serif" font-size="11.5" fill="#E2E8F0">reviewed, timestamp, and downstream</text>
-  <text x="350" y="226" font-family="Inter, system-ui, sans-serif" font-size="11.5" fill="#E2E8F0">system updates executed.</text>
-  <rect x="350" y="264" width="214" height="46" rx="10" fill="#10B981" fill-opacity="0.18" stroke="#10B981" stroke-opacity="0.45"/>
-  <text x="457" y="292" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="11" font-weight="600" fill="#6EE7B7">✓ Clear Accountability</text>
+  <path d="M218 179H236" stroke="#2563EB" stroke-width="2" stroke-dasharray="4 4"/>
+
+  <rect x="239" y="122" width="162" height="114" rx="14" fill="#EFF6FF" stroke="#93C5FD"/>
+  <text x="255" y="146" font-family="Inter, system-ui, sans-serif" font-size="9.5" font-weight="700" fill="#2563EB">02 · FINANCE GATE</text>
+  <text x="255" y="170" font-family="Space Grotesk, system-ui, sans-serif" font-size="12.5" font-weight="700" fill="#0F172A">Director Sign-Off</text>
+  <rect x="255" y="186" width="130" height="30" rx="8" fill="#2563EB"/>
+  <text x="320" y="205" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="10" font-weight="700" fill="#FFFFFF">Approved · 10:14 AM</text>
+
+  <path d="M405 179H423" stroke="#10B981" stroke-width="2" stroke-dasharray="4 4"/>
+
+  <rect x="426" y="122" width="162" height="114" rx="14" fill="#ECFDF5" stroke="#6EE7B7"/>
+  <text x="442" y="146" font-family="Inter, system-ui, sans-serif" font-size="9.5" font-weight="700" fill="#059669">03 · EXECUTED</text>
+  <text x="442" y="170" font-family="Space Grotesk, system-ui, sans-serif" font-size="12.5" font-weight="700" fill="#064E3B">ERP PO Generated</text>
+  <text x="442" y="190" font-family="Inter, system-ui, sans-serif" font-size="10.5" fill="#065F46">Vendor desk &amp; budget</text>
+  <text x="442" y="206" font-family="Inter, system-ui, sans-serif" font-size="10.5" fill="#065F46">ledger updated</text>
+
+  <!-- Audit Log Footer -->
+  <rect x="52" y="254" width="536" height="98" rx="16" fill="#0F172A"/>
+  <text x="76" y="282" font-family="Inter, system-ui, sans-serif" font-size="10" font-weight="700" fill="#6EE7B7">IMMUTABLE GOVERNANCE LOG (FICTIONAL PREVIEW)</text>
+  <text x="76" y="306" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="600" fill="#FFFFFF">Recorded: Requester · Policy Rule Matched · Approver ID · ERP Sync Timestamp</text>
+  <text x="76" y="328" font-family="Inter, system-ui, sans-serif" font-size="10.5" fill="#94A3B8">Automatic escalation reminders prevent critical business approvals from stalling in email.</text>
 </svg>

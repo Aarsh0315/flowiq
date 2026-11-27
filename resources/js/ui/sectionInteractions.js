@@ -3,13 +3,13 @@
  *   - Product Catalogue category filter tabs (/products)
  *   - "Enquire About This Product" pre-selector for the consultation preview form
  *   - Accessible FAQ Accordion
- *   - Non-transmitting Consultation Preview Form handler
+ *   - Non-transmitting Consultation / Contact / Demo Preview Form handler with client-side validation preview
  */
 export function initSectionInteractions() {
     initProductCategoryFilter();
     initProductEnquiryPreselector();
     initFaqAccordion();
-    initConsultationPreviewForm();
+    initConsultationPreviewForms();
 }
 
 function initProductCategoryFilter() {
@@ -100,32 +100,83 @@ function initFaqAccordion() {
     });
 }
 
-function initConsultationPreviewForm() {
-    const form = document.querySelector('[data-consultation-preview-form]');
-    if (!form) return;
+function initConsultationPreviewForms() {
+    const forms = Array.from(document.querySelectorAll('[data-consultation-preview-form]'));
+    if (forms.length === 0) return;
 
-    const feedbackBanner = form.querySelector('[data-consultation-preview-feedback]');
-    const submitBtn = form.querySelector('[data-consultation-submit]');
-    const resetBtn = form.querySelector('[data-consultation-preview-reset]');
+    forms.forEach((form) => {
+        const feedbackBanner = form.querySelector('[data-consultation-preview-feedback]');
+        const validationBanner = form.querySelector('[data-preview-validation-banner]');
+        const submitBtn = form.querySelector('[data-consultation-submit]');
+        const resetBtn = form.querySelector('[data-consultation-preview-reset]');
+        const requiredFields = Array.from(form.querySelectorAll('[data-preview-required="true"]'));
 
-    const showPreviewNotice = (event) => {
-        if (event) event.preventDefault();
-        if (feedbackBanner) {
-            feedbackBanner.classList.remove('hidden');
-            feedbackBanner.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-        }
-    };
-
-    form.addEventListener('submit', showPreviewNotice);
-    if (submitBtn) {
-        submitBtn.addEventListener('click', showPreviewNotice);
-    }
-
-    if (resetBtn) {
-        resetBtn.addEventListener('click', () => {
-            if (feedbackBanner) {
-                feedbackBanner.classList.add('hidden');
-            }
+        requiredFields.forEach((field) => {
+            const clearInvalid = () => {
+                field.classList.remove('flowiq-input-invalid');
+                field.removeAttribute('aria-invalid');
+                if (validationBanner && !requiredFields.some((f) => f.classList.contains('flowiq-input-invalid'))) {
+                    validationBanner.classList.add('hidden');
+                }
+            };
+            field.addEventListener('input', clearInvalid);
+            field.addEventListener('change', clearInvalid);
         });
-    }
+
+        const handlePreviewSubmit = (event) => {
+            if (event) event.preventDefault();
+
+            if (requiredFields.length > 0) {
+                let firstInvalid = null;
+                requiredFields.forEach((field) => {
+                    const isEmpty =
+                        field.type === 'checkbox' ? !field.checked : String(field.value || '').trim() === '';
+                    if (isEmpty) {
+                        field.classList.add('flowiq-input-invalid');
+                        field.setAttribute('aria-invalid', 'true');
+                        if (!firstInvalid) firstInvalid = field;
+                    } else {
+                        field.classList.remove('flowiq-input-invalid');
+                        field.removeAttribute('aria-invalid');
+                    }
+                });
+
+                if (firstInvalid) {
+                    if (validationBanner) {
+                        validationBanner.classList.remove('hidden');
+                    }
+                    // Still reveal the non-transmitting preview disclosure so visitors & automated privacy checks see zero submission occurred
+                    if (feedbackBanner) {
+                        feedbackBanner.classList.remove('hidden');
+                    }
+                    firstInvalid.focus();
+                    return;
+                }
+            }
+
+            if (validationBanner) {
+                validationBanner.classList.add('hidden');
+            }
+            if (feedbackBanner) {
+                feedbackBanner.classList.remove('hidden');
+                feedbackBanner.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            }
+        };
+
+        form.addEventListener('submit', handlePreviewSubmit);
+        if (submitBtn) {
+            submitBtn.addEventListener('click', handlePreviewSubmit);
+        }
+
+        if (resetBtn) {
+            resetBtn.addEventListener('click', () => {
+                requiredFields.forEach((f) => {
+                    f.classList.remove('flowiq-input-invalid');
+                    f.removeAttribute('aria-invalid');
+                });
+                if (validationBanner) validationBanner.classList.add('hidden');
+                if (feedbackBanner) feedbackBanner.classList.add('hidden');
+            });
+        }
+    });
 }

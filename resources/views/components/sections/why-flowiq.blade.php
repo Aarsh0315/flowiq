@@ -29,6 +29,12 @@
                 <p class="mt-4 text-base leading-relaxed text-[var(--text-secondary)]">
                     {{ $aboutFlowiq['lead'] ?? '' }}
                 </p>
+                <div class="mt-5">
+                    <a href="{{ route('about.index') }}" class="inline-flex items-center gap-1.5 text-sm font-semibold text-[var(--accent-primary)] hover:underline">
+                        <span>Read Our Vision &amp; Engineering Philosophy</span>
+                        <i data-lucide="arrow-right" class="h-4 w-4"></i>
+                    </a>
+                </div>
             </div>
 
             <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:col-span-5">

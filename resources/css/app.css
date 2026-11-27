@@ -45,15 +45,15 @@ html[data-theme="light"] {
     --border-strong: #CBD5E1;
     --border-accent: rgba(37, 99, 235, 0.35);
 
-    --shadow-card: 0 1px 3px 0 rgba(15, 23, 42, 0.04), 0 4px 16px -2px rgba(15, 23, 42, 0.04);
-    --shadow-card-hover: 0 10px 30px -5px rgba(15, 23, 42, 0.08), 0 4px 12px -2px rgba(37, 99, 235, 0.05);
-    --shadow-dropdown: 0 16px 40px -8px rgba(15, 23, 42, 0.12), 0 4px 12px -2px rgba(15, 23, 42, 0.06);
+    --shadow-card: 0 1px 3px 0 rgba(15, 23, 42, 0.04), 0 6px 20px -4px rgba(15, 23, 42, 0.05);
+    --shadow-card-hover: 0 12px 32px -6px rgba(15, 23, 42, 0.09), 0 4px 12px -2px rgba(37, 99, 235, 0.06);
+    --shadow-dropdown: 0 18px 44px -8px rgba(15, 23, 42, 0.13), 0 4px 12px -2px rgba(15, 23, 42, 0.06);
 
     --cta-bg: #2563EB;
     --cta-text: #FFFFFF;
     --cta-hover: #1D4ED8;
 
-    --hero-surface: radial-gradient(100% 90% at 65% 45%, rgba(96, 165, 250, 0.14) 0%, rgba(248, 250, 252, 0.85) 60%, #FFFFFF 100%);
+    --hero-surface: radial-gradient(100% 90% at 65% 45%, rgba(96, 165, 250, 0.13) 0%, rgba(248, 250, 252, 0.88) 60%, #FFFFFF 100%);
 }
 
 html[data-theme="dark"] {
@@ -61,9 +61,9 @@ html[data-theme="dark"] {
     --bg-primary: #0B1120;
     --bg-secondary: #111827;
     --bg-elevated: #1E293B;
-    --bg-subtle: rgba(30, 41, 59, 0.7);
-    --bg-nav: rgba(11, 17, 32, 0.90);
-    --bg-badge: rgba(96, 165, 250, 0.12);
+    --bg-subtle: rgba(30, 41, 59, 0.72);
+    --bg-nav: rgba(11, 17, 32, 0.91);
+    --bg-badge: rgba(96, 165, 250, 0.13);
 
     --text-primary: #F8FAFC;
     --text-secondary: #94A3B8;
@@ -78,15 +78,15 @@ html[data-theme="dark"] {
     --border-strong: #475569;
     --border-accent: rgba(96, 165, 250, 0.45);
 
-    --shadow-card: 0 4px 20px -4px rgba(0, 0, 0, 0.35);
-    --shadow-card-hover: 0 12px 32px -6px rgba(0, 0, 0, 0.5);
-    --shadow-dropdown: 0 20px 45px -10px rgba(0, 0, 0, 0.65);
+    --shadow-card: 0 4px 22px -4px rgba(0, 0, 0, 0.38);
+    --shadow-card-hover: 0 14px 36px -6px rgba(0, 0, 0, 0.54);
+    --shadow-dropdown: 0 22px 48px -10px rgba(0, 0, 0, 0.68);
 
     --cta-bg: #2563EB;
     --cta-text: #FFFFFF;
     --cta-hover: #3B82F6;
 
-    --hero-surface: radial-gradient(100% 90% at 65% 45%, rgba(37, 99, 235, 0.18) 0%, rgba(17, 24, 39, 0.85) 62%, #0B1120 100%);
+    --hero-surface: radial-gradient(100% 90% at 65% 45%, rgba(37, 99, 235, 0.18) 0%, rgba(17, 24, 39, 0.86) 62%, #0B1120 100%);
 }
 
 /* ==========================================================================
@@ -123,7 +123,7 @@ html[data-theme="dark"] {
 }
 
 /* ==========================================================================
-   Clean Enterprise Components & Surfaces
+   Clean Enterprise Components, Form Controls & Surfaces
    ========================================================================== */
 .flowiq-nav {
     background-color: var(--bg-nav);
@@ -179,6 +179,48 @@ html[data-theme="dark"] {
     background-color: var(--bg-secondary);
     border-color: var(--border-strong);
     transform: translateY(-1px);
+}
+
+.flowiq-input {
+    width: 100%;
+    border-radius: 0.75rem;
+    border: 1px solid var(--border-subtle);
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    padding: 0.6875rem 0.9375rem;
+    font-size: 0.875rem;
+    line-height: 1.35rem;
+    transition: border-color 0.16s ease, box-shadow 0.16s ease, background-color 0.16s ease;
+}
+
+.flowiq-input::placeholder {
+    color: color-mix(in srgb, var(--text-secondary) 68%, transparent);
+}
+
+.flowiq-input:hover {
+    border-color: var(--border-strong);
+}
+
+.flowiq-input:focus {
+    outline: none;
+    border-color: var(--accent-primary);
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.14);
+}
+
+.flowiq-input-invalid {
+    border-color: #DC2626 !important;
+    box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.12) !important;
+}
+
+.flowiq-visual-frame {
+    border-radius: 1rem;
+    border: 1px solid var(--border-subtle);
+    transition: filter 0.2s ease, border-color 0.2s ease;
+}
+
+html[data-theme="dark"] .flowiq-visual-frame {
+    filter: brightness(0.96) contrast(1.02);
+    border-color: #334155;
 }
 
 .flowiq-accent-text {

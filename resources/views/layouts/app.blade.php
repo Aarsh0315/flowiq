@@ -30,7 +30,8 @@
 
     <title>{{ $seo['title'] ?? 'FlowIQ Technologies — Intelligence in Motion.' }}</title>
     <meta name="description" content="{{ $seo['description'] ?? 'We build intelligent automation, AI solutions and custom technology that simplify operations and help businesses grow.' }}">
-    <meta name="robots" content="index, follow">
+    <meta name="robots" content="{{ config('app.allow_indexing', false) ? 'index, follow' : 'noindex, nofollow' }}">
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
     <link rel="canonical" href="{{ $seo['canonical'] ?? url()->current() }}">
 
     {{-- Open Graph Metadata --}}
@@ -39,6 +40,7 @@
     <meta property="og:title" content="{{ $seo['title'] ?? 'FlowIQ Technologies — Intelligence in Motion.' }}">
     <meta property="og:description" content="{{ $seo['description'] ?? '' }}">
     <meta property="og:url" content="{{ $seo['canonical'] ?? url()->current() }}">
+    <meta property="og:image" content="{{ $seo['og_image'] ?? (rtrim((string) config('app.url', 'https://flowiq.test'), '/') . '/images/company/about-flowiq-vision.svg') }}">
 
     {{-- Twitter Card Metadata --}}
     <meta name="twitter:card" content="summary_large_image">

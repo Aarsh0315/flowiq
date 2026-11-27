@@ -71,11 +71,10 @@
                     </h3>
                     <ul class="mt-3 space-y-2 text-xs text-[var(--text-secondary)]">
                         <li><a href="{{ route('demo.show') }}" class="font-semibold text-[var(--accent-primary)] hover:underline">Book a Demo</a></li>
-                        <li><a href="{{ route('home') }}#services" class="hover:text-[var(--accent-primary)]">Services</a></li>
-                        <li><a href="{{ route('home') }}#technologies" class="hover:text-[var(--accent-primary)]">Technologies</a></li>
-                        <li><a href="{{ route('home') }}#why-flowiq" class="hover:text-[var(--accent-primary)]">Why FlowIQ</a></li>
-                        <li><a href="{{ route('home') }}#about" class="hover:text-[var(--accent-primary)]">About Us</a></li>
-                        <li><a href="#consultation" class="hover:text-[var(--accent-primary)]">Let's Talk</a></li>
+                        <li><a href="{{ route('services.index') }}" class="hover:text-[var(--accent-primary)]">Services</a></li>
+                        <li><a href="{{ route('technologies.index') }}" class="hover:text-[var(--accent-primary)]">Technologies</a></li>
+                        <li><a href="{{ route('about.index') }}" class="hover:text-[var(--accent-primary)]">About Us</a></li>
+                        <li><a href="{{ route('contact.index') }}" class="hover:text-[var(--accent-primary)]">Contact</a></li>
                     </ul>
                 </div>
 

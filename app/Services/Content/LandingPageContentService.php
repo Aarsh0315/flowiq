@@ -51,10 +51,10 @@ class LandingPageContentService
         return [
             ['label' => 'Home', 'href' => '/', 'type' => 'link'],
             ['label' => 'Products', 'href' => '/products', 'type' => 'dropdown-products'],
-            ['label' => 'Services', 'href' => '/#services', 'type' => 'link'],
-            ['label' => 'Technologies', 'href' => '/#technologies', 'type' => 'link'],
-            ['label' => 'About', 'href' => '/#about', 'type' => 'link'],
-            ['label' => 'Contact', 'href' => '#consultation', 'type' => 'link'],
+            ['label' => 'Services', 'href' => '/services', 'type' => 'link'],
+            ['label' => 'Technologies', 'href' => '/technologies', 'type' => 'link'],
+            ['label' => 'About', 'href' => '/about', 'type' => 'link'],
+            ['label' => 'Contact', 'href' => '/contact', 'type' => 'link'],
         ];
     }
 
@@ -263,11 +263,10 @@ class LandingPageContentService
     {
         return [
             'legal_links' => [
-                ['label' => 'Privacy Policy', 'href' => '/#why-flowiq'],
-                ['label' => 'Terms of Service', 'href' => '/#why-flowiq'],
-                ['label' => 'Cookie Policy', 'href' => '/#why-flowiq'],
-                ['label' => 'Software Licensing', 'href' => '/#why-flowiq'],
-                ['label' => 'Security & Data Privacy', 'href' => '/#why-flowiq'],
+                ['label' => 'Privacy Policy (Draft)', 'href' => '/legal/privacy-policy'],
+                ['label' => 'Terms of Use (Draft)', 'href' => '/legal/terms-of-use'],
+                ['label' => 'Cookie Policy (Draft)', 'href' => '/legal/cookie-policy'],
+                ['label' => 'Third-Party Notices', 'href' => '/legal/third-party-notices'],
             ],
         ];
     }

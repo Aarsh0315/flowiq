@@ -1,4 +1,3 @@
-import './bootstrap';
 import { initThemeToggle } from './ui/themeToggle';
 import { initIcons } from './ui/icons';
 import { initNavigation } from './ui/navigation';

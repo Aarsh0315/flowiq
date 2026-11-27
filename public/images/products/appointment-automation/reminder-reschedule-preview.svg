@@ -1,21 +1,39 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" fill="none">
   <rect width="640" height="400" rx="22" fill="#F8FAFC"/>
-  <rect x="24" y="22" width="302" height="26" rx="13" fill="#FFFFFF" stroke="#E2E8F0"/>
-  <text x="40" y="39" font-family="Inter, system-ui, sans-serif" font-size="10.5" font-weight="600" fill="#475569">Concept Preview · Reminders &amp; Self-Rescheduling</text>
+  <rect x="24" y="20" width="302" height="26" rx="13" fill="#FFFFFF" stroke="#E2E8F0"/>
+  <text x="40" y="37" font-family="Inter, system-ui, sans-serif" font-size="10.5" font-weight="600" fill="#475569">Concept Preview · Reminders &amp; Slot Release</text>
 
-  <rect x="32" y="68" width="576" height="304" rx="22" fill="#0F172A"/>
-  <text x="58" y="102" font-family="Space Grotesk, system-ui, sans-serif" font-size="16" font-weight="700" fill="#FFFFFF">Reduce No-Shows Without Manual Reminder Calls</text>
+  <rect x="28" y="62" width="584" height="314" rx="22" fill="#FFFFFF" stroke="#CBD5E1"/>
 
-  <rect x="58" y="132" width="248" height="206" rx="16" fill="#1E293B"/>
-  <text x="76" y="160" font-family="Inter, system-ui, sans-serif" font-size="10" font-weight="700" fill="#5EEAD4">REMINDER SEQUENCE</text>
-  <text x="76" y="188" font-family="Inter, system-ui, sans-serif" font-size="11.5" fill="#F8FAFC">• Instant: Email + Calendar Invite</text>
-  <text x="76" y="214" font-family="Inter, system-ui, sans-serif" font-size="11.5" fill="#F8FAFC">• 24h Prior: Confirmation Prompt</text>
-  <text x="76" y="240" font-family="Inter, system-ui, sans-serif" font-size="11.5" fill="#F8FAFC">• 2h Prior: Location / Join Link</text>
+  <!-- Automated Reminder Stepper -->
+  <text x="52" y="96" font-family="Space Grotesk, system-ui, sans-serif" font-size="15" font-weight="700" fill="#0F172A">Automated Reminder Cadence &amp; Self-Service Reschedule</text>
 
-  <rect x="334" y="132" width="248" height="206" rx="16" fill="#1E293B"/>
-  <text x="352" y="160" font-family="Inter, system-ui, sans-serif" font-size="10" font-weight="700" fill="#93C5FD">ONE-CLICK RESCHEDULE</text>
-  <text x="352" y="188" font-family="Inter, system-ui, sans-serif" font-size="11.5" fill="#E2E8F0">Client moved Thu 02:30 PM →</text>
-  <text x="352" y="208" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="700" fill="#6EE7B7">Friday 11:00 AM IST</text>
-  <text x="352" y="236" font-family="Inter, system-ui, sans-serif" font-size="11" fill="#94A3B8">Previous Thursday slot reopened</text>
-  <text x="352" y="254" font-family="Inter, system-ui, sans-serif" font-size="11" fill="#94A3B8">automatically for new bookings.</text>
+  <rect x="52" y="118" width="164" height="96" rx="14" fill="#EFF6FF" stroke="#BFDBFE"/>
+  <text x="68" y="142" font-family="Inter, system-ui, sans-serif" font-size="9.5" font-weight="700" fill="#2563EB">INSTANT</text>
+  <text x="68" y="164" font-family="Space Grotesk, system-ui, sans-serif" font-size="12.5" font-weight="700" fill="#0F172A">Calendar Invite</text>
+  <text x="68" y="184" font-family="Inter, system-ui, sans-serif" font-size="10.5" fill="#475569">Email + ICS + Intake</text>
+
+  <rect x="238" y="118" width="164" height="96" rx="14" fill="#F0FDFA" stroke="#99F6E4"/>
+  <text x="254" y="142" font-family="Inter, system-ui, sans-serif" font-size="9.5" font-weight="700" fill="#0D9488">24 HOURS PRIOR</text>
+  <text x="254" y="164" font-family="Space Grotesk, system-ui, sans-serif" font-size="12.5" font-weight="700" fill="#0F172A">Attendance Check</text>
+  <text x="254" y="184" font-family="Inter, system-ui, sans-serif" font-size="10.5" fill="#0F766E">Confirm or Reschedule</text>
+
+  <rect x="424" y="118" width="164" height="96" rx="14" fill="#ECFDF5" stroke="#A7F3D0"/>
+  <text x="440" y="142" font-family="Inter, system-ui, sans-serif" font-size="9.5" font-weight="700" fill="#059669">2 HOURS PRIOR</text>
+  <text x="440" y="164" font-family="Space Grotesk, system-ui, sans-serif" font-size="12.5" font-weight="700" fill="#0F172A">Visit Briefing</text>
+  <text x="440" y="184" font-family="Inter, system-ui, sans-serif" font-size="10.5" fill="#065F46">Directions / Join Link</text>
+
+  <!-- Slot Swap Visualization -->
+  <rect x="52" y="232" width="536" height="120" rx="16" fill="#0F172A"/>
+  <text x="76" y="258" font-family="Inter, system-ui, sans-serif" font-size="10" font-weight="700" fill="#5EEAD4">SELF-SERVICE RESCHEDULE FLOW (SIMULATED)</text>
+
+  <rect x="76" y="274" width="196" height="56" rx="10" fill="#1E293B"/>
+  <text x="92" y="296" font-family="Inter, system-ui, sans-serif" font-size="11" font-weight="600" fill="#94A3B8">Thu 02:30 PM Released</text>
+  <text x="92" y="314" font-family="Inter, system-ui, sans-serif" font-size="10" fill="#6EE7B7">Reopened for new clients</text>
+
+  <path d="M284 302H328" stroke="#2DD4BF" stroke-width="2" stroke-dasharray="4 4"/>
+
+  <rect x="340" y="274" width="224" height="56" rx="10" fill="#0D9488" fill-opacity="0.25" stroke="#2DD4BF" stroke-opacity="0.5"/>
+  <text x="356" y="296" font-family="Inter, system-ui, sans-serif" font-size="11.5" font-weight="700" fill="#FFFFFF">Moved → Fri 11:00 AM ✓</text>
+  <text x="356" y="314" font-family="Inter, system-ui, sans-serif" font-size="10" fill="#99F6E4">Advisor &amp; client invites updated</text>
 </svg>

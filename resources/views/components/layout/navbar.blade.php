@@ -6,6 +6,12 @@
 
 @php
     $dropdownProducts = ! empty($allProducts) ? $allProducts : $featuredProducts;
+    $isHome = request()->routeIs('home');
+    $isProducts = request()->routeIs('products.*');
+    $isServices = request()->routeIs('services.*');
+    $isTech = request()->routeIs('technologies.*');
+    $isAbout = request()->routeIs('about.*');
+    $isContact = request()->routeIs('contact.*');
 @endphp
 
 <header
@@ -42,7 +48,8 @@
         <nav aria-label="Primary Navigation" class="hidden md:flex md:items-center md:gap-1 lg:gap-1.5">
             <a
                 href="{{ route('home') }}"
-                class="rounded-lg px-3.5 py-2 text-sm font-medium text-[var(--text-secondary)] transition-colors hover:bg-[var(--bg-subtle)] hover:text-[var(--text-primary)]"
+                @if ($isHome) aria-current="page" @endif
+                class="rounded-lg px-3.5 py-2 text-sm font-medium transition-colors {{ $isHome ? 'bg-[var(--bg-subtle)] text-[var(--text-primary)] font-semibold' : 'text-[var(--text-secondary)] hover:bg-[var(--bg-subtle)] hover:text-[var(--text-primary)]' }}"
             >
                 Home
             </a>
@@ -54,7 +61,7 @@
                     data-dropdown-trigger="nav-products-dropdown"
                     aria-expanded="false"
                     aria-controls="nav-products-dropdown"
-                    class="inline-flex items-center gap-1.5 rounded-lg px-3.5 py-2 text-sm font-medium text-[var(--text-secondary)] transition-colors hover:bg-[var(--bg-subtle)] hover:text-[var(--text-primary)]"
+                    class="inline-flex items-center gap-1.5 rounded-lg px-3.5 py-2 text-sm font-medium transition-colors {{ $isProducts ? 'bg-[var(--bg-subtle)] text-[var(--text-primary)] font-semibold' : 'text-[var(--text-secondary)] hover:bg-[var(--bg-subtle)] hover:text-[var(--text-primary)]' }}"
                 >
                     <span>Products</span>
                     <i data-lucide="chevron-down" data-dropdown-chevron class="h-4 w-4 transition-transform duration-200"></i>
@@ -128,35 +135,39 @@
             </div>
 
             <a
-                href="{{ route('home') }}#services"
-                class="rounded-lg px-3.5 py-2 text-sm font-medium text-[var(--text-secondary)] transition-colors hover:bg-[var(--bg-subtle)] hover:text-[var(--text-primary)]"
+                href="{{ route('services.index') }}"
+                @if ($isServices) aria-current="page" @endif
+                class="rounded-lg px-3.5 py-2 text-sm font-medium transition-colors {{ $isServices ? 'bg-[var(--bg-subtle)] text-[var(--text-primary)] font-semibold' : 'text-[var(--text-secondary)] hover:bg-[var(--bg-subtle)] hover:text-[var(--text-primary)]' }}"
             >
                 Services
             </a>
 
             <a
-                href="{{ route('home') }}#technologies"
-                class="rounded-lg px-3.5 py-2 text-sm font-medium text-[var(--text-secondary)] transition-colors hover:bg-[var(--bg-subtle)] hover:text-[var(--text-primary)]"
+                href="{{ route('technologies.index') }}"
+                @if ($isTech) aria-current="page" @endif
+                class="rounded-lg px-3.5 py-2 text-sm font-medium transition-colors {{ $isTech ? 'bg-[var(--bg-subtle)] text-[var(--text-primary)] font-semibold' : 'text-[var(--text-secondary)] hover:bg-[var(--bg-subtle)] hover:text-[var(--text-primary)]' }}"
             >
                 Technologies
             </a>
 
             <a
-                href="{{ route('home') }}#about"
-                class="rounded-lg px-3.5 py-2 text-sm font-medium text-[var(--text-secondary)] transition-colors hover:bg-[var(--bg-subtle)] hover:text-[var(--text-primary)]"
+                href="{{ route('about.index') }}"
+                @if ($isAbout) aria-current="page" @endif
+                class="rounded-lg px-3.5 py-2 text-sm font-medium transition-colors {{ $isAbout ? 'bg-[var(--bg-subtle)] text-[var(--text-primary)] font-semibold' : 'text-[var(--text-secondary)] hover:bg-[var(--bg-subtle)] hover:text-[var(--text-primary)]' }}"
             >
                 About
             </a>
 
             <a
-                href="#consultation"
-                class="rounded-lg px-3.5 py-2 text-sm font-medium text-[var(--text-secondary)] transition-colors hover:bg-[var(--bg-subtle)] hover:text-[var(--text-primary)]"
+                href="{{ route('contact.index') }}"
+                @if ($isContact) aria-current="page" @endif
+                class="rounded-lg px-3.5 py-2 text-sm font-medium transition-colors {{ $isContact ? 'bg-[var(--bg-subtle)] text-[var(--text-primary)] font-semibold' : 'text-[var(--text-secondary)] hover:bg-[var(--bg-subtle)] hover:text-[var(--text-primary)]' }}"
             >
                 Contact
             </a>
         </nav>
 
-        {{-- Right Actions: Theme Switcher + Let's Talk CTA + Mobile Menu Trigger --}}
+        {{-- Right Actions: Theme Switcher + Book a Demo CTA + Mobile Menu Trigger --}}
         <div class="flex items-center gap-2.5">
             <button
                 type="button"
@@ -175,10 +186,10 @@
             </button>
 
             <a
-                href="#consultation"
+                href="{{ route('demo.show') }}"
                 class="hidden sm:inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold flowiq-btn-primary"
             >
-                <span>Let's Talk</span>
+                <span>Book a Demo</span>
                 <i data-lucide="arrow-right" class="h-4 w-4"></i>
             </a>
 
@@ -215,6 +226,7 @@
                 >
                     Home
                 </a>
+
                 <details class="group rounded-xl">
                     <summary class="flex cursor-pointer list-none items-center justify-between rounded-xl px-3.5 py-2.5 text-base font-medium text-[var(--text-primary)] hover:bg-[var(--bg-subtle)]">
                         <span>Products</span>
@@ -240,32 +252,27 @@
                         @endforeach
                     </div>
                 </details>
+
                 <a
-                    href="{{ route('demo.show') }}"
-                    class="rounded-xl px-3.5 py-2.5 text-base font-medium text-[var(--text-primary)] hover:bg-[var(--bg-subtle)]"
-                >
-                    Book a Demo
-                </a>
-                <a
-                    href="{{ route('home') }}#services"
+                    href="{{ route('services.index') }}"
                     class="rounded-xl px-3.5 py-2.5 text-base font-medium text-[var(--text-primary)] hover:bg-[var(--bg-subtle)]"
                 >
                     Services
                 </a>
                 <a
-                    href="{{ route('home') }}#technologies"
+                    href="{{ route('technologies.index') }}"
                     class="rounded-xl px-3.5 py-2.5 text-base font-medium text-[var(--text-primary)] hover:bg-[var(--bg-subtle)]"
                 >
                     Technologies
                 </a>
                 <a
-                    href="{{ route('home') }}#about"
+                    href="{{ route('about.index') }}"
                     class="rounded-xl px-3.5 py-2.5 text-base font-medium text-[var(--text-primary)] hover:bg-[var(--bg-subtle)]"
                 >
                     About
                 </a>
                 <a
-                    href="#consultation"
+                    href="{{ route('contact.index') }}"
                     class="rounded-xl px-3.5 py-2.5 text-base font-medium text-[var(--text-primary)] hover:bg-[var(--bg-subtle)]"
                 >
                     Contact
@@ -274,10 +281,10 @@
 
             <div class="border-t border-[var(--border-subtle)] pt-4">
                 <a
-                    href="#consultation"
+                    href="{{ route('demo.show') }}"
                     class="flex w-full items-center justify-center gap-2 rounded-xl px-4 py-3 text-sm font-semibold flowiq-btn-primary"
                 >
-                    <span>Let's Talk</span>
+                    <span>Book a Demo</span>
                     <i data-lucide="arrow-right" class="h-4 w-4"></i>
                 </a>
             </div>

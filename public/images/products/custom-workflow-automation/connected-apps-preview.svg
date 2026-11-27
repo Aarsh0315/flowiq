@@ -1,27 +1,41 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" fill="none">
-  <rect width="640" height="400" rx="22" fill="#F8FAFC"/>
-  <rect x="24" y="22" width="310" height="26" rx="13" fill="#FFFFFF" stroke="#E2E8F0"/>
-  <text x="40" y="39" font-family="Inter, system-ui, sans-serif" font-size="10.5" font-weight="600" fill="#475569">Concept Preview · Multi-Application Harmony</text>
+  <rect width="640" height="400" rx="22" fill="#0F172A"/>
+  <rect x="24" y="20" width="312" height="26" rx="13" fill="#1E293B" stroke="#334155"/>
+  <text x="40" y="37" font-family="Inter, system-ui, sans-serif" font-size="10.5" font-weight="600" fill="#93C5FD">Concept Preview · Connected Business Systems</text>
 
-  <rect x="32" y="68" width="576" height="304" rx="22" fill="#0F172A"/>
-  <text x="58" y="102" font-family="Space Grotesk, system-ui, sans-serif" font-size="16" font-weight="700" fill="#FFFFFF">Connect Legacy, Cloud &amp; Custom Software Seamlessly</text>
-  <text x="58" y="122" font-family="Inter, system-ui, sans-serif" font-size="11.5" fill="#94A3B8">Vendor-independent orchestration combining custom Laravel services with workflow APIs.</text>
+  <text x="44" y="76" font-family="Space Grotesk, system-ui, sans-serif" font-size="16" font-weight="700" fill="#FFFFFF">Vendor-Independent Multi-Application Orchestration</text>
 
-  <rect x="58" y="152" width="162" height="178" rx="16" fill="#1E293B"/>
-  <text x="76" y="180" font-family="Inter, system-ui, sans-serif" font-size="10" font-weight="700" fill="#60A5FA">HR &amp; OPERATIONS</text>
-  <text x="76" y="208" font-family="Inter, system-ui, sans-serif" font-size="11.5" fill="#F8FAFC">Onboarding tasks,</text>
-  <text x="76" y="226" font-family="Inter, system-ui, sans-serif" font-size="11.5" fill="#F8FAFC">role access &amp;</text>
-  <text x="76" y="244" font-family="Inter, system-ui, sans-serif" font-size="11.5" fill="#F8FAFC">asset checklists</text>
+  <!-- Central Orchestration Hub -->
+  <rect x="228" y="152" width="184" height="96" rx="20" fill="#2563EB" stroke="#60A5FA" stroke-width="1.5"/>
+  <text x="320" y="192" text-anchor="middle" font-family="Space Grotesk, system-ui, sans-serif" font-size="14" font-weight="700" fill="#FFFFFF">FlowIQ Core Hub</text>
+  <text x="320" y="214" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="10.5" fill="#DBEAFE">Validation · Queues · Audit</text>
 
-  <rect x="239" y="152" width="162" height="178" rx="16" fill="#1E293B"/>
-  <text x="257" y="180" font-family="Inter, system-ui, sans-serif" font-size="10" font-weight="700" fill="#34D399">FINANCE &amp; ERP</text>
-  <text x="257" y="208" font-family="Inter, system-ui, sans-serif" font-size="11.5" fill="#F8FAFC">Purchase approvals,</text>
-  <text x="257" y="226" font-family="Inter, system-ui, sans-serif" font-size="11.5" fill="#F8FAFC">billing triggers &amp;</text>
-  <text x="257" y="244" font-family="Inter, system-ui, sans-serif" font-size="11.5" fill="#F8FAFC">reconciliation</text>
+  <!-- Spoke Lines -->
+  <path d="M184 140L228 176" stroke="#60A5FA" stroke-width="2" stroke-dasharray="4 4"/>
+  <path d="M184 268L228 224" stroke="#34D399" stroke-width="2" stroke-dasharray="4 4"/>
+  <path d="M412 176L456 140" stroke="#A78BFA" stroke-width="2" stroke-dasharray="4 4"/>
+  <path d="M412 224L456 268" stroke="#FCD34D" stroke-width="2" stroke-dasharray="4 4"/>
 
-  <rect x="420" y="152" width="162" height="178" rx="16" fill="#1E293B"/>
-  <text x="438" y="180" font-family="Inter, system-ui, sans-serif" font-size="10" font-weight="700" fill="#A78BFA">CRM &amp; PORTALS</text>
-  <text x="438" y="208" font-family="Inter, system-ui, sans-serif" font-size="11.5" fill="#F8FAFC">Account provisioning,</text>
-  <text x="438" y="226" font-family="Inter, system-ui, sans-serif" font-size="11.5" fill="#F8FAFC">status webhooks &amp;</text>
-  <text x="438" y="244" font-family="Inter, system-ui, sans-serif" font-size="11.5" fill="#F8FAFC">team notifications</text>
+  <!-- 4 Connected Business App Cards -->
+  <rect x="36" y="102" width="148" height="78" rx="14" fill="#1E293B" stroke="#334155"/>
+  <text x="52" y="128" font-family="Inter, system-ui, sans-serif" font-size="10" font-weight="700" fill="#60A5FA">CRM &amp; SALES</text>
+  <text x="52" y="150" font-family="Inter, system-ui, sans-serif" font-size="11.5" font-weight="600" fill="#F8FAFC">Contract &amp; Account</text>
+  <text x="52" y="166" font-family="Inter, system-ui, sans-serif" font-size="10" fill="#94A3B8">Bi-directional sync</text>
+
+  <rect x="36" y="232" width="148" height="78" rx="14" fill="#1E293B" stroke="#334155"/>
+  <text x="52" y="258" font-family="Inter, system-ui, sans-serif" font-size="10" font-weight="700" fill="#34D399">FINANCE &amp; ERP</text>
+  <text x="52" y="280" font-family="Inter, system-ui, sans-serif" font-size="11.5" font-weight="600" fill="#F8FAFC">Billing &amp; Ledgers</text>
+  <text x="52" y="296" font-family="Inter, system-ui, sans-serif" font-size="10" fill="#94A3B8">Verified milestones</text>
+
+  <rect x="456" y="102" width="148" height="78" rx="14" fill="#1E293B" stroke="#334155"/>
+  <text x="472" y="128" font-family="Inter, system-ui, sans-serif" font-size="10" font-weight="700" fill="#A78BFA">HR &amp; ACCESS</text>
+  <text x="472" y="150" font-family="Inter, system-ui, sans-serif" font-size="11.5" font-weight="600" fill="#F8FAFC">Role Provisioning</text>
+  <text x="472" y="166" font-family="Inter, system-ui, sans-serif" font-size="10" fill="#94A3B8">Onboarding tasks</text>
+
+  <rect x="456" y="232" width="148" height="78" rx="14" fill="#1E293B" stroke="#334155"/>
+  <text x="472" y="258" font-family="Inter, system-ui, sans-serif" font-size="10" font-weight="700" fill="#FCD34D">CUSTOM PORTALS</text>
+  <text x="472" y="280" font-family="Inter, system-ui, sans-serif" font-size="11.5" font-weight="600" fill="#F8FAFC">Client Workspaces</text>
+  <text x="472" y="296" font-family="Inter, system-ui, sans-serif" font-size="10" fill="#94A3B8">REST &amp; Webhooks</text>
+
+  <text x="320" y="362" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="11" fill="#94A3B8">Combines Laravel backend services with REST APIs, webhooks, and workflow engines.</text>
 </svg>

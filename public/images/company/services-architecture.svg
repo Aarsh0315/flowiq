@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 460" fill="none">
+  <defs>
+    <linearGradient id="srvBg" x1="0" y1="0" x2="640" y2="460" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#EFF6FF"/>
+      <stop offset="55%" stop-color="#F8FAFC"/>
+      <stop offset="100%" stop-color="#FFFFFF"/>
+    </linearGradient>
+    <filter id="srvShadow" x="-8%" y="-8%" width="116%" height="120%">
+      <feDropShadow dx="0" dy="12" stdDeviation="16" flood-color="#0F172A" flood-opacity="0.08"/>
+    </filter>
+  </defs>
+
+  <rect width="640" height="460" rx="24" fill="url(#srvBg)"/>
+  <rect x="28" y="24" width="296" height="28" rx="14" fill="#FFFFFF" stroke="#E2E8F0"/>
+  <circle cx="44" cy="38" r="4.5" fill="#2563EB"/>
+  <text x="56" y="42" font-family="Inter, system-ui, sans-serif" font-size="11" font-weight="600" fill="#334155">FlowIQ Custom Engineering &amp; Automation</text>
+
+  <g filter="url(#srvShadow)">
+    <rect x="44" y="68" width="552" height="356" rx="24" fill="#0F172A"/>
+    <text x="72" y="106" font-family="Space Grotesk, system-ui, sans-serif" font-size="16" font-weight="700" fill="#FFFFFF">End-to-End Business Solution Architecture</text>
+    <text x="72" y="126" font-family="Inter, system-ui, sans-serif" font-size="11.5" fill="#94A3B8">Designed around your operational goals, security rules, and existing systems</text>
+
+    <!-- 3 Architectural Layers -->
+    <rect x="72" y="150" width="496" height="72" rx="14" fill="#1E293B" stroke="#334155"/>
+    <text x="92" y="176" font-family="Inter, system-ui, sans-serif" font-size="10" font-weight="700" fill="#60A5FA">01 · CUSTOMER &amp; TEAM TOUCHPOINTS</text>
+    <text x="92" y="198" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="600" fill="#F8FAFC">Web Portals · Conversational AI · Document Intake · Executive Dashboards</text>
+
+    <rect x="72" y="236" width="496" height="76" rx="14" fill="#1D4ED8" fill-opacity="0.28" stroke="#3B82F6"/>
+    <text x="92" y="262" font-family="Inter, system-ui, sans-serif" font-size="10" font-weight="700" fill="#93C5FD">02 · FLOWIQ ORCHESTRATION &amp; BUSINESS LOGIC</text>
+    <text x="92" y="286" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="600" fill="#FFFFFF">Custom Laravel Software · Validation Rules · Human Approvals · RPA &amp; Workflows</text>
+
+    <rect x="72" y="326" width="496" height="72" rx="14" fill="#1E293B" stroke="#334155"/>
+    <text x="92" y="352" font-family="Inter, system-ui, sans-serif" font-size="10" font-weight="700" fill="#6EE7B7">03 · CONNECTED DATA &amp; ENTERPRISE SYSTEMS</text>
+    <text x="92" y="374" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="600" fill="#F8FAFC">MySQL Databases · REST APIs &amp; Webhooks · CRM · ERP &amp; Accounting</text>
+  </g>
+</svg>

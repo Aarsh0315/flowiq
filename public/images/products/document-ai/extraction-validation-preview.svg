@@ -1,24 +1,41 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" fill="none">
   <rect width="640" height="400" rx="22" fill="#F8FAFC"/>
-  <rect x="24" y="22" width="302" height="26" rx="13" fill="#FFFBEB" stroke="#FDE68A"/>
-  <text x="40" y="39" font-family="Inter, system-ui, sans-serif" font-size="10.5" font-weight="600" fill="#B45309">Concept Preview · Deterministic Validation Gates</text>
+  <rect x="24" y="20" width="306" height="26" rx="13" fill="#FFFBEB" stroke="#FDE68A"/>
+  <text x="40" y="37" font-family="Inter, system-ui, sans-serif" font-size="10.5" font-weight="600" fill="#B45309">Concept Preview · Deterministic Validation Gates</text>
 
-  <rect x="32" y="68" width="576" height="304" rx="22" fill="#FFFFFF" stroke="#E2E8F0"/>
-  <text x="58" y="102" font-family="Space Grotesk, system-ui, sans-serif" font-size="16" font-weight="700" fill="#0F172A">Catch Discrepancies Before Records Enter Your Database</text>
+  <rect x="28" y="62" width="584" height="314" rx="22" fill="#FFFFFF" stroke="#CBD5E1"/>
+  <text x="52" y="96" font-family="Space Grotesk, system-ui, sans-serif" font-size="15" font-weight="700" fill="#0F172A">Extracted Invoice Table Paired With Programmatic Math Rules</text>
 
-  <rect x="58" y="130" width="250" height="212" rx="16" fill="#F8FAFC" stroke="#CBD5E1"/>
-  <text x="76" y="158" font-family="Inter, system-ui, sans-serif" font-size="10" font-weight="700" fill="#D97706">EXTRACTION LAYER</text>
-  <text x="76" y="184" font-family="Inter, system-ui, sans-serif" font-size="11.5" fill="#0F172A">• Header &amp; date normalization</text>
-  <text x="76" y="208" font-family="Inter, system-ui, sans-serif" font-size="11.5" fill="#0F172A">• Multi-row table extraction</text>
-  <text x="76" y="232" font-family="Inter, system-ui, sans-serif" font-size="11.5" fill="#0F172A">• Tax &amp; currency code parsing</text>
-  <text x="76" y="256" font-family="Inter, system-ui, sans-serif" font-size="11.5" fill="#0F172A">• Purchase order cross-match</text>
+  <!-- Left Extracted Table -->
+  <rect x="52" y="116" width="270" height="236" rx="16" fill="#F8FAFC" stroke="#E2E8F0"/>
+  <rect x="68" y="134" width="238" height="32" rx="8" fill="#FEF3C7"/>
+  <text x="80" y="154" font-family="Inter, system-ui, sans-serif" font-size="10.5" font-weight="700" fill="#92400E">Header: #INV-4092 · Apex Industrial</text>
 
-  <rect x="332" y="130" width="250" height="212" rx="16" fill="#0F172A"/>
-  <text x="350" y="158" font-family="Inter, system-ui, sans-serif" font-size="10" font-weight="700" fill="#6EE7B7">VALIDATION CHECKS (SIMULATED)</text>
-  <text x="350" y="186" font-family="Inter, system-ui, sans-serif" font-size="11.5" fill="#6EE7B7">✓ Sum of line items === Subtotal</text>
-  <text x="350" y="210" font-family="Inter, system-ui, sans-serif" font-size="11.5" fill="#6EE7B7">✓ Vendor ID matched in master list</text>
-  <text x="350" y="234" font-family="Inter, system-ui, sans-serif" font-size="11.5" fill="#6EE7B7">✓ No duplicate invoice number</text>
-  <rect x="350" y="264" width="214" height="52" rx="10" fill="#1E293B"/>
-  <text x="364" y="286" font-family="Inter, system-ui, sans-serif" font-size="10.5" font-weight="600" fill="#FCD34D">Mismatch Rule:</text>
-  <text x="364" y="304" font-family="Inter, system-ui, sans-serif" font-size="10" fill="#CBD5E1">Routes anomalies to human review queue</text>
+  <rect x="68" y="176" width="238" height="32" rx="7" fill="#FFFFFF" stroke="#E2E8F0"/>
+  <text x="80" y="196" font-family="Inter, system-ui, sans-serif" font-size="10.5" fill="#0F172A">Row 1: Valve Assembly (x10)</text>
+  <text x="292" y="196" text-anchor="end" font-family="Inter, system-ui, sans-serif" font-size="10.5" font-weight="600" fill="#0F172A">42,000</text>
+
+  <rect x="68" y="216" width="238" height="32" rx="7" fill="#FFFFFF" stroke="#E2E8F0"/>
+  <text x="80" y="236" font-family="Inter, system-ui, sans-serif" font-size="10.5" fill="#0F172A">Row 2: Pressure Sensor (x4)</text>
+  <text x="292" y="236" text-anchor="end" font-family="Inter, system-ui, sans-serif" font-size="10.5" font-weight="600" fill="#0F172A">18,000</text>
+
+  <rect x="68" y="264" width="238" height="68" rx="10" fill="#ECFDF5" stroke="#A7F3D0"/>
+  <text x="80" y="288" font-family="Inter, system-ui, sans-serif" font-size="10.5" fill="#065F46">Subtotal: 60,000  |  Tax: 10,800</text>
+  <text x="80" y="312" font-family="Space Grotesk, system-ui, sans-serif" font-size="12.5" font-weight="700" fill="#064E3B">Verified Total: INR 70,800</text>
+
+  <!-- Right Validation Engine -->
+  <rect x="342" y="116" width="246" height="236" rx="16" fill="#0F172A"/>
+  <text x="362" y="146" font-family="Inter, system-ui, sans-serif" font-size="10" font-weight="700" fill="#FCD34D">DETERMINISTIC RULE CHECKS</text>
+
+  <rect x="362" y="162" width="206" height="36" rx="8" fill="#1E293B"/>
+  <text x="376" y="184" font-family="Inter, system-ui, sans-serif" font-size="10.5" font-weight="600" fill="#6EE7B7">✓ Line Sum === Subtotal</text>
+
+  <rect x="362" y="206" width="206" height="36" rx="8" fill="#1E293B"/>
+  <text x="376" y="228" font-family="Inter, system-ui, sans-serif" font-size="10.5" font-weight="600" fill="#6EE7B7">✓ Vendor Matched PO #812</text>
+
+  <rect x="362" y="250" width="206" height="36" rx="8" fill="#1E293B"/>
+  <text x="376" y="272" font-family="Inter, system-ui, sans-serif" font-size="10.5" font-weight="600" fill="#6EE7B7">✓ Duplicate Invoice Check Clean</text>
+
+  <text x="362" y="316" font-family="Inter, system-ui, sans-serif" font-size="10" fill="#94A3B8">Any mismatch pauses auto-export &amp;</text>
+  <text x="362" y="332" font-family="Inter, system-ui, sans-serif" font-size="10" fill="#94A3B8">flags finance review immediately.</text>
 </svg>

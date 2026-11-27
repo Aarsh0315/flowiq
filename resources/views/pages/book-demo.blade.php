@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
 @section('content')
-    {{-- Book a Demo Page (Dedicated Non-Transmitting Product Walkthrough Preview) --}}
+    {{-- Book a Demo Page (Refined Enterprise 2-Column Non-Transmitting Product Walkthrough Preview) --}}
     <section
         id="consultation"
         aria-labelledby="book-demo-heading"
@@ -66,7 +66,7 @@
                     {{-- What to Expect --}}
                     <div class="rounded-3xl p-6 flowiq-card">
                         <h2 class="font-display text-base font-bold text-[var(--text-primary)]">
-                            What we cover in a walkthrough
+                            Walkthrough &amp; discussion areas
                         </h2>
                         <ul class="mt-4 space-y-3 text-sm text-[var(--text-secondary)]">
                             @foreach (($topics ?? []) as $topic)
@@ -113,7 +113,7 @@
                             width="640"
                             height="480"
                             loading="lazy"
-                            class="h-auto w-full rounded-2xl border border-[var(--border-subtle)]"
+                            class="h-auto w-full flowiq-visual-frame"
                         >
                         <figcaption class="mt-2.5 flex items-center justify-between px-1 text-[11px] text-[var(--text-secondary)]">
                             <span>Concept Interface Preview · Fictional Example Data</span>
@@ -126,7 +126,7 @@
                     </figure>
                 </div>
 
-                {{-- Right Column (7 Cols): Clean Non-Transmitting Demo Booking Preview Form --}}
+                {{-- Right Column (7 Cols): Polished Non-Transmitting Demo Booking Preview Form --}}
                 <div class="min-w-0 lg:col-span-7" data-gsap-reveal>
                     <div class="rounded-3xl p-6 shadow-sm sm:p-8 lg:p-10 flowiq-card">
                         <div class="mb-6 flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border-subtle)] pb-4">
@@ -135,11 +135,11 @@
                                     Request a Product Demo
                                 </h2>
                                 <p class="mt-1 text-xs text-[var(--text-secondary)]">
-                                    UI Preview Mode · Fields omit submission names so no personal data leaves your browser.
+                                    Development UI Preview · Inputs omit submission names so zero personal data leaves your browser.
                                 </p>
                             </div>
                             <span class="rounded-full bg-[var(--bg-badge)] px-3 py-1 text-[11px] font-semibold text-[var(--accent-primary)]">
-                                Preview Only
+                                Development Preview
                             </span>
                         </div>
 
@@ -159,9 +159,10 @@
                                         type="text"
                                         id="demo_first_name"
                                         data-preview-field="first_name"
+                                        data-preview-required="true"
                                         autocomplete="off"
                                         placeholder="First name"
-                                        class="mt-1.5 w-full rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-primary)] px-3.5 py-2.5 text-sm text-[var(--text-primary)] placeholder:text-[var(--text-secondary)]/60 focus:border-[var(--accent-primary)] focus:outline-none"
+                                        class="mt-1.5 flowiq-input"
                                     >
                                 </div>
 
@@ -173,14 +174,15 @@
                                         type="text"
                                         id="demo_last_name"
                                         data-preview-field="last_name"
+                                        data-preview-required="true"
                                         autocomplete="off"
                                         placeholder="Last name"
-                                        class="mt-1.5 w-full rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-primary)] px-3.5 py-2.5 text-sm text-[var(--text-primary)] placeholder:text-[var(--text-secondary)]/60 focus:border-[var(--accent-primary)] focus:outline-none"
+                                        class="mt-1.5 flowiq-input"
                                     >
                                 </div>
                             </div>
 
-                            {{-- Row 2: Business Email & Phone Number with Country Code --}}
+                            {{-- Row 2: Business Email & Integrated Country Code + Phone --}}
                             <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
                                 <div>
                                     <label for="demo_business_email" class="block text-xs font-semibold text-[var(--text-primary)]">
@@ -190,9 +192,10 @@
                                         type="email"
                                         id="demo_business_email"
                                         data-preview-field="business_email"
+                                        data-preview-required="true"
                                         autocomplete="off"
                                         placeholder="name@company-example.invalid"
-                                        class="mt-1.5 w-full rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-primary)] px-3.5 py-2.5 text-sm text-[var(--text-primary)] placeholder:text-[var(--text-secondary)]/60 focus:border-[var(--accent-primary)] focus:outline-none"
+                                        class="mt-1.5 flowiq-input"
                                     >
                                 </div>
 
@@ -200,13 +203,13 @@
                                     <label for="demo_phone_number" class="block text-xs font-semibold text-[var(--text-primary)]">
                                         Phone Number (with Country Code) <span class="text-[var(--accent-primary)]">*</span>
                                     </label>
-                                    <div class="mt-1.5 flex gap-2">
+                                    <div class="mt-1.5 flex overflow-hidden rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-primary)] transition-all focus-within:border-[var(--accent-primary)] focus-within:ring-3 focus-within:ring-[#2563EB]/14">
                                         <label for="demo_country_code" class="sr-only">Country Dialing Code</label>
                                         <select
                                             id="demo_country_code"
                                             data-preview-field="country_code"
                                             aria-label="Country dialing code"
-                                            class="w-[42%] shrink-0 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-primary)] px-2.5 py-2.5 text-xs text-[var(--text-primary)] focus:border-[var(--accent-primary)] focus:outline-none"
+                                            class="w-[44%] shrink-0 border-r border-[var(--border-subtle)] bg-[var(--bg-secondary)]/65 px-2.5 py-2.5 text-xs font-medium text-[var(--text-primary)] focus:outline-none"
                                         >
                                             @foreach (($dial_codes ?? []) as $code)
                                                 <option value="{{ $code }}">{{ $code }}</option>
@@ -217,9 +220,10 @@
                                             type="tel"
                                             id="demo_phone_number"
                                             data-preview-field="phone_number"
+                                            data-preview-required="true"
                                             autocomplete="off"
                                             placeholder="98765 00000"
-                                            class="min-w-0 flex-1 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-primary)] px-3 py-2.5 text-sm text-[var(--text-primary)] placeholder:text-[var(--text-secondary)]/60 focus:border-[var(--accent-primary)] focus:outline-none"
+                                            class="min-w-0 flex-1 bg-transparent px-3 py-2.5 text-sm text-[var(--text-primary)] placeholder:text-[var(--text-secondary)]/60 focus:outline-none"
                                         >
                                     </div>
                                 </div>
@@ -235,9 +239,10 @@
                                         type="text"
                                         id="demo_company_name"
                                         data-preview-field="company_name"
+                                        data-preview-required="true"
                                         autocomplete="off"
                                         placeholder="Your organization"
-                                        class="mt-1.5 w-full rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-primary)] px-3.5 py-2.5 text-sm text-[var(--text-primary)] placeholder:text-[var(--text-secondary)]/60 focus:border-[var(--accent-primary)] focus:outline-none"
+                                        class="mt-1.5 flowiq-input"
                                     >
                                 </div>
 
@@ -248,7 +253,8 @@
                                     <select
                                         id="demo_country"
                                         data-preview-field="country"
-                                        class="mt-1.5 w-full rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-primary)] px-3.5 py-2.5 text-sm text-[var(--text-primary)] focus:border-[var(--accent-primary)] focus:outline-none"
+                                        data-preview-required="true"
+                                        class="mt-1.5 flowiq-input"
                                     >
                                         <option value="">Select country...</option>
                                         @foreach (($countries ?? []) as $country)
@@ -267,7 +273,8 @@
                                     <select
                                         id="demo_interested_product"
                                         data-preview-field="interested_product"
-                                        class="mt-1.5 w-full rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-primary)] px-3.5 py-2.5 text-sm text-[var(--text-primary)] focus:border-[var(--accent-primary)] focus:outline-none"
+                                        data-preview-required="true"
+                                        class="mt-1.5 flowiq-input"
                                     >
                                         <option value="">Select a product...</option>
                                         @foreach (($products ?? []) as $prod)
@@ -289,7 +296,7 @@
                                     <select
                                         id="demo_preferred_language"
                                         data-preview-field="preferred_language"
-                                        class="mt-1.5 w-full rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-primary)] px-3.5 py-2.5 text-sm text-[var(--text-primary)] focus:border-[var(--accent-primary)] focus:outline-none"
+                                        class="mt-1.5 flowiq-input"
                                     >
                                         <option value="">Select preferred language...</option>
                                         @foreach (($languages ?? []) as $lang)
@@ -307,23 +314,35 @@
                                 <textarea
                                     id="demo_business_requirements"
                                     data-preview-field="business_requirements"
+                                    data-preview-required="true"
                                     rows="4"
                                     placeholder="Share the workflows, customer channels, or business systems you would like to connect..."
-                                    class="mt-1.5 w-full rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-primary)] px-3.5 py-2.5 text-sm text-[var(--text-primary)] placeholder:text-[var(--text-secondary)]/60 focus:border-[var(--accent-primary)] focus:outline-none"
+                                    class="mt-1.5 flowiq-input"
                                 ></textarea>
                             </div>
 
                             {{-- Row 6: Explicit Privacy & Preview Consent --}}
-                            <div class="flex items-start gap-2.5">
-                                <input
-                                    type="checkbox"
-                                    id="demo_privacy_consent"
-                                    data-preview-field="privacy_consent"
-                                    class="mt-0.5 h-4 w-4 rounded border-[var(--border-strong)] accent-[#2563EB]"
-                                >
-                                <label for="demo_privacy_consent" class="text-xs leading-relaxed text-[var(--text-secondary)]">
-                                    I acknowledge that this form is a <strong>non-transmitting development UI preview</strong> and does not collect, store, or transmit personal data.
-                                </label>
+                            <div class="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-secondary)]/55 p-3.5">
+                                <div class="flex items-start gap-2.5">
+                                    <input
+                                        type="checkbox"
+                                        id="demo_privacy_consent"
+                                        data-preview-field="privacy_consent"
+                                        class="mt-0.5 h-4 w-4 rounded border-[var(--border-strong)] accent-[#2563EB]"
+                                    >
+                                    <label for="demo_privacy_consent" class="text-xs leading-relaxed text-[var(--text-secondary)]">
+                                        I acknowledge that this form is a <strong>non-transmitting development UI preview</strong> and does not collect, store, or transmit personal data. Review our <a href="{{ route('legal.show', 'privacy-policy') }}" class="font-semibold text-[var(--accent-primary)] hover:underline">Draft Privacy Policy</a>.
+                                    </label>
+                                </div>
+                            </div>
+
+                            {{-- Local Validation Presentation Banner --}}
+                            <div
+                                data-preview-validation-banner
+                                role="alert"
+                                class="hidden rounded-2xl border border-red-500/35 bg-red-500/10 p-3.5 text-xs text-red-700 dark:text-red-300"
+                            >
+                                Highlighted required fields are empty in this local preview check.
                             </div>
 
                             {{-- Honest Preview Feedback Banner (No Fake Submission Success) --}}
@@ -337,7 +356,7 @@
                                     Development Preview Mode — No Submission Sent
                                 </p>
                                 <p class="mt-1 text-[var(--text-secondary)]">
-                                    Your demo request preview was verified locally in your browser. Backend persistence and email dispatch are intentionally inactive in this milestone so zero personal information is transmitted.
+                                    Your demo request preview was checked locally in your browser. Backend persistence and email dispatch are intentionally inactive in this milestone so zero personal information is transmitted.
                                 </p>
                             </div>
 

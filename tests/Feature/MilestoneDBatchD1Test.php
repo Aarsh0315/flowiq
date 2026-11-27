@@ -19,7 +19,7 @@ class MilestoneDBatchD1Test extends TestCase
             ],
             'email-automation' => [
                 'status' => 'Concept Preview',
-                'svg' => '/images/products/email-automation/hero-mockup.svg',
+                'email_preview' => 'data-em-demo',
             ],
         ];
 
@@ -35,6 +35,11 @@ class MilestoneDBatchD1Test extends TestCase
                 $response->assertDontSee('FAQPage', false);
             } else {
                 $response->assertSee('FAQPage', false);
+                if (isset($expected['email_preview'])) {
+                    $response->assertSee($expected['email_preview'], false);
+                    $response->assertSee('Awaiting human approval', false);
+                    $response->assertSee('Potential integrations', false);
+                }
             }
             $response->assertDontSee('Laravel', false);
             $response->assertDontSee('MySQL', false);

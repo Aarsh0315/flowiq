@@ -53,6 +53,7 @@ class ProductController extends Controller
             'whatsapp-automation' => 'pages.products.whatsapp',
             'instagram-automation' => 'pages.products.instagram',
             'ai-chatbots-and-assistants' => 'pages.products.chatbots',
+            'email-automation' => 'pages.products.email',
             default => 'pages.products.show',
         };
 

@@ -123,3 +123,7 @@ The fictional Studio Vale post, Arc lamp vector illustration, comment and privat
 ## Phase E2.3 AI Chatbots
 
 The fictional Fieldnote Home storefront, product silhouettes, and website chat are original FlowIQ layouts rendered in HTML and CSS. The sample policies and conversation outcomes are authored fictional content. The interface reuses the locally bundled Lucide icons and Inter font listed above.
+
+## Phase E2.4 Email Automation
+
+The Studio Vale inbox and quotation enquiry are original HTML and CSS mockups with fictional data. Gmail, Google Sheets and Google Calendar reuse the local CC0 1.0 Simple Icons assets. Microsoft Outlook is identified by name alongside a generic Lucide envelope icon. Icons represent proposed connections.

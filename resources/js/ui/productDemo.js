@@ -1,11 +1,12 @@
 /**
- * Interactive Side-by-Side Product Demonstration & Branching Workflow Controller (Milestone C).
+ * Configurable Multi-Product Interactive Demonstration & Workflow Controller (Milestones C & D).
  *
- * Safeguards:
- *   - Incrementing `runToken` + timer queue teardown prevents overlapping animations on rapid clicks
+ * Supports all 10 FlowIQ product simulation modes (`whatsapp`, `voice`, `chatbot`, `email`,
+ * `crm`, `document`, `appointment`, `ecommerce`, `bi`, `workflow`) with:
+ *   - Incrementing `runToken` + timer queue teardown preventing overlapping animations
  *   - Accessible WAI-ARIA tabs with Left/Right/Home/End keyboard navigation
- *   - Respects `prefers-reduced-motion` with instant step completion
- *   - Operates strictly on local fictional simulation config (zero network requests)
+ *   - `prefers-reduced-motion` instant execution support
+ *   - Strictly local fictional simulation data (zero network requests or hardware access)
  */
 export function initProductDemo(prefersReducedMotion = false) {
     const root = document.querySelector('[data-product-demo-root]');
@@ -29,9 +30,13 @@ export function initProductDemo(prefersReducedMotion = false) {
     const startLabel = root.querySelector('[data-demo-start-label]');
     const resetBtn = root.querySelector('[data-demo-reset]');
 
-    // Smartphone conversation elements
+    // Primary simulation interface elements
     const customerNameEl = root.querySelector('[data-demo-customer-name]');
     const customerOrgEl = root.querySelector('[data-demo-customer-org]');
+    const simSubjectEl = root.querySelector('[data-sim-subject]');
+    const simBadgeListEl = root.querySelector('[data-sim-badge-list]');
+    const simWaveformEl = root.querySelector('[data-sim-waveform]');
+    const simChartBars = Array.from(root.querySelectorAll('[data-sim-chart-bar]'));
     const simStateEl = root.querySelector('[data-demo-sim-state]');
     const incomingTextEl = root.querySelector('[data-chat-incoming-text]');
     const processingPill = root.querySelector('[data-chat-processing]');
@@ -67,6 +72,20 @@ export function initProductDemo(prefersReducedMotion = false) {
             fn();
         }, delayMs);
         pendingTimers.push(timerId);
+    };
+
+    const setWaveformActive = (active) => {
+        if (!simWaveformEl) return;
+        const bars = Array.from(simWaveformEl.querySelectorAll('[data-wave-bar]'));
+        bars.forEach((bar, i) => {
+            if (active && !prefersReducedMotion) {
+                bar.classList.add('animate-pulse');
+                bar.style.height = `${16 + ((i * 11) % 24)}px`;
+            } else {
+                bar.classList.remove('animate-pulse');
+                bar.style.height = `${8 + ((i * 7) % 14)}px`;
+            }
+        });
     };
 
     const updateTabAppearance = (selectedIndex) => {
@@ -176,17 +195,41 @@ export function initProductDemo(prefersReducedMotion = false) {
 
     const populateScenarioText = (scenario) => {
         if (!scenario) return;
-        if (customerNameEl) customerNameEl.textContent = scenario.customer_name;
-        if (customerOrgEl) customerOrgEl.textContent = scenario.customer_org;
-        if (incomingTextEl) incomingTextEl.textContent = scenario.incoming_message;
-        if (processingTextEl) processingTextEl.textContent = scenario.processing_note;
-        if (replyTextEl) replyTextEl.textContent = scenario.automated_response;
-        if (syncTextEl) syncTextEl.textContent = scenario.system_update;
-        if (branchBadgeEl) branchBadgeEl.textContent = scenario.branch_badge;
-        if (demoProcessingEl) demoProcessingEl.textContent = scenario.processing_note;
-        if (demoActionEl) demoActionEl.textContent = scenario.business_action;
-        if (demoSystemUpdateEl) demoSystemUpdateEl.textContent = scenario.system_update;
-        if (demoOutcomeEl) demoOutcomeEl.textContent = scenario.final_outcome;
+        if (customerNameEl) customerNameEl.textContent = scenario.customer_name || '';
+        if (customerOrgEl) customerOrgEl.textContent = scenario.customer_org || '';
+        if (simSubjectEl && scenario.subject) simSubjectEl.textContent = scenario.subject;
+        if (incomingTextEl) incomingTextEl.textContent = scenario.incoming_message || '';
+        if (processingTextEl) processingTextEl.textContent = scenario.processing_note || '';
+        if (replyTextEl) replyTextEl.textContent = scenario.automated_response || '';
+        if (syncTextEl) syncTextEl.textContent = scenario.system_update || '';
+        if (branchBadgeEl) branchBadgeEl.textContent = scenario.branch_badge || '';
+        if (demoProcessingEl) demoProcessingEl.textContent = scenario.processing_note || '';
+        if (demoActionEl) demoActionEl.textContent = scenario.business_action || '';
+        if (demoSystemUpdateEl) demoSystemUpdateEl.textContent = scenario.system_update || '';
+        if (demoOutcomeEl) demoOutcomeEl.textContent = scenario.final_outcome || '';
+
+        if (simBadgeListEl && Array.isArray(scenario.meta_pills)) {
+            simBadgeListEl.innerHTML = '';
+            scenario.meta_pills.forEach((pillText) => {
+                const span = document.createElement('span');
+                span.className =
+                    'rounded-lg border border-slate-700 bg-slate-800/90 px-2.5 py-1 text-[10px] font-semibold text-slate-200';
+                span.textContent = pillText;
+                simBadgeListEl.appendChild(span);
+            });
+        }
+
+        if (simChartBars.length > 0 && Array.isArray(scenario.chart_bars)) {
+            simChartBars.forEach((barEl, idx) => {
+                const pct = scenario.chart_bars[idx] ?? 50;
+                const fill = barEl.querySelector('[data-bar-fill]');
+                const label = barEl.querySelector('[data-bar-label]');
+                if (fill) fill.style.height = `${Math.max(18, Math.min(96, Number(pct)))}%`;
+                if (label && Array.isArray(scenario.chart_labels) && scenario.chart_labels[idx]) {
+                    label.textContent = scenario.chart_labels[idx];
+                }
+            });
+        }
     };
 
     const setChatVisibility = ({ showProcessing, showReply, showSync, showHint }) => {
@@ -209,6 +252,7 @@ export function initProductDemo(prefersReducedMotion = false) {
     const resetToReady = () => {
         runToken += 1;
         clearPendingTimers();
+        setWaveformActive(false);
 
         const scenario = scenarios[activeIndex];
         updateTabAppearance(activeIndex);
@@ -235,12 +279,14 @@ export function initProductDemo(prefersReducedMotion = false) {
         clearPendingTimers();
 
         const scenario = scenarios[activeIndex];
+        const totalSteps = stepNodes.length || 5;
         updateTabAppearance(activeIndex);
         populateScenarioText(scenario);
 
         if (prefersReducedMotion) {
+            setWaveformActive(false);
             highlightBranch(scenario.key, true);
-            applyWorkflowSteps(5, 'completed');
+            applyWorkflowSteps(totalSteps, 'completed');
             setChatVisibility({
                 showProcessing: true,
                 showReply: true,
@@ -252,7 +298,8 @@ export function initProductDemo(prefersReducedMotion = false) {
             return;
         }
 
-        // Step 1: Incoming WhatsApp Message received
+        // Step 1: Trigger / Input received
+        setWaveformActive(true);
         highlightBranch(scenario.key, false);
         applyWorkflowSteps(1, 'running');
         setChatVisibility({
@@ -264,7 +311,7 @@ export function initProductDemo(prefersReducedMotion = false) {
         if (simStateEl) simStateEl.textContent = 'Simulating...';
         if (startLabel) startLabel.textContent = 'Replay Demo';
 
-        // Step 2: Intelligent Processing
+        // Step 2: Intelligent Processing / Validation
         scheduleStep(token, 240, () => {
             applyWorkflowSteps(2, 'running');
             setChatVisibility({
@@ -275,13 +322,13 @@ export function initProductDemo(prefersReducedMotion = false) {
             });
         });
 
-        // Step 3: Relevant Business Action (Branch Activated)
+        // Step 3: Branching Decision / Action
         scheduleStep(token, 500, () => {
             highlightBranch(scenario.key, true);
             applyWorkflowSteps(3, 'running');
         });
 
-        // Step 4: Automated Response Dispatched
+        // Step 4: Output / Draft / Reply Prepared
         scheduleStep(token, 760, () => {
             applyWorkflowSteps(4, 'running');
             setChatVisibility({
@@ -292,9 +339,10 @@ export function initProductDemo(prefersReducedMotion = false) {
             });
         });
 
-        // Step 5: Business System Update & Completion
+        // Step 5: System Sync & Completion
         scheduleStep(token, 1020, () => {
-            applyWorkflowSteps(5, 'completed');
+            setWaveformActive(false);
+            applyWorkflowSteps(totalSteps, 'completed');
             setChatVisibility({
                 showProcessing: true,
                 showReply: true,

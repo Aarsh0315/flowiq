@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" fill="none">
+  <rect width="640" height="400" rx="22" fill="#F8FAFC"/>
+  <rect x="24" y="22" width="276" height="26" rx="13" fill="#F0F9FF" stroke="#BAE6FD"/>
+  <text x="40" y="39" font-family="Inter, system-ui, sans-serif" font-size="10.5" font-weight="600" fill="#0369A1">Concept Preview · Shared Inbox Classification</text>
+
+  <rect x="28" y="66" width="584" height="306" rx="20" fill="#FFFFFF" stroke="#E2E8F0"/>
+  <text x="52" y="98" font-family="Space Grotesk, system-ui, sans-serif" font-size="16" font-weight="700" fill="#0F172A">Automatic Intent Triage Across Shared Inboxes</text>
+
+  <!-- Row 1 -->
+  <rect x="52" y="118" width="536" height="68" rx="14" fill="#F8FAFC" stroke="#CBD5E1"/>
+  <rect x="68" y="136" width="96" height="28" rx="8" fill="#EFF6FF"/>
+  <text x="116" y="154" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="10.5" font-weight="700" fill="#2563EB">Sales Enquiry</text>
+  <text x="182" y="146" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="700" fill="#0F172A">RFP: Automated Order Sync (Fictional)</text>
+  <text x="182" y="166" font-family="Inter, system-ui, sans-serif" font-size="11" fill="#64748B">Routed to Commercial Team · Draft Prepared</text>
+
+  <!-- Row 2 -->
+  <rect x="52" y="198" width="536" height="68" rx="14" fill="#F8FAFC" stroke="#CBD5E1"/>
+  <rect x="68" y="216" width="96" height="28" rx="8" fill="#ECFDF5"/>
+  <text x="116" y="234" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="10.5" font-weight="700" fill="#059669">Support</text>
+  <text x="182" y="226" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="700" fill="#0F172A">API Token Rotation Question (Fictional)</text>
+  <text x="182" y="246" font-family="Inter, system-ui, sans-serif" font-size="11" fill="#64748B">Matched Documentation · Linked to Helpdesk Ticket</text>
+
+  <!-- Row 3 -->
+  <rect x="52" y="278" width="536" height="68" rx="14" fill="#F8FAFC" stroke="#CBD5E1"/>
+  <rect x="68" y="296" width="96" height="28" rx="8" fill="#FEF3C7"/>
+  <text x="116" y="314" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="10.5" font-weight="700" fill="#B45309">Billing</text>
+  <text x="182" y="306" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="700" fill="#0F172A">Vendor Statement Attachment #VS-209</text>
+  <text x="182" y="326" font-family="Inter, system-ui, sans-serif" font-size="11" fill="#64748B">Attachment Flagged for Finance Review Queue</text>
+</svg>

@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" fill="none">
+  <rect width="640" height="400" rx="22" fill="#F8FAFC"/>
+  <rect x="24" y="22" width="278" height="26" rx="13" fill="#FFFFFF" stroke="#E2E8F0"/>
+  <text x="40" y="39" font-family="Inter, system-ui, sans-serif" font-size="10.5" font-weight="600" fill="#475569">Concept Preview · Specialist Call Escalation</text>
+
+  <rect x="32" y="68" width="576" height="304" rx="22" fill="#FFFFFF" stroke="#E2E8F0"/>
+
+  <!-- Step Nodes -->
+  <rect x="58" y="106" width="152" height="118" rx="16" fill="#EEF2FF" stroke="#C7D2FE"/>
+  <text x="74" y="132" font-family="Inter, system-ui, sans-serif" font-size="10" font-weight="700" fill="#4F46E5">01 · VOICE TRIAGE</text>
+  <text x="74" y="154" font-family="Space Grotesk, system-ui, sans-serif" font-size="14" font-weight="700" fill="#0F172A">Urgent Support</text>
+  <text x="74" y="174" font-family="Inter, system-ui, sans-serif" font-size="11" fill="#475569">Detects account</text>
+  <text x="74" y="190" font-family="Inter, system-ui, sans-serif" font-size="11" fill="#475569">escalation rule</text>
+
+  <path d="M216 165H242" stroke="#6366F1" stroke-width="2" stroke-dasharray="4 4"/>
+
+  <rect x="246" y="106" width="152" height="118" rx="16" fill="#F8FAFC" stroke="#CBD5E1"/>
+  <text x="262" y="132" font-family="Inter, system-ui, sans-serif" font-size="10" font-weight="700" fill="#2563EB">02 · CONTEXT BRIEF</text>
+  <text x="262" y="154" font-family="Space Grotesk, system-ui, sans-serif" font-size="14" font-weight="700" fill="#0F172A">Caller Summary</text>
+  <text x="262" y="174" font-family="Inter, system-ui, sans-serif" font-size="11" fill="#475569">Attaches account ID</text>
+  <text x="262" y="190" font-family="Inter, system-ui, sans-serif" font-size="11" fill="#475569">&amp; issue summary</text>
+
+  <path d="M404 165H430" stroke="#10B981" stroke-width="2" stroke-dasharray="4 4"/>
+
+  <rect x="434" y="106" width="148" height="118" rx="16" fill="#ECFDF5" stroke="#A7F3D0"/>
+  <text x="450" y="132" font-family="Inter, system-ui, sans-serif" font-size="10" font-weight="700" fill="#059669">03 · WARM TRANSFER</text>
+  <text x="450" y="154" font-family="Space Grotesk, system-ui, sans-serif" font-size="14" font-weight="700" fill="#064E3B">Live Specialist</text>
+  <text x="450" y="174" font-family="Inter, system-ui, sans-serif" font-size="11" fill="#065F46">Agent answers with</text>
+  <text x="450" y="190" font-family="Inter, system-ui, sans-serif" font-size="11" fill="#065F46">full context screen</text>
+
+  <!-- Bottom Agent Whisper Banner -->
+  <rect x="58" y="252" width="524" height="92" rx="16" fill="#0F172A"/>
+  <text x="80" y="280" font-family="Inter, system-ui, sans-serif" font-size="10" font-weight="700" fill="#818CF8">SPECIALIST DESK BRIEF (FICTIONAL SIMULATION)</text>
+  <text x="80" y="302" font-family="Inter, system-ui, sans-serif" font-size="12.5" font-weight="600" fill="#F8FAFC">Caller: K. Deshpande · Account #AC-408 · Requesting shipment reroute approval</text>
+  <text x="80" y="324" font-family="Inter, system-ui, sans-serif" font-size="11" fill="#94A3B8">Caller does not need to repeat account details after transfer.</text>
+</svg>

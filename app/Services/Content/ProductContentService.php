@@ -2,6 +2,8 @@
 
 namespace App\Services\Content;
 
+use App\Services\Content\Products\BatchD1CommunicationData;
+
 class ProductContentService
 {
     /**
@@ -52,7 +54,7 @@ class ProductContentService
                 'image' => '/images/products/ai-voice-agents.svg',
                 'image_alt' => 'Product concept illustration of FlowIQ AI Voice Agents showing an active call interface, real-time audio waveform, caller intent recognition, and automated booking confirmation.',
                 'is_featured' => true,
-                'has_dedicated_page' => false,
+                'has_dedicated_page' => true,
                 'preview_highlights' => [
                     'Real-time caller intent recognition & structured dialogue handling',
                     'Automated appointment scheduling & status lookups during calls',
@@ -76,7 +78,7 @@ class ProductContentService
                 'image' => '/images/products/ai-chatbots-and-assistants.svg',
                 'image_alt' => 'Product concept illustration of FlowIQ AI Chatbots and Assistants showing a conversational assistant window with verified knowledge-base source citations and human handover.',
                 'is_featured' => true,
-                'has_dedicated_page' => false,
+                'has_dedicated_page' => true,
                 'preview_highlights' => [
                     'Grounded responses referencing your approved company documents',
                     'Built-in guardrails to prevent unsupported answers',
@@ -148,7 +150,7 @@ class ProductContentService
                 'image' => '/images/products/email-automation.svg',
                 'image_alt' => 'Product concept illustration of FlowIQ Email Automation showing an intelligent inbox interface with intent classification tags, AI draft generation, and follow-up tracking.',
                 'is_featured' => true,
-                'has_dedicated_page' => false,
+                'has_dedicated_page' => true,
                 'preview_highlights' => [
                     'Automatic intent classification (Enquiry, Support, Billing, Urgent)',
                     'Context-aware reply drafting for fast human review and dispatch',
@@ -319,6 +321,13 @@ class ProductContentService
 
         if ($slug === 'whatsapp-automation') {
             return $this->buildWhatsAppAutomationDetail($baseProduct);
+        }
+
+        $appUrl = rtrim((string) config('app.url', 'https://flowiq.test'), '/');
+        $allProducts = $this->getAllProducts();
+
+        if ($d1 = BatchD1CommunicationData::getProductDetail($slug, $baseProduct, $allProducts, $appUrl)) {
+            return $d1;
         }
 
         return null;
@@ -663,6 +672,15 @@ class ProductContentService
             'Scoping a tailored pilot or custom deployment for your organization',
         ] : $defaultTopics;
 
+        $publishedDetail = $selectedProduct && ! empty($selectedProduct['has_dedicated_page'])
+            ? $this->getPublishedProductDetail($selectedProduct['slug'])
+            : null;
+
+        $visualImage = $publishedDetail['hero']['mockup_image']
+            ?? ($selectedProduct['image'] ?? '/images/products/whatsapp/hero-smartphone-mockup.svg');
+        $visualAlt = $publishedDetail['hero']['mockup_alt']
+            ?? ($selectedProduct['image_alt'] ?? 'FlowIQ product concept preview illustration.');
+
         return [
             'seo' => [
                 'title' => ($selectedProduct ? 'Book a ' . $selectedProduct['name'] . ' Demo' : 'Book a Product Demo') . ' | FlowIQ Technologies',
@@ -678,10 +696,8 @@ class ProductContentService
             'subheadline' => $selectedProduct
                 ? $selectedProduct['short_description']
                 : 'Share your workflow goals and discover how our intelligent automation products and custom engineering can simplify how your team works.',
-            'visual_image' => $selectedProduct && $selectedProduct['slug'] === 'whatsapp-automation'
-                ? '/images/products/whatsapp/hero-smartphone-mockup.svg'
-                : ($selectedProduct['image'] ?? '/images/products/whatsapp-automation.svg'),
-            'visual_alt' => $selectedProduct['image_alt'] ?? 'FlowIQ product concept preview illustration.',
+            'visual_image' => $visualImage,
+            'visual_alt' => $visualAlt,
             'topics' => $productTopics,
             'products' => $this->getAllProducts(),
             'dial_codes' => [

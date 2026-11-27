@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" fill="none">
+  <rect width="640" height="400" rx="22" fill="#F8FAFC"/>
+  <rect x="24" y="22" width="290" height="26" rx="13" fill="#FFFFFF" stroke="#E2E8F0"/>
+  <text x="40" y="39" font-family="Inter, system-ui, sans-serif" font-size="10.5" font-weight="600" fill="#475569">Concept Preview · Human Approval &amp; Follow-Ups</text>
+
+  <rect x="32" y="68" width="576" height="304" rx="22" fill="#0F172A"/>
+  <text x="58" y="102" font-family="Space Grotesk, system-ui, sans-serif" font-size="16" font-weight="700" fill="#FFFFFF">Human-Approved Replies &amp; Timely Follow-Up Cadence</text>
+  <text x="58" y="122" font-family="Inter, system-ui, sans-serif" font-size="11.5" fill="#94A3B8">Keep full editorial control while ensuring no prospect thread goes cold.</text>
+
+  <rect x="58" y="148" width="248" height="192" rx="16" fill="#1E293B"/>
+  <text x="76" y="174" font-family="Inter, system-ui, sans-serif" font-size="10" font-weight="700" fill="#38BDF8">APPROVAL CHECKPOINT</text>
+  <text x="76" y="198" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="600" fill="#F8FAFC">Draft Reviewed by Account Owner</text>
+  <text x="76" y="220" font-family="Inter, system-ui, sans-serif" font-size="11" fill="#CBD5E1">• Tone aligned to company style</text>
+  <text x="76" y="240" font-family="Inter, system-ui, sans-serif" font-size="11" fill="#CBD5E1">• Proposal PDF attached</text>
+  <rect x="76" y="276" width="212" height="38" rx="10" fill="#0284C7"/>
+  <text x="182" y="299" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="11" font-weight="600" fill="#FFFFFF">Approved for Dispatch</text>
+
+  <rect x="334" y="148" width="248" height="192" rx="16" fill="#1E293B"/>
+  <text x="352" y="174" font-family="Inter, system-ui, sans-serif" font-size="10" font-weight="700" fill="#6EE7B7">FOLLOW-UP TRACKER (SIMULATED)</text>
+  <text x="352" y="198" font-family="Inter, system-ui, sans-serif" font-size="11.5" fill="#F8FAFC">Day 0: Proposal Reply Approved ✓</text>
+  <text x="352" y="224" font-family="Inter, system-ui, sans-serif" font-size="11.5" fill="#93C5FD">Day 3: Check-in Draft Queued</text>
+  <text x="352" y="250" font-family="Inter, system-ui, sans-serif" font-size="11.5" fill="#94A3B8">Auto-cancels immediately if the</text>
+  <text x="352" y="268" font-family="Inter, system-ui, sans-serif" font-size="11.5" fill="#94A3B8">recipient replies to the thread.</text>
+</svg>

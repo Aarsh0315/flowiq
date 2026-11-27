@@ -3,18 +3,21 @@
 @section('content')
     @php
         $hero = $product['hero'] ?? [];
+        $accentColor = $product['accent_color'] ?? '#2563EB';
+        $sceneVariant = $product['scene_variant'] ?? 'whatsapp';
         $problemSolution = $product['problem_solution'] ?? [];
         $spotlights = $product['editorial_spotlights'] ?? [];
         $features = $product['features'] ?? [];
         $useCases = $product['use_cases'] ?? [];
         $integrations = $product['integrations'] ?? [];
         $relatedProducts = $product['related_products'] ?? [];
+        $complianceNotice = $product['compliance_notice'] ?? 'FlowIQ architectures are designed exclusively around official, policy-compliant APIs and documented integration interfaces. FlowIQ Technologies is an independent software company and is not affiliated with, sponsored by, or endorsed by any third-party trademark owners referenced above.';
     @endphp
 
-    {{-- 1. Flagship Product Hero (Split Layout + Breadcrumbs + Three.js Stage + Smartphone Preview) --}}
+    {{-- 1. Product Hero (Split Layout + Breadcrumbs + Configurable Three.js Stage + Product Mockup) --}}
     <section
         aria-labelledby="product-hero-heading"
-        style="background: radial-gradient(circle at 82% 24%, rgba(16, 185, 129, 0.09), transparent 44%), var(--hero-surface);"
+        style="background: radial-gradient(circle at 82% 24%, {{ $accentColor }}17, transparent 44%), var(--hero-surface);"
         class="relative overflow-hidden border-b border-[var(--border-subtle)] pt-8 pb-16 sm:pt-10 sm:pb-24"
     >
         <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
@@ -42,8 +45,8 @@
             <div class="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-10">
                 {{-- Left Column: Product Value Proposition & Conversion CTAs --}}
                 <div class="min-w-0 lg:col-span-6" data-gsap-reveal>
-                    <div class="inline-flex items-center gap-2 rounded-full border border-[#10B981]/35 bg-[#10B981]/10 px-3.5 py-1.5 text-xs font-semibold text-[#059669] dark:text-[#34D399]">
-                        <span class="h-2 w-2 rounded-full bg-[#10B981]"></span>
+                    <div class="inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 text-xs font-semibold flowiq-pill">
+                        <span class="h-2 w-2 rounded-full" style="background-color: {{ $accentColor }};"></span>
                         <span>{{ $hero['eyebrow'] ?? ($product['name'] . ' · ' . $product['status']) }}</span>
                     </div>
 
@@ -71,7 +74,7 @@
                             href="{{ $hero['secondary_cta_url'] ?? '#interactive-demo' }}"
                             class="inline-flex items-center gap-2 rounded-xl px-6 py-3.5 text-sm font-semibold flowiq-btn-secondary"
                         >
-                            <i data-lucide="play" class="h-4 w-4 text-[#10B981]"></i>
+                            <i data-lucide="play" class="h-4 w-4 text-[var(--accent-primary)]"></i>
                             <span>{{ $hero['secondary_cta_label'] ?? 'See How It Works' }}</span>
                         </a>
                     </div>
@@ -93,10 +96,12 @@
                     @endif
                 </div>
 
-                {{-- Right Column: Lightweight 3D Product Stage + Smartphone Conversation Mockup --}}
+                {{-- Right Column: Lightweight 3D Product Stage + Original Product Interface Mockup --}}
                 <div class="min-w-0 lg:col-span-6" data-gsap-reveal>
                     <div
                         data-product-hero-stage
+                        data-product-scene-variant="{{ $sceneVariant }}"
+                        data-product-accent="{{ $accentColor }}"
                         class="relative overflow-hidden rounded-3xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)] p-4 shadow-lg sm:p-6"
                     >
                         {{-- Ambient Three.js Product Canvas Backdrop --}}
@@ -109,7 +114,7 @@
                         {{-- Top Stage Status Strip --}}
                         <div class="relative z-10 mb-3 flex flex-wrap items-center justify-between gap-2">
                             <span class="inline-flex items-center gap-1.5 rounded-full bg-[var(--bg-badge)] px-3 py-1 text-[11px] font-semibold text-[var(--accent-primary)]">
-                                <i data-lucide="message-square" class="h-3.5 w-3.5 text-[#10B981]"></i>
+                                <i data-lucide="{{ $product['icon'] ?? 'sparkles' }}" class="h-3.5 w-3.5"></i>
                                 <span>Concept Interface Preview</span>
                             </span>
 
@@ -121,7 +126,7 @@
                             </span>
                         </div>
 
-                        {{-- Crisp Vector Smartphone Conversation Preview (Always visible & acts as static fallback) --}}
+                        {{-- Crisp Vector Product Interface Mockup (Always visible & acts as static fallback) --}}
                         <div class="relative z-10">
                             <img
                                 src="{{ $hero['mockup_image'] ?? $product['image'] }}"
@@ -142,7 +147,7 @@
         <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <div class="mx-auto max-w-3xl text-center" data-gsap-reveal>
                 <p class="text-sm font-semibold text-[var(--accent-primary)]">
-                    {{ $problemSolution['section_label'] ?? 'Why Automate' }}
+                    {{ $problemSolution['section_label'] ?? ('Why ' . $product['name']) }}
                 </p>
                 <h2
                     id="problem-solution-heading"
@@ -159,10 +164,10 @@
                 {{-- Everyday Business Bottlenecks --}}
                 <div data-gsap-reveal class="rounded-3xl border border-[var(--border-subtle)] bg-[var(--bg-secondary)] p-7 sm:p-8">
                     <div class="inline-flex items-center gap-2 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-3 py-1 text-xs font-semibold text-[var(--text-secondary)]">
-                        <span>Manual WhatsApp Bottlenecks</span>
+                        <span>{{ $problemSolution['problem_badge'] ?? 'Operational Bottlenecks' }}</span>
                     </div>
                     <h3 class="mt-4 font-display text-xl font-bold text-[var(--text-primary)]">
-                        When conversations rely on manual phone handling
+                        {{ $problemSolution['problem_title'] ?? 'When teams rely on manual, disconnected handling' }}
                     </h3>
                     <ul class="mt-5 space-y-3.5 text-sm leading-relaxed text-[var(--text-secondary)]">
                         @foreach (($problemSolution['problems'] ?? []) as $problem)
@@ -183,7 +188,7 @@
                         <span>With FlowIQ {{ $product['name'] }}</span>
                     </div>
                     <h3 class="mt-4 font-display text-xl font-bold text-[var(--text-primary)]">
-                        Structured, responsive workflows connected to your stack
+                        {{ $problemSolution['solution_title'] ?? 'Structured, responsive workflows connected to your stack' }}
                     </h3>
                     <ul class="mt-5 space-y-3.5 text-sm leading-relaxed text-[var(--text-primary)]/90">
                         @foreach (($problemSolution['solutions'] ?? []) as $solution)
@@ -205,16 +210,16 @@
         <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <div class="max-w-3xl" data-gsap-reveal>
                 <p class="text-sm font-semibold text-[var(--accent-primary)]">
-                    Customer &amp; Operational Experience
+                    Product Experience &amp; Business Value
                 </p>
                 <h2
                     id="spotlights-heading"
                     class="mt-2 font-display text-3xl font-bold tracking-tight text-[var(--text-primary)] sm:text-4xl"
                 >
-                    Built for every stage of the customer conversation.
+                    {{ $product['spotlights_heading'] ?? 'Designed for clarity, reliability, and measurable operational impact.' }}
                 </h2>
                 <p class="mt-4 text-base leading-relaxed text-[var(--text-secondary)]">
-                    Explore conceptual previews of how FlowIQ {{ $product['name'] }} connects customer messaging with lead qualification, scheduling, order visibility, and human support.
+                    {{ $product['spotlights_subheading'] ?? ('Explore conceptual interface previews showing how FlowIQ ' . $product['name'] . ' simplifies daily workflows across your team.') }}
                 </p>
             </div>
 
@@ -304,25 +309,25 @@
         </div>
     </section>
 
-    {{-- 4. Eight Core Capabilities Feature Grid --}}
+    {{-- 4. Core Product Capabilities Grid --}}
     <section aria-labelledby="capabilities-heading" class="py-20 sm:py-24 lg:py-28">
         <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <div class="max-w-2xl" data-gsap-reveal>
                 <p class="text-sm font-semibold text-[var(--accent-primary)]">
-                    Core Capabilities
+                    Core Capabilities &amp; Benefits
                 </p>
                 <h2
                     id="capabilities-heading"
                     class="mt-2 font-display text-3xl font-bold tracking-tight text-[var(--text-primary)] sm:text-4xl"
                 >
-                    Everything needed to run intelligent business messaging.
+                    {{ $product['features_heading'] ?? ('Key capabilities planned for ' . $product['name'] . '.') }}
                 </h2>
                 <p class="mt-3 text-base leading-relaxed text-[var(--text-secondary)]">
                     Planned capabilities designed to work together as a cohesive automation layer around your existing operations.
                 </p>
             </div>
 
-            <div class="mt-12 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+            <div class="mt-12 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-{{ count($features) >= 8 ? '4' : '3' }}">
                 @foreach ($features as $feature)
                     <article data-gsap-reveal class="rounded-3xl p-6 flowiq-card">
                         <span class="flex h-11 w-11 items-center justify-center rounded-2xl bg-[var(--bg-badge)] text-[var(--accent-primary)]">
@@ -340,24 +345,24 @@
         </div>
     </section>
 
-    {{-- 5. Interactive Side-by-Side Product Demo & Animated Branching Workflow --}}
+    {{-- 5. Interactive Side-by-Side Product Demo & Animated Workflow --}}
     <x-products.interactive-demo :product="$product" />
 
-    {{-- 6. Business Use Cases (6 Sectors) --}}
+    {{-- 6. Practical Business Use Cases --}}
     <section aria-labelledby="use-cases-heading" class="py-20 sm:py-24 lg:py-28">
         <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <div class="max-w-2xl" data-gsap-reveal>
                 <p class="text-sm font-semibold text-[var(--accent-primary)]">
-                    Industry &amp; Business Use Cases
+                    Practical Business Use Cases
                 </p>
                 <h2
                     id="use-cases-heading"
                     class="mt-2 font-display text-3xl font-bold tracking-tight text-[var(--text-primary)] sm:text-4xl"
                 >
-                    Adaptable across customer-facing industries.
+                    {{ $product['use_cases_heading'] ?? 'Adaptable across modern business teams.' }}
                 </h2>
                 <p class="mt-3 text-base leading-relaxed text-[var(--text-secondary)]">
-                    Every workflow is configured around the conversations, booking rules, and back-office tools your sector relies on.
+                    Every deployment is configured around the workflows, approval policies, and software systems your organization relies on.
                 </p>
             </div>
 
@@ -365,7 +370,7 @@
                 @foreach ($useCases as $useCase)
                     <article data-gsap-reveal class="rounded-3xl p-6 sm:p-7 flowiq-card">
                         <div class="flex items-center gap-3">
-                            <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#10B981]/10 text-[#059669] dark:text-[#34D399]">
+                            <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[var(--bg-badge)] text-[var(--accent-primary)]">
                                 <i data-lucide="{{ $useCase['icon'] ?? 'globe' }}" class="h-5 w-5"></i>
                             </span>
                             <h3 class="font-display text-lg font-bold text-[var(--text-primary)]">
@@ -395,14 +400,14 @@
                     id="integrations-heading"
                     class="mt-2 font-display text-3xl font-bold tracking-tight text-[var(--text-primary)] sm:text-4xl"
                 >
-                    Vendor-independent architecture built on official APIs.
+                    Vendor-independent architecture built on documented APIs.
                 </h2>
                 <p class="mt-3 text-base leading-relaxed text-[var(--text-secondary)]">
-                    FlowIQ combines verified backend foundations with flexible AI, workflow, CRM, and calendar integrations selected for your infrastructure.
+                    FlowIQ combines verified backend foundations with flexible AI, workflow, and business software connectors selected for your infrastructure.
                 </p>
             </div>
 
-            <div class="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-5">
+            <div class="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
                 @foreach ($integrations as $tech)
                     <div data-gsap-reveal class="flex flex-col justify-between rounded-2xl p-4 flowiq-card">
                         <div>
@@ -424,15 +429,15 @@
                 @endforeach
             </div>
 
-            {{-- Policy Compliance & Trademark Independence Notice --}}
+            {{-- Independence & Compliance Notice --}}
             <div
                 data-gsap-reveal
                 class="mt-8 flex items-start gap-3 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)] p-4 text-xs leading-relaxed text-[var(--text-secondary)]"
             >
                 <i data-lucide="shield-check" class="mt-0.5 h-4 w-4 shrink-0 text-[#10B981]"></i>
                 <p>
-                    <strong class="text-[var(--text-primary)]">Platform Policy &amp; Independence Notice:</strong>
-                    FlowIQ architectures are designed exclusively around official, policy-compliant WhatsApp Business Platform APIs—never unofficial scraping or policy-violating methods. FlowIQ Technologies is an independent software company and is not affiliated with, sponsored by, or endorsed by Meta Platforms, Inc., WhatsApp, or any third-party trademark owners referenced above.
+                    <strong class="text-[var(--text-primary)]">Architecture &amp; Independence Notice:</strong>
+                    {{ $complianceNotice }}
                 </p>
             </div>
         </div>
@@ -461,7 +466,7 @@
                             id="related-products-heading"
                             class="mt-2 font-display text-2xl font-bold tracking-tight text-[var(--text-primary)] sm:text-3xl"
                         >
-                            Complementary automation concepts in our portfolio.
+                            Complementary automation products in our portfolio.
                         </h2>
                     </div>
 
@@ -515,7 +520,7 @@
                                     href="{{ $relUrl }}"
                                     class="inline-flex w-full items-center justify-between text-xs font-semibold text-[var(--accent-primary)] group-hover:underline"
                                 >
-                                    <span>View Concept Overview</span>
+                                    <span>{{ ! empty($rel['has_dedicated_page']) ? 'Explore Product Page' : 'View Concept Overview' }}</span>
                                     <i data-lucide="arrow-right" class="h-3.5 w-3.5"></i>
                                 </a>
                             </div>
@@ -535,11 +540,11 @@
         <div class="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
             <div
                 data-gsap-reveal
-                style="background: radial-gradient(circle at 88% 20%, rgba(16, 185, 129, 0.12), transparent 46%), var(--hero-surface);"
+                style="background: radial-gradient(circle at 88% 20%, {{ $accentColor }}1c, transparent 46%), var(--hero-surface);"
                 class="rounded-3xl border border-[var(--border-subtle)] p-8 text-center shadow-sm sm:p-12"
             >
-                <span class="inline-flex items-center gap-2 rounded-full bg-[#10B981]/10 px-3.5 py-1 text-xs font-semibold text-[#059669] dark:text-[#34D399]">
-                    <span class="h-2 w-2 rounded-full bg-[#10B981]"></span>
+                <span class="inline-flex items-center gap-2 rounded-full px-3.5 py-1 text-xs font-semibold flowiq-pill">
+                    <span class="h-2 w-2 rounded-full" style="background-color: {{ $accentColor }};"></span>
                     <span>Tailored Product Walkthrough</span>
                 </span>
 
@@ -551,7 +556,7 @@
                 </h2>
 
                 <p class="mx-auto mt-4 max-w-2xl text-base leading-relaxed text-[var(--text-secondary)]">
-                    Request a personalized product demonstration to walk through your customer communication workflows, integration needs, and custom deployment options.
+                    Request a personalized product demonstration to walk through your business workflows, integration needs, and custom deployment options.
                 </p>
 
                 <div class="mt-8 flex flex-wrap items-center justify-center gap-4">

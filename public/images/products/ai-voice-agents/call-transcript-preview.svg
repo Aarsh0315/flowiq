@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" fill="none">
+  <rect width="640" height="400" rx="22" fill="#F8FAFC"/>
+  <rect x="24" y="22" width="268" height="26" rx="13" fill="#EEF2FF" stroke="#C7D2FE"/>
+  <text x="40" y="39" font-family="Inter, system-ui, sans-serif" font-size="10.5" font-weight="600" fill="#4338CA">Concept Interface Preview · Fictional Call Log</text>
+
+  <!-- Left Dialogue Card -->
+  <rect x="24" y="64" width="286" height="310" rx="20" fill="#FFFFFF" stroke="#E2E8F0"/>
+  <text x="44" y="94" font-family="Space Grotesk, system-ui, sans-serif" font-size="15" font-weight="700" fill="#0F172A">Structured Voice Dialogue</text>
+  <text x="44" y="112" font-family="Inter, system-ui, sans-serif" font-size="11" fill="#64748B">Fictional Caller: Priya Menon · Clinic Enquiry</text>
+
+  <rect x="44" y="130" width="246" height="62" rx="12" fill="#F1F5F9"/>
+  <text x="56" y="148" font-family="Inter, system-ui, sans-serif" font-size="10" font-weight="600" fill="#475569">CALLER</text>
+  <text x="56" y="165" font-family="Inter, system-ui, sans-serif" font-size="11.5" fill="#0F172A">"Do you offer weekend consultations</text>
+  <text x="56" y="180" font-family="Inter, system-ui, sans-serif" font-size="11.5" fill="#0F172A">at the Indiranagar branch?"</text>
+
+  <rect x="44" y="204" width="246" height="68" rx="12" fill="#EEF2FF" stroke="#C7D2FE"/>
+  <text x="56" y="222" font-family="Inter, system-ui, sans-serif" font-size="10" font-weight="600" fill="#4F46E5">VOICE ASSISTANT</text>
+  <text x="56" y="239" font-family="Inter, system-ui, sans-serif" font-size="11.5" fill="#1E1B4B">"Yes, Saturday slots are open from</text>
+  <text x="56" y="255" font-family="Inter, system-ui, sans-serif" font-size="11.5" fill="#1E1B4B">10:00 AM. Shall I reserve 11:00 AM?"</text>
+
+  <rect x="44" y="288" width="246" height="64" rx="12" fill="#ECFDF5" stroke="#A7F3D0"/>
+  <text x="56" y="308" font-family="Inter, system-ui, sans-serif" font-size="10" font-weight="700" fill="#059669">OUTCOME</text>
+  <text x="56" y="326" font-family="Inter, system-ui, sans-serif" font-size="11.5" font-weight="600" fill="#064E3B">Saturday 11:00 AM Held · SMS Queued</text>
+
+  <!-- Right Post-Call CRM Summary -->
+  <rect x="330" y="64" width="286" height="310" rx="20" fill="#0F172A"/>
+  <text x="352" y="94" font-family="Space Grotesk, system-ui, sans-serif" font-size="15" font-weight="700" fill="#F8FAFC">Instant Call Summary</text>
+  <text x="352" y="112" font-family="Inter, system-ui, sans-serif" font-size="11" fill="#94A3B8">Synced to CRM Activity Feed (Simulated)</text>
+
+  <rect x="352" y="132" width="242" height="52" rx="12" fill="#1E293B"/>
+  <text x="366" y="151" font-family="Inter, system-ui, sans-serif" font-size="10" font-weight="600" fill="#94A3B8">DETECTED CALL TOPIC</text>
+  <text x="366" y="170" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="600" fill="#FFFFFF">Branch Availability &amp; Booking</text>
+
+  <rect x="352" y="196" width="242" height="84" rx="12" fill="#1E293B"/>
+  <text x="366" y="215" font-family="Inter, system-ui, sans-serif" font-size="10" font-weight="600" fill="#94A3B8">EXTRACTED ENTITIES</text>
+  <text x="366" y="236" font-family="Inter, system-ui, sans-serif" font-size="11.5" fill="#E2E8F0">• Location: Indiranagar Branch</text>
+  <text x="366" y="254" font-family="Inter, system-ui, sans-serif" font-size="11.5" fill="#E2E8F0">• Preferred Slot: Sat · 11:00 AM</text>
+  <text x="366" y="271" font-family="Inter, system-ui, sans-serif" font-size="11.5" fill="#6EE7B7">• Follow-up: Calendar Invite Sent</text>
+
+  <rect x="352" y="296" width="242" height="56" rx="12" fill="#312E81" fill-opacity="0.5" stroke="#6366F1" stroke-opacity="0.4"/>
+  <text x="366" y="318" font-family="Inter, system-ui, sans-serif" font-size="11" font-weight="600" fill="#C7D2FE">Zero Hold Time · Zero Manual Notes</text>
+  <text x="366" y="336" font-family="Inter, system-ui, sans-serif" font-size="10.5" fill="#94A3B8">Ready for reception team review</text>
+</svg>

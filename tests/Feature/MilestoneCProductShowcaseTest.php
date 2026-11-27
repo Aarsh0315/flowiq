@@ -122,21 +122,23 @@ class MilestoneCProductShowcaseTest extends TestCase
 
     public function test_invalid_and_unpublished_product_slugs_return_404(): void
     {
-        $unpublishedOrInvalidSlugs = [
+        $invalidSlugs = [
             'non-existent-product',
-            'ai-voice-agents',
-            'ai-chatbots-and-assistants',
-            'crm-automation',
-            'document-ai',
-            'email-automation',
-            'appointment-automation',
-            'ecommerce-automation',
-            'business-intelligence-and-reporting',
-            'custom-workflow-automation',
+            'unknown-automation-tool',
+            'whatsapp-unofficial-scraper',
         ];
 
-        foreach ($unpublishedOrInvalidSlugs as $slug) {
+        foreach ($invalidSlugs as $slug) {
             $this->get("/products/{$slug}")->assertStatus(404);
+        }
+
+        $productService = app(\App\Services\Content\ProductContentService::class);
+        foreach ($productService->getAllProducts() as $product) {
+            if (empty($product['has_dedicated_page'])) {
+                $this->get('/products/' . $product['slug'])->assertStatus(404);
+            } else {
+                $this->get('/products/' . $product['slug'])->assertStatus(200);
+            }
         }
     }
 
@@ -231,14 +233,23 @@ class MilestoneCProductShowcaseTest extends TestCase
         }
     }
 
-    public function test_sitewide_links_point_to_whatsapp_showcase_while_preserving_other_nine_previews(): void
+    public function test_sitewide_links_point_to_enabled_product_showcases(): void
     {
+        $service = app(\App\Services\Content\ProductContentService::class);
+
         foreach (['/', '/products'] as $uri) {
             $response = $this->get($uri);
             $response->assertStatus(200);
             $response->assertSee('/products/whatsapp-automation', false);
             $response->assertSee('/book-demo?product=whatsapp-automation', false);
-            $response->assertSee('#product-ai-voice-agents', false);
+
+            foreach ($service->getFeaturedProducts() as $featured) {
+                if (! empty($featured['has_dedicated_page'])) {
+                    $response->assertSee('/products/' . $featured['slug'], false);
+                } else {
+                    $response->assertSee('#product-' . $featured['slug'], false);
+                }
+            }
         }
     }
 }

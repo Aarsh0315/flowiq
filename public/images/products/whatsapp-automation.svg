@@ -63,7 +63,7 @@
     <rect x="402" y="98" width="94" height="20" rx="10" fill="#EFF6FF"/>
     <text x="412" y="112" font-family="Inter, system-ui, sans-serif" font-size="10" font-weight="700" fill="#2563EB">AI Intent Engine</text>
     <text x="402" y="138" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="700" fill="#0F172A">Consultation Booking</text>
-    <text x="402" y="156" font-family="Inter, system-ui, sans-serif" font-size="11" fill="#64748B">Confidence: 98% · Priority Lead</text>
+    <text x="402" y="156" font-family="Inter, system-ui, sans-serif" font-size="11" fill="#64748B">Simulated Intent · Priority Lead</text>
 
     <!-- Card 2: Automated CRM & Calendar Action -->
     <rect x="386" y="198" width="226" height="132" rx="16" fill="#FFFFFF" stroke="#E2E8F0"/>

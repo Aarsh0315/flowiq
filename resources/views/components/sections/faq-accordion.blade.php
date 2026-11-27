@@ -1,5 +1,7 @@
 @props([
     'faqs' => [],
+    'eyebrow' => 'Frequently Asked Questions',
+    'heading' => 'Common questions about working with FlowIQ.',
 ])
 
 <section
@@ -10,13 +12,13 @@
     <div class="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
         <div class="text-center" data-gsap-reveal>
             <p class="text-sm font-semibold text-[var(--accent-primary)]">
-                Frequently Asked Questions
+                {{ $eyebrow }}
             </p>
             <h2
                 id="faq-heading"
                 class="mt-2 font-display text-3xl font-bold tracking-tight text-[var(--text-primary)] sm:text-4xl"
             >
-                Common questions about working with FlowIQ.
+                {{ $heading }}
             </h2>
         </div>
 

@@ -93,14 +93,29 @@
                     </div>
 
                     {{-- Card Footer CTA --}}
-                    <div class="border-t border-[var(--border-subtle)] px-6 py-4 sm:px-7">
+                    @php
+                        $hasDedicatedPage = ! empty($product['has_dedicated_page']);
+                        $exploreHref = $hasDedicatedPage
+                            ? route('products.show', $product['slug'])
+                            : route('products.index') . '#product-' . $product['slug'];
+                    @endphp
+                    <div class="flex items-center justify-between gap-3 border-t border-[var(--border-subtle)] px-6 py-4 sm:px-7">
                         <a
-                            href="{{ route('products.index') }}#product-{{ $product['slug'] }}"
-                            class="inline-flex w-full items-center justify-between text-sm font-semibold text-[var(--accent-primary)] group-hover:underline"
+                            href="{{ $exploreHref }}"
+                            class="inline-flex items-center gap-1.5 text-sm font-semibold text-[var(--accent-primary)] group-hover:underline"
                         >
                             <span>Explore Product</span>
                             <i data-lucide="arrow-right" class="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1"></i>
                         </a>
+
+                        @if ($hasDedicatedPage)
+                            <a
+                                href="{{ route('demo.show', ['product' => $product['slug']]) }}"
+                                class="rounded-lg bg-[var(--bg-badge)] px-3 py-1.5 text-xs font-semibold text-[var(--accent-primary)] transition-colors hover:bg-[var(--accent-primary)] hover:text-white"
+                            >
+                                Book a Demo
+                            </a>
+                        @endif
                     </div>
                 </article>
             @endforeach

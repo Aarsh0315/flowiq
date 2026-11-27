@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" fill="none">
+  <defs>
+    <linearGradient id="ot-bg" x1="0" y1="0" x2="640" y2="400" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F8FAFC"/>
+      <stop offset="100%" stop-color="#EFF6FF"/>
+    </linearGradient>
+    <filter id="ot-shadow" x="-10%" y="-10%" width="120%" height="125%">
+      <feDropShadow dx="0" dy="10" stdDeviation="14" flood-color="#0F172A" flood-opacity="0.07"/>
+    </filter>
+  </defs>
+  <rect width="640" height="400" rx="20" fill="url(#ot-bg)"/>
+
+  <rect x="24" y="20" width="218" height="26" rx="13" fill="#FFFFFF" stroke="#E2E8F0"/>
+  <circle cx="38" cy="33" r="4" fill="#2563EB"/>
+  <text x="50" y="37" font-family="Inter, system-ui, sans-serif" font-size="11" font-weight="600" fill="#0F172A">Concept Preview · Fictional Simulation</text>
+
+  <g filter="url(#ot-shadow)">
+    <rect x="48" y="66" width="544" height="294" rx="20" fill="#FFFFFF" stroke="#E2E8F0"/>
+    <text x="76" y="100" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700" fill="#0F172A">Instant Order Status &amp; Proactive Delivery Updates</text>
+
+    <!-- Customer Order Query -->
+    <rect x="76" y="122" width="256" height="42" rx="12" fill="#F1F5F9"/>
+    <text x="92" y="147" font-family="Inter, system-ui, sans-serif" font-size="11" font-weight="500" fill="#0F172A">"Where is my order #ORD-7410?"</text>
+
+    <!-- Automated Order Lookup Response -->
+    <rect x="76" y="178" width="488" height="154" rx="16" fill="#F8FAFC" stroke="#CBD5E1"/>
+    <rect x="96" y="196" width="128" height="22" rx="11" fill="#ECFDF5"/>
+    <text x="108" y="211" font-family="Inter, system-ui, sans-serif" font-size="10" font-weight="700" fill="#059669">Order #ORD-7410 · In Transit</text>
+
+    <text x="96" y="240" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="600" fill="#0F172A">Your shipment departed Bengaluru Hub and arrives tomorrow by 6:00 PM.</text>
+
+    <!-- 3 Milestone Steps -->
+    <line x1="112" y1="278" x2="512" y2="278" stroke="#CBD5E1" stroke-width="2"/>
+    <line x1="112" y1="278" x2="340" y2="278" stroke="#10B981" stroke-width="2.5"/>
+
+    <circle cx="112" cy="278" r="7" fill="#10B981"/>
+    <text x="96" y="304" font-family="Inter, system-ui, sans-serif" font-size="10" font-weight="700" fill="#0F172A">Order Packed</text>
+
+    <circle cx="312" cy="278" r="7" fill="#10B981"/>
+    <text x="282" y="304" font-family="Inter, system-ui, sans-serif" font-size="10" font-weight="700" fill="#059669">Dispatched Today</text>
+
+    <circle cx="512" cy="278" r="7" fill="#FFFFFF" stroke="#94A3B8" stroke-width="2"/>
+    <text x="466" y="304" font-family="Inter, system-ui, sans-serif" font-size="10" font-weight="600" fill="#64748B">Est. Delivery Tomorrow</text>
+  </g>
+</svg>

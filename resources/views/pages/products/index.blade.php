@@ -165,19 +165,36 @@
                             </div>
                         </div>
 
-                        {{-- Card Footer: Honest Preview Action --}}
-                        <div class="flex items-center justify-between border-t border-[var(--border-subtle)] bg-[var(--bg-secondary)]/40 px-6 py-4 sm:px-8">
-                            <span class="text-xs text-[var(--text-secondary)]">
-                                Dedicated showcase page planned for Milestone C/D
-                            </span>
-                            <a
-                                href="#consultation"
-                                data-select-product="{{ $product['name'] }} (Product Preview)"
-                                class="inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--accent-primary)] hover:underline"
-                            >
-                                <span>Enquire About This Product</span>
-                                <i data-lucide="arrow-right" class="h-3.5 w-3.5"></i>
-                            </a>
+                        {{-- Card Footer: Dedicated Showcase for Enabled Products vs Honest Preview State --}}
+                        <div class="flex flex-wrap items-center justify-between gap-3 border-t border-[var(--border-subtle)] bg-[var(--bg-secondary)]/40 px-6 py-4 sm:px-8">
+                            @if (! empty($product['has_dedicated_page']))
+                                <a
+                                    href="{{ route('products.show', $product['slug']) }}"
+                                    class="inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--accent-primary)] hover:underline sm:text-sm"
+                                >
+                                    <span>Explore Product Showcase</span>
+                                    <i data-lucide="arrow-right" class="h-4 w-4"></i>
+                                </a>
+                                <a
+                                    href="{{ route('demo.show', ['product' => $product['slug']]) }}"
+                                    class="inline-flex items-center gap-1.5 rounded-xl px-4 py-2 text-xs font-semibold flowiq-btn-primary"
+                                >
+                                    <span>Book a Demo</span>
+                                    <i data-lucide="arrow-right" class="h-3.5 w-3.5"></i>
+                                </a>
+                            @else
+                                <span class="text-xs text-[var(--text-secondary)]">
+                                    Dedicated showcase page planned for Milestone D
+                                </span>
+                                <a
+                                    href="#consultation"
+                                    data-select-product="{{ $product['name'] }} (Product Preview)"
+                                    class="inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--accent-primary)] hover:underline"
+                                >
+                                    <span>Enquire About This Product</span>
+                                    <i data-lucide="arrow-right" class="h-3.5 w-3.5"></i>
+                                </a>
+                            @endif
                         </div>
                     </article>
                 @endforeach

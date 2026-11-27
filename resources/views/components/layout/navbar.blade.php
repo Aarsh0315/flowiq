@@ -80,8 +80,13 @@
 
                     <div class="grid grid-cols-2 gap-1.5">
                         @foreach ($featuredProducts as $product)
+                            @php
+                                $productHref = ! empty($product['has_dedicated_page'])
+                                    ? route('products.show', $product['slug'])
+                                    : route('products.index') . '#product-' . $product['slug'];
+                            @endphp
                             <a
-                                href="{{ route('products.index') }}#product-{{ $product['slug'] }}"
+                                href="{{ $productHref }}"
                                 class="group flex items-start gap-3 rounded-xl p-2.5 transition-colors hover:bg-[var(--bg-subtle)]"
                             >
                                 <span class="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[var(--bg-badge)] text-[var(--accent-primary)]">
@@ -92,6 +97,11 @@
                                         <span class="truncate text-xs font-bold text-[var(--text-primary)] group-hover:text-[var(--accent-primary)]">
                                             {{ $product['name'] }}
                                         </span>
+                                        @if (! empty($product['has_dedicated_page']))
+                                            <span class="shrink-0 rounded-full bg-[#10B981]/15 px-1.5 py-0.5 text-[9px] font-semibold text-[#059669] dark:text-[#34D399]">
+                                                Showcase
+                                            </span>
+                                        @endif
                                     </span>
                                     <span class="mt-0.5 line-clamp-1 block text-[11px] text-[var(--text-secondary)]">
                                         {{ $product['headline'] }}
@@ -102,9 +112,12 @@
                     </div>
 
                     <div class="mt-3 flex items-center justify-between border-t border-[var(--border-subtle)] pt-3">
-                        <span class="text-xs text-[var(--text-secondary)]">
-                            Also exploring: Appointment, E-commerce, BI &amp; Custom Workflows
-                        </span>
+                        <a
+                            href="{{ route('demo.show', ['product' => 'whatsapp-automation']) }}"
+                            class="text-xs font-semibold text-[#059669] hover:underline dark:text-[#34D399]"
+                        >
+                            Book a Product Demo →
+                        </a>
                         <a
                             href="{{ route('products.index') }}"
                             class="inline-flex items-center gap-1 rounded-lg bg-[var(--bg-badge)] px-3 py-1.5 text-xs font-semibold text-[var(--accent-primary)] transition-colors hover:bg-[var(--accent-primary)] hover:text-white"
@@ -210,6 +223,19 @@
                 >
                     <span>Products</span>
                     <span class="rounded-full bg-[var(--bg-badge)] px-2.5 py-0.5 text-xs font-semibold text-[var(--accent-primary)]">10 Concepts</span>
+                </a>
+                <a
+                    href="{{ route('products.show', 'whatsapp-automation') }}"
+                    class="flex items-center justify-between rounded-xl px-3.5 py-2 text-sm font-medium text-[var(--text-secondary)] hover:bg-[var(--bg-subtle)] hover:text-[var(--text-primary)]"
+                >
+                    <span>↳ WhatsApp Automation</span>
+                    <span class="rounded-full bg-[#10B981]/15 px-2 py-0.5 text-[10px] font-semibold text-[#059669] dark:text-[#34D399]">Showcase</span>
+                </a>
+                <a
+                    href="{{ route('demo.show') }}"
+                    class="rounded-xl px-3.5 py-2.5 text-base font-medium text-[var(--text-primary)] hover:bg-[var(--bg-subtle)]"
+                >
+                    Book a Demo
                 </a>
                 <a
                     href="{{ route('home') }}#services"

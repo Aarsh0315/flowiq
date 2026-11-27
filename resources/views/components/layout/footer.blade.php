@@ -39,8 +39,13 @@
                 </h3>
                 <ul class="mt-3 space-y-2 text-xs text-[var(--text-secondary)]">
                     @foreach ($featuredProducts as $product)
+                        @php
+                            $footerProductHref = ! empty($product['has_dedicated_page'])
+                                ? route('products.show', $product['slug'])
+                                : route('products.index') . '#product-' . $product['slug'];
+                        @endphp
                         <li>
-                            <a href="{{ route('products.index') }}#product-{{ $product['slug'] }}" class="transition-colors hover:text-[var(--accent-primary)]">
+                            <a href="{{ $footerProductHref }}" class="transition-colors hover:text-[var(--accent-primary)]">
                                 {{ $product['name'] }}
                             </a>
                         </li>
@@ -59,6 +64,7 @@
                     Services &amp; Company
                 </h3>
                 <ul class="mt-3 space-y-2 text-xs text-[var(--text-secondary)]">
+                    <li><a href="{{ route('demo.show') }}" class="font-semibold text-[var(--accent-primary)] hover:underline">Book a Product Demo</a></li>
                     <li><a href="{{ route('home') }}#services" class="hover:text-[var(--accent-primary)]">Custom Technology Services</a></li>
                     <li><a href="{{ route('home') }}#technologies" class="hover:text-[var(--accent-primary)]">Technology Ecosystem</a></li>
                     <li><a href="{{ route('home') }}#why-flowiq" class="hover:text-[var(--accent-primary)]">Why FlowIQ</a></li>

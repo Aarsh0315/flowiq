@@ -11,18 +11,18 @@
             <div class="max-w-3xl" data-gsap-reveal>
                 <div class="inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 text-xs font-semibold flowiq-pill">
                     <span class="h-2 w-2 rounded-full bg-[var(--accent-primary)]"></span>
-                    <span>FlowIQ Product Portfolio · 10 Proposed Products</span>
+                    <span>FlowIQ Product Suite · 5 Products in Development</span>
                 </div>
 
                 <h1
                     id="catalogue-heading"
                     class="mt-5 font-display text-4xl font-bold tracking-tight text-[var(--text-primary)] sm:text-5xl"
                 >
-                    Intelligent automation and AI products built for modern business operations.
+                    Intelligent automation products built for modern customer conversations.
                 </h1>
 
                 <p class="mt-4 text-lg leading-relaxed text-[var(--text-secondary)]">
-                    Explore our complete roadmap of 10 intelligent automation products. Each product below is currently in development or concept preview—designed to be tailored around your business systems.
+                    Explore our five intelligent automation solutions currently in development and concept preview—designed to simplify customer communication and everyday business operations.
                 </p>
             </div>
 

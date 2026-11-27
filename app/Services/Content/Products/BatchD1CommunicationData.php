@@ -109,7 +109,7 @@ class BatchD1CommunicationData
                 ['title' => 'In-Call Scheduling', 'description' => 'Check open calendar slots and place provisional holds while on the line.', 'icon' => 'calendar'],
                 ['title' => 'Post-Call Summaries', 'description' => 'Deliver concise transcripts, extracted fields, and action items after every call.', 'icon' => 'file-text'],
                 ['title' => 'Warm Specialist Transfer', 'description' => 'Escalate nuanced calls to human staff with caller context attached.', 'icon' => 'headphones'],
-                ['title' => 'CRM & Webhook Sync', 'description' => 'Log call outcomes directly into your CRM, helpdesk, or custom Laravel backend.', 'icon' => 'database'],
+                ['title' => 'CRM & Webhook Sync', 'description' => 'Log call outcomes directly into your CRM, helpdesk, or connected business systems.', 'icon' => 'database'],
             ],
             'demo_meta' => [
                 'heading' => 'Simulate how an inbound call becomes a logged business outcome.',

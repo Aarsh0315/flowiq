@@ -33,7 +33,7 @@
                         </h1>
 
                         <p class="mt-4 text-base leading-relaxed text-[var(--text-secondary)]">
-                            Whether you are exploring one of FlowIQ’s 10 product concepts or scoping a bespoke AI, integration, or Laravel software project, share your goals to start the conversation.
+                            Whether you are exploring one of FlowIQ’s five automation products or planning a tailored customer communication workflow, share your goals to start the conversation.
                         </p>
                     </div>
 
@@ -46,7 +46,7 @@
                                         Looking for a specific product walkthrough?
                                     </h2>
                                     <p class="mt-1.5 text-xs leading-relaxed text-[var(--text-secondary)]">
-                                        Select any of our 10 products on the dedicated Book a Demo page to preview tailored walkthrough topics.
+                                        Select any of our five products on the dedicated Book a Demo page to preview tailored walkthrough topics.
                                     </p>
                                 </div>
                                 <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[var(--bg-badge)] text-[var(--accent-primary)]">

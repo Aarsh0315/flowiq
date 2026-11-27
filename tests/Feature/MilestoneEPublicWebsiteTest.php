@@ -7,98 +7,31 @@ use Tests\TestCase;
 
 class MilestoneEPublicWebsiteTest extends TestCase
 {
-    public function test_services_page_renders_all_seven_service_disciplines_and_visuals(): void
+    public function test_technologies_and_services_pages_are_not_exposed_publicly(): void
     {
-        $response = $this->get('/services');
-        $response->assertStatus(200);
-        $response->assertSee('/images/company/services-architecture.svg', false);
-        $this->assertFileExists(public_path('images/company/services-architecture.svg'));
+        $this->get('/technologies')->assertStatus(404);
+        $this->get('/services')->assertStatus(404);
 
-        $disciplines = [
-            'Business Process Automation',
-            'AI Development',
-            'Custom Software Development',
-            'API Integrations',
-            'Technology Consulting',
-            'Robotic Process Automation',
-            'Data and Reporting Solutions',
-        ];
-
-        foreach ($disciplines as $title) {
-            $response->assertSee($title, false);
-        }
+        // Internal service methods remain preserved for future use
+        $companyService = app(CompanyContentService::class);
+        $this->assertNotEmpty($companyService->getTechnologiesPageData());
+        $this->assertNotEmpty($companyService->getServicesPageData());
     }
 
-    public function test_technologies_page_renders_all_seven_categories_and_distinguishes_verified_stack(): void
+    public function test_about_and_contact_pages_render_cleanly_with_non_transmitting_safeguards(): void
     {
-        $response = $this->get('/technologies');
-        $response->assertStatus(200);
-        $response->assertSee('/images/company/technology-ecosystem.svg', false);
-        $this->assertFileExists(public_path('images/company/technology-ecosystem.svg'));
+        $about = $this->get('/about');
+        $about->assertStatus(200);
+        $about->assertSee('Our Vision', false);
+        $about->assertSee('Our Mission', false);
 
-        $categories = [
-            'Artificial Intelligence',
-            'Workflow Automation',
-            'Software Development',
-            'API Integrations',
-            'Databases',
-            'Robotic Process Automation',
-            'Cloud and DevOps',
-        ];
-        foreach ($categories as $cat) {
-            $response->assertSee($cat, false);
-        }
-
-        $technologies = [
-            'Laravel',
-            'PHP',
-            'Python',
-            'n8n',
-            'Make',
-            'Zapier',
-            'OpenAI',
-            'Google Gemini',
-            'MySQL',
-            'Docker',
-            'Playwright',
-            'REST APIs',
-            'Webhooks',
-        ];
-        foreach ($technologies as $tech) {
-            $response->assertSee($tech, false);
-        }
-
-        $response->assertSee('Currently Used · Verified', false);
-        $response->assertSee('Technology Independence', false);
-    }
-
-    public function test_about_page_renders_vision_mission_and_philosophy_without_fabricated_claims(): void
-    {
-        $response = $this->get('/about');
-        $response->assertStatus(200);
-        $response->assertSee('Our Vision', false);
-        $response->assertSee('Our Mission', false);
-        $response->assertSee('True Technology Independence', false);
-        $response->assertSee('Security-Conscious by Default', false);
-        $response->assertSee('/images/company/about-flowiq-vision.svg', false);
-        $this->assertFileExists(public_path('images/company/about-flowiq-vision.svg'));
-    }
-
-    public function test_contact_page_is_strictly_non_transmitting_and_contains_no_fabricated_contact_details(): void
-    {
-        $response = $this->get('/contact');
-        $response->assertStatus(200);
-        $this->assertFileExists(public_path('images/company/contact-consultation.svg'));
-
-        $html = $response->getContent();
-        $this->assertMatchesRegularExpression(
-            '/<form[^>]*id="flowiq-contact-preview-form"[^>]*>(.*?)<\/form>/s',
-            $html,
-            'Contact preview form missing on /contact'
-        );
+        $contact = $this->get('/contact');
+        $contact->assertStatus(200);
+        $html = $contact->getContent();
 
         preg_match('/<form[^>]*id="flowiq-contact-preview-form"[^>]*>(.*?)<\/form>/s', $html, $matches);
         $formInner = $matches[1] ?? '';
+        $this->assertNotEmpty($formInner);
 
         $this->assertDoesNotMatchRegularExpression('/<(input|select|textarea)\b[^>]*\bname\s*=/i', $formInner);
         $this->assertDoesNotMatchRegularExpression('/<button\b[^>]*\btype\s*=\s*["\']submit["\']/i', $formInner);
@@ -112,7 +45,6 @@ class MilestoneEPublicWebsiteTest extends TestCase
             'privacy-policy',
             'terms-of-use',
             'cookie-policy',
-            'third-party-notices',
         ];
 
         foreach ($legalSlugs as $slug) {
@@ -122,9 +54,10 @@ class MilestoneEPublicWebsiteTest extends TestCase
         }
 
         $this->get('/legal/unknown-legal-page')->assertStatus(404);
+        $this->get('/legal/third-party-notices')->assertStatus(404);
     }
 
-    public function test_noindex_protection_robots_txt_and_sitemap_xml_are_configured_cleanly(): void
+    public function test_noindex_protection_robots_txt_and_five_product_sitemap_xml_are_configured_cleanly(): void
     {
         $home = $this->get('/');
         $home->assertStatus(200);
@@ -137,22 +70,24 @@ class MilestoneEPublicWebsiteTest extends TestCase
         $sitemap = $this->get('/sitemap.xml');
         $sitemap->assertStatus(200);
         $sitemap->assertHeader('X-Robots-Tag', 'noindex, nofollow');
-        $sitemap->assertSee('/services', false);
-        $sitemap->assertSee('/technologies', false);
+        $sitemap->assertDontSee('/services', false);
+        $sitemap->assertDontSee('/technologies', false);
+        $sitemap->assertDontSee('crm-automation', false);
         $sitemap->assertSee('/about', false);
         $sitemap->assertSee('/contact', false);
         $sitemap->assertSee('/book-demo', false);
         $sitemap->assertSee('/products/whatsapp-automation', false);
-        $sitemap->assertSee('/legal/privacy-policy', false);
+        $sitemap->assertSee('/products/instagram-automation', false);
     }
 
-    public function test_every_public_page_renders_200_with_valid_internal_links_and_in_page_anchors(): void
+    public function test_every_public_page_renders_200_with_valid_links_dark_theme_and_zero_tech_stack_leakage(): void
     {
         $companyService = app(CompanyContentService::class);
         $urls = $companyService->getSitemapUrls();
-        $this->assertCount(21, $urls);
+        $this->assertCount(13, $urls);
 
         $checkedPaths = [];
+        $forbiddenStackTerms = ['Laravel', 'MySQL', 'Tailwind', 'Three.js', 'Docker', 'Playwright'];
 
         foreach ($urls as $fullUrl) {
             $path = parse_url($fullUrl, PHP_URL_PATH) ?: '/';
@@ -161,6 +96,18 @@ class MilestoneEPublicWebsiteTest extends TestCase
             $checkedPaths[$path] = true;
 
             $html = $resp->getContent();
+            $this->assertStringContainsString('data-theme="dark"', $html);
+            $this->assertStringNotContainsString('data-theme-toggle', $html);
+
+            // Check visible text for internal website tech stack
+            $visibleText = strip_tags((string) preg_replace('/<(script|style)\b[^>]*>.*?<\/\1>/is', ' ', $html));
+            foreach ($forbiddenStackTerms as $term) {
+                $this->assertStringNotContainsStringIgnoringCase(
+                    $term,
+                    $visibleText,
+                    "Forbidden internal stack term '{$term}' found on {$path}"
+                );
+            }
 
             // Verify all in-page #anchors exist
             preg_match_all('/href="#([a-zA-Z0-9_-]+)"/', $html, $anchorMatches);

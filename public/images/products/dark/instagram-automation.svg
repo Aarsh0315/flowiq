@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 440" fill="none">
+  <defs>
+    <radialGradient id="igGlow" cx="65%" cy="42%" r="55%">
+      <stop offset="0%" stop-color="#FF6D5A" stop-opacity="0.13"/>
+      <stop offset="100%" stop-color="#10101C" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="680" height="440" rx="22" fill="#141422"/>
+  <rect width="680" height="440" rx="22" fill="url(#igGlow)"/>
+
+  <!-- Subtle Concept Pill -->
+  <rect x="24" y="22" width="166" height="26" rx="13" fill="#181825" stroke="#303040"/>
+  <circle cx="39" cy="35" r="4" fill="#FF6D5A"/>
+  <text x="51" y="39" font-family="Inter, system-ui, sans-serif" font-size="10.5" font-weight="600" fill="#A5A5B8">Concept Preview</text>
+
+  <!-- Left Card: Product Post & Comment -->
+  <rect x="38" y="72" width="268" height="328" rx="24" fill="#0C0C15" stroke="#303040" stroke-width="1.5"/>
+  <rect x="56" y="92" width="232" height="122" rx="14" fill="#181825" stroke="#303040"/>
+  <circle cx="78" cy="114" r="10" fill="#FF6D5A" fill-opacity="0.22"/>
+  <text x="96" y="118" font-family="Space Grotesk, system-ui, sans-serif" font-size="11.5" font-weight="700" fill="#F8F8FC">@atelier.living</text>
+  <rect x="72" y="132" width="200" height="64" rx="10" fill="#222231"/>
+  <text x="172" y="168" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="11" font-weight="600" fill="#A5A5B8">New Studio Collection Reel</text>
+
+  <!-- Highlighted Follower Comment -->
+  <rect x="56" y="230" width="232" height="92" rx="14" fill="#222231" stroke="#FF6D5A" stroke-opacity="0.55"/>
+  <text x="72" y="250" font-family="Inter, system-ui, sans-serif" font-size="9.5" font-weight="700" fill="#FF6D5A">POST COMMENT TRIGGER</text>
+  <text x="72" y="270" font-family="Inter, system-ui, sans-serif" font-size="11" font-weight="600" fill="#F8F8FC">@aria.designstudio</text>
+  <text x="72" y="288" font-family="Inter, system-ui, sans-serif" font-size="11" fill="#A5A5B8">"Love this! Could you send the</text>
+  <text x="72" y="304" font-family="Inter, system-ui, sans-serif" font-size="11" fill="#A5A5B8">lookbook &amp; consultation link?"</text>
+
+  <text x="72" y="362" font-family="Inter, system-ui, sans-serif" font-size="10" fill="#A5A5B8">Official Messaging Policy Flow</text>
+
+  <!-- Connector -->
+  <path d="M306 276 C 338 276, 338 212, 370 212" stroke="#FF6D5A" stroke-width="2.2" stroke-dasharray="4 4"/>
+  <circle cx="306" cy="276" r="4" fill="#FF6D5A"/>
+  <circle cx="370" cy="212" r="4" fill="#FF6D5A"/>
+
+  <!-- Right Card: Private Direct Message Conversation -->
+  <rect x="370" y="88" width="272" height="296" rx="24" fill="#181825" stroke="#303040" stroke-width="1.5"/>
+  <text x="394" y="120" font-family="Space Grotesk, system-ui, sans-serif" font-size="13.5" font-weight="700" fill="#F8F8FC">Private Direct Message</text>
+  <text x="394" y="138" font-family="Inter, system-ui, sans-serif" font-size="10.5" fill="#A5A5B8">Automated Reply &amp; Lead Collection</text>
+
+  <rect x="392" y="156" width="228" height="98" rx="14" fill="#222231" stroke="#303040"/>
+  <text x="408" y="178" font-family="Inter, system-ui, sans-serif" font-size="9.5" font-weight="700" fill="#FF897A">SENT AUTOMATICALLY</text>
+  <text x="408" y="198" font-family="Inter, system-ui, sans-serif" font-size="11" fill="#F8F8FC">"Thanks for commenting! Here is</text>
+  <text x="408" y="215" font-family="Inter, system-ui, sans-serif" font-size="11" fill="#F8F8FC">our lookbook. Share your email if</text>
+  <text x="408" y="232" font-family="Inter, system-ui, sans-serif" font-size="11" fill="#F8F8FC">you'd like a custom quote."</text>
+
+  <rect x="392" y="270" width="228" height="84" rx="14" fill="#0C0C15" stroke="#303040"/>
+  <text x="408" y="294" font-family="Inter, system-ui, sans-serif" font-size="9.5" font-weight="700" fill="#34D399">OUTCOME</text>
+  <text x="408" y="316" font-family="Space Grotesk, system-ui, sans-serif" font-size="13" font-weight="700" fill="#F8F8FC">Enquiry Captured Cleanly</text>
+  <text x="408" y="336" font-family="Inter, system-ui, sans-serif" font-size="10.5" fill="#A5A5B8">Saved for immediate team follow-up</text>
+</svg>

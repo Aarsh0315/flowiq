@@ -29,59 +29,20 @@ export function initHeroAnimations(prefersReducedMotion = false) {
             },
         });
 
-        tl.fromTo(
-            '[data-gsap-nav]',
-            { y: -12, autoAlpha: 0 },
-            { y: 0, autoAlpha: 1, duration: 0.5 }
-        )
-            .fromTo(
-                '[data-gsap-hero="badge"]',
-                { y: 14, autoAlpha: 0 },
-                { y: 0, autoAlpha: 1, duration: 0.5 },
-                '-=0.30'
-            )
-            .fromTo(
-                '[data-gsap-hero="headline"]',
-                { y: 20, autoAlpha: 0 },
-                { y: 0, autoAlpha: 1, duration: 0.6 },
-                '-=0.38'
-            )
-            .fromTo(
-                '[data-gsap-hero="subheadline"]',
-                { y: 16, autoAlpha: 0 },
-                { y: 0, autoAlpha: 1, duration: 0.55 },
-                '-=0.42'
-            )
-            .fromTo(
-                '[data-gsap-hero="description"]',
-                { y: 14, autoAlpha: 0 },
-                { y: 0, autoAlpha: 1, duration: 0.55 },
-                '-=0.42'
-            )
-            .fromTo(
-                '[data-gsap-hero="ctas"]',
-                { y: 14, autoAlpha: 0 },
-                { y: 0, autoAlpha: 1, duration: 0.5 },
-                '-=0.38'
-            )
-            .fromTo(
-                '[data-gsap-hero="trust-pillars"] > *',
-                { y: 12, autoAlpha: 0 },
-                { y: 0, autoAlpha: 1, stagger: 0.06, duration: 0.45 },
-                '-=0.35'
-            )
-            .fromTo(
-                '[data-gsap-hero="stage"]',
-                { scale: 0.98, autoAlpha: 0 },
-                { scale: 1, autoAlpha: 1, duration: 0.75, ease: 'power2.out' },
-                '-=0.65'
-            )
-            .fromTo(
-                '[data-gsap-hero="telemetry-card"]',
-                { y: 14, autoAlpha: 0 },
-                { y: 0, autoAlpha: 1, duration: 0.5 },
-                '-=0.40'
-            );
+        const addIfPresent = (selector, fromVars, toVars, position) => {
+            const nodes = document.querySelectorAll(selector);
+            if (nodes.length > 0) {
+                tl.fromTo(nodes, fromVars, toVars, position);
+            }
+        };
+
+        addIfPresent('[data-gsap-nav]', { y: -12, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 0.5 });
+        addIfPresent('[data-gsap-hero="badge"]', { y: 14, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 0.5 }, '-=0.30');
+        addIfPresent('[data-gsap-hero="headline"]', { y: 20, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 0.6 }, '-=0.38');
+        addIfPresent('[data-gsap-hero="subheadline"]', { y: 16, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 0.55 }, '-=0.42');
+        addIfPresent('[data-gsap-hero="description"]', { y: 14, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 0.55 }, '-=0.42');
+        addIfPresent('[data-gsap-hero="ctas"]', { y: 14, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 0.5 }, '-=0.38');
+        addIfPresent('[data-gsap-hero="stage"]', { scale: 0.985, autoAlpha: 0 }, { scale: 1, autoAlpha: 1, duration: 0.75, ease: 'power2.out' }, '-=0.60');
 
         // Display-link / background tab safeguard: ensure timeline completes even if rAF is throttled
         window.setTimeout(() => {

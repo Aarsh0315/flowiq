@@ -71,6 +71,12 @@ export function initNavigation() {
         }
     };
 
+    const desktopViewport = window.matchMedia('(min-width: 768px)');
+    desktopViewport.addEventListener('change', ({ matches }) => {
+        if (matches) setMobileDrawerOpen(false);
+        else closeAllDropdowns();
+    });
+
     if (mobileToggle) {
         mobileToggle.addEventListener('click', () => {
             const isOpen = mobileToggle.getAttribute('aria-expanded') === 'true';
@@ -121,8 +127,15 @@ export function initNavigation() {
 
     document.addEventListener('keydown', (event) => {
         if (event.key === 'Escape') {
+            const openDropdown = Array.from(dropdownTriggers).find(
+                (trigger) => trigger.getAttribute('aria-expanded') === 'true'
+            );
+            const isDrawerOpen = mobileToggle?.getAttribute('aria-expanded') === 'true';
             closeAllDropdowns();
             setMobileDrawerOpen(false);
+
+            if (isDrawerOpen) mobileToggle.focus();
+            else openDropdown?.focus();
         }
     });
 

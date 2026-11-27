@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 420" fill="none">
+  <rect width="640" height="420" rx="22" fill="#141422"/>
+
+  <rect x="24" y="20" width="162" height="26" rx="13" fill="#181825" stroke="#303040"/>
+  <circle cx="39" cy="33" r="4" fill="#F59E0B"/>
+  <text x="51" y="37" font-family="Inter, system-ui, sans-serif" font-size="10.5" font-weight="600" fill="#A5A5B8">Concept Preview</text>
+
+  <!-- Smart Inbox Window -->
+  <rect x="48" y="64" width="544" height="324" rx="22" fill="#0C0C15" stroke="#303040" stroke-width="1.5"/>
+  <rect x="48" y="64" width="544" height="50" rx="22" fill="#181825"/>
+  <rect x="48" y="92" width="544" height="22" fill="#181825"/>
+  <text x="76" y="94" font-family="Space Grotesk, system-ui, sans-serif" font-size="13" font-weight="700" fill="#F8F8FC">Smart Business Inbox</text>
+  <rect x="436" y="76" width="132" height="24" rx="12" fill="#F59E0B" fill-opacity="0.16" stroke="#F59E0B" stroke-opacity="0.4"/>
+  <text x="502" y="92" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="10" font-weight="700" fill="#FCD34D">Sales Enquiry</text>
+
+  <!-- Incoming Email -->
+  <rect x="74" y="130" width="492" height="72" rx="14" fill="#181825" stroke="#303040"/>
+  <text x="92" y="152" font-family="Inter, system-ui, sans-serif" font-size="11" font-weight="600" fill="#F8F8FC">From: Siddharth Rao (Fictional) · Re: Multi-office rollout enquiry</text>
+  <text x="92" y="174" font-family="Inter, system-ui, sans-serif" font-size="11.5" fill="#A5A5B8">"Could your team share consultation availability for next Tuesday?"</text>
+
+  <!-- Suggested Draft Card -->
+  <rect x="74" y="216" width="492" height="106" rx="14" fill="#222231" stroke="#FF6D5A" stroke-opacity="0.42"/>
+  <text x="92" y="238" font-family="Inter, system-ui, sans-serif" font-size="9.5" font-weight="700" fill="#FF897A">SUGGESTED RESPONSE DRAFT · HUMAN REVIEW</text>
+  <text x="92" y="260" font-family="Inter, system-ui, sans-serif" font-size="11.5" fill="#F8F8FC">"Hello Siddharth, thank you for reaching out. Tuesday at 11:00 AM</text>
+  <text x="92" y="278" font-family="Inter, system-ui, sans-serif" font-size="11.5" fill="#F8F8FC">or 3:30 PM is open for a walkthrough—happy to confirm either time."</text>
+  <text x="92" y="304" font-family="Inter, system-ui, sans-serif" font-size="10" fill="#A5A5B8">Follow-up reminder prepared automatically</text>
+
+  <rect x="74" y="336" width="136" height="32" rx="9" fill="#FF6D5A"/>
+  <text x="142" y="356" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="10.5" font-weight="600" fill="#FFFFFF">Approve Draft</text>
+</svg>

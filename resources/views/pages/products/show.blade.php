@@ -474,7 +474,7 @@
                         href="{{ route('products.index') }}"
                         class="inline-flex items-center gap-1.5 text-sm font-semibold text-[var(--accent-primary)] hover:underline"
                     >
-                        <span>View All 10 Products</span>
+                        <span>View All Products</span>
                         <i data-lucide="arrow-right" class="h-4 w-4"></i>
                     </a>
                 </div>

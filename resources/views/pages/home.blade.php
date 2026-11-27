@@ -1,34 +1,18 @@
 @extends('layouts.app')
 
 @section('content')
-    {{-- Section 01: Interactive Sculptural Three.js Hero --}}
+    {{-- 1. Hero Section with Architectural Five-Channel Three.js Visual --}}
     <x-sections.hero />
 
-    {{-- Section 02: Compact Technology Ecosystem Showcase --}}
-    <x-sections.tech-ecosystem
-        :ecosystem="$ecosystem"
-    />
+    {{-- 2. Brief FlowIQ Introduction --}}
+    <x-sections.flowiq-intro :intro="$intro" />
 
-    {{-- Section 03: Featured Products Showcase (6 Products with Original Mockup Illustrations) --}}
-    <x-sections.featured-products
-        :featured-products="$featuredProducts"
-    />
+    {{-- 3. Editorial Five-Product Showcase --}}
+    <x-sections.featured-products :featured-products="$featuredProducts" />
 
-    {{-- Section 04: Custom Technology Services (5 Outcome-Focused Services) --}}
-    <x-sections.services-bento
-        :custom-services="$customServices"
-        :proposed-services="$proposedServices"
-    />
+    {{-- 4. Concise Business Benefits --}}
+    <x-sections.business-benefits :benefits="$benefits" />
 
-    {{-- Section 05: Why FlowIQ, About & Security Trust --}}
-    <x-sections.why-flowiq
-        :why-flowiq="$whyFlowiq"
-        :security-trust="$securityTrust"
-        :about-flowiq="$aboutFlowiq"
-    />
-
-    {{-- Section 06: Strong Consultation & Product Walkthrough CTA --}}
-    <x-sections.consultation-form
-        :consultation="$consultation"
-    />
+    {{-- 5. Book a Demo Call to Action --}}
+    <x-sections.book-demo-cta />
 @endsection

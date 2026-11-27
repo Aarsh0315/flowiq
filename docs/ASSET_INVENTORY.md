@@ -1,12 +1,24 @@
-# FlowIQ Technologies — Visual Asset & Product Illustration Inventory
+# FlowIQ — Visual Asset & Product Illustration Inventory
 
-All **49 visual product illustrations, company diagrams, and brand icons** in the FlowIQ repository are **100% original first-party vector artwork** engineered specifically for FlowIQ Technologies. No third-party stock photos, scraped screenshots, or external image URLs are used.
+All **54 visual product illustrations, dark-theme UI mockups, company diagrams, and brand icons** in the FlowIQ repository are **100% original first-party vector artwork** engineered specifically for FlowIQ. No third-party stock photos, scraped screenshots, or external image URLs are used.
 
-Every product illustration carries an embedded **"Product Concept Preview"** or **"Concept Preview · Fictional Simulation"** notice so conceptual interfaces are never misrepresented as screenshots of completed commercial software, and contains zero unsupported numerical performance claims.
+Every product illustration carries an embedded **"Concept Preview"** or **"Product Concept Preview"** notice so conceptual interfaces are never misrepresented as screenshots of completed commercial software, and contains zero unsupported numerical performance claims.
 
 ---
 
-## 1. Portfolio Overview Illustrations (`public/images/products/` — 10 Assets)
+## 0. Master Redesign Dark-Theme Product Mockups (`public/images/products/dark/` — 5 Public Assets)
+
+| Asset File Path | Product Name | Format & ViewBox | License & Attribution | Alt Text Summary |
+| :--- | :--- | :--- | :--- | :--- |
+| `/public/images/products/dark/whatsapp-automation.svg` | WhatsApp Automation | SVG (`680x440`) | First-Party FlowIQ Original Artwork | Dark-theme smartphone conversation mockup handling a customer enquiry, lead capture, and consultation slot confirmation. |
+| `/public/images/products/dark/instagram-automation.svg` | Instagram Automation | SVG (`680x440`) | First-Party FlowIQ Original Artwork | Dark-theme smartphone social comment-to-DM mockup converting post interest into a private enquiry conversation. |
+| `/public/images/products/dark/ai-chatbots.svg` | AI Chatbots | SVG (`640x420`) | First-Party FlowIQ Original Artwork | Dark-theme desktop website assistant answering a visitor question using approved company knowledge. |
+| `/public/images/products/dark/email-automation.svg` | Email Automation | SVG (`640x420`) | First-Party FlowIQ Original Artwork | Dark-theme smart business inbox classifying incoming email and preparing a human-reviewed reply draft. |
+| `/public/images/products/dark/ai-voice-agents.svg` | AI Voice Agents | SVG (`640x420`) | First-Party FlowIQ Original Artwork | Dark-theme active call console displaying audio waveform, spoken booking request, and call summary. |
+
+---
+
+## 1. Preserved Portfolio Illustrations (`public/images/products/` — 10 Internal Assets)
 
 | Asset File Path | Product Name | Format & ViewBox | License & Attribution | Alt Text Summary |
 | :--- | :--- | :--- | :--- | :--- |

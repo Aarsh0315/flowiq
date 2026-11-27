@@ -12,11 +12,8 @@ Route::get('/products/{slug}', [ProductController::class, 'show'])
     ->where('slug', '[a-z0-9-]+')
     ->name('products.show');
 
-Route::get('/services', [CompanyController::class, 'services'])->name('services.index');
-Route::get('/technologies', [CompanyController::class, 'technologies'])->name('technologies.index');
 Route::get('/about', [CompanyController::class, 'about'])->name('about.index');
 Route::get('/contact', [CompanyController::class, 'contact'])->name('contact.index');
-
 Route::get('/book-demo', [ProductController::class, 'bookDemo'])->name('demo.show');
 
 Route::get('/legal/{slug}', [CompanyController::class, 'legal'])

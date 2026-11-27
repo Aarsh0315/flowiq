@@ -121,14 +121,14 @@
                     Future Direction
                 </p>
                 <h2 id="future-direction-heading" class="mt-2 font-display text-3xl font-bold tracking-tight text-[var(--text-primary)]">
-                    Advancing our 10-product roadmap alongside early-adopter businesses.
+                    Advancing our five-product roadmap alongside forward-thinking businesses.
                 </h2>
                 <p class="mt-4 text-base leading-relaxed text-[var(--text-secondary)]">
-                    Our current focus is developing our core automation and AI product portfolio—spanning conversational messaging, voice reception, grounded assistants, CRM and document workflows, scheduling, commerce sync, and executive reporting—while collaborating with businesses on tailored implementations.
+                    Our focus is developing five intelligent customer communication and inbox automation solutions—across WhatsApp, Instagram, AI Chatbots, Email Automation, and AI Voice Agents—designed to make everyday operations calmer and more connected.
                 </p>
                 <div class="mt-8 flex flex-wrap items-center gap-4">
                     <a href="{{ route('products.index') }}" class="inline-flex items-center gap-2 rounded-xl px-6 py-3.5 text-sm font-semibold flowiq-btn-primary">
-                        <span>Explore Our 10 Product Concepts</span>
+                        <span>Explore Our Products</span>
                         <i data-lucide="arrow-right" class="h-4 w-4"></i>
                     </a>
                     <a href="{{ route('demo.show') }}" class="inline-flex items-center gap-2 rounded-xl px-6 py-3.5 text-sm font-semibold flowiq-btn-secondary">

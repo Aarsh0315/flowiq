@@ -21,11 +21,11 @@ class ProductController extends Controller
     public function index(): View
     {
         $seo = [
-            'title' => 'Product Portfolio — FlowIQ Technologies | Intelligent Automation & AI Products',
-            'description' => 'Explore FlowIQ’s portfolio of 10 intelligent automation and AI product concepts, including WhatsApp Automation, AI Voice Agents, AI Chatbots, CRM Automation, Document AI, and Email Automation.',
+            'title' => 'Products — FlowIQ | Intelligent Customer & Inbox Automation',
+            'description' => 'Explore the five intelligent automation products FlowIQ is developing across WhatsApp, Instagram, AI Chatbots, Email Automation, and AI Voice Agents.',
             'canonical' => rtrim((string) config('app.url', 'https://flowiq.test'), '/') . '/products',
             'og_type' => 'website',
-            'site_name' => 'FlowIQ Technologies',
+            'site_name' => 'FlowIQ',
         ];
 
         return view('pages.products.index', [

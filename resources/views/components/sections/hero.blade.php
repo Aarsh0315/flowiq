@@ -1,37 +1,51 @@
 <section
     aria-labelledby="hero-primary-heading"
     style="background: var(--hero-surface);"
-    class="relative isolate overflow-hidden py-16 sm:py-20 lg:py-24"
+    class="relative isolate overflow-hidden border-b border-[#303040] py-12 sm:py-24 lg:py-28"
 >
-    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div class="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-12">
-            {{-- Left Column: Product-Focused Brand Statement & Headline --}}
+    {{-- Subtle architectural background grid accent --}}
+    <div
+        aria-hidden="true"
+        class="pointer-events-none absolute inset-0 opacity-[0.18]"
+        style="background-image: linear-gradient(to right, #303040 1px, transparent 1px), linear-gradient(to bottom, #303040 1px, transparent 1px); background-size: 64px 64px; mask-image: radial-gradient(ellipse 75% 70% at 50% 42%, #000 35%, transparent 100%); -webkit-mask-image: radial-gradient(ellipse 75% 70% at 50% 42%, #000 35%, transparent 100%);"
+    ></div>
+
+    <div class="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-12">
+            {{-- Left Column: Concise Editorial Value Proposition --}}
             <div class="min-w-0 lg:col-span-6">
-                {{-- Brand Statement Pill --}}
+                {{-- Eyebrow --}}
                 <div
                     data-gsap-hero="badge"
-                    class="inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 text-xs font-semibold flowiq-pill"
+                    class="inline-flex items-center gap-2.5 text-sm font-semibold uppercase tracking-[0.16em] text-[#A5A5B8]"
                 >
-                    <span class="h-2 w-2 rounded-full bg-[var(--accent-primary)]"></span>
-                    <span>Intelligence in Motion.</span>
+                    <span class="h-1.5 w-1.5 rounded-full bg-[#FF6D5A]"></span>
+                    <span>INTELLIGENCE IN MOTION</span>
                 </div>
 
                 {{-- Main Headline --}}
                 <h1
                     id="hero-primary-heading"
                     data-gsap-hero="headline"
-                    class="mt-6 font-display text-4xl font-bold tracking-tight text-[var(--text-primary)] sm:text-5xl lg:text-[3.6rem] lg:leading-[1.08]"
+                    class="mt-6 font-display text-[clamp(2.625rem,6.1vw,5.25rem)] font-bold leading-[0.98] tracking-[-0.065em] text-[#F8F8FC]"
                 >
-                    <span>Less manual work. </span>
-                    <span class="flowiq-accent-text">More possibilities.</span>
+                    Automate what <span class="block text-[#FF6D5A]">matters.</span>
                 </h1>
 
-                {{-- Supporting Description --}}
+                {{-- Supporting Headline --}}
+                <p
+                    data-gsap-hero="subheadline"
+                    class="mt-5 font-display text-xl font-medium leading-snug text-[#F8F8FC]/90 sm:text-2xl"
+                >
+                    Smarter conversations. Simpler business. Connected possibilities.
+                </p>
+
+                {{-- Description --}}
                 <p
                     data-gsap-hero="description"
-                    class="mt-6 max-w-xl text-lg leading-relaxed text-[var(--text-secondary)] sm:text-xl"
+                    class="mt-4 max-w-xl text-base leading-relaxed text-[#A5A5B8] sm:text-lg"
                 >
-                    Discover intelligent automation, AI-powered products and custom technology designed to transform the way businesses operate.
+                    Discover intelligent automation solutions designed to simplify customer communication and everyday business operations.
                 </p>
 
                 {{-- Primary & Secondary CTAs --}}
@@ -40,55 +54,41 @@
                     class="mt-9 flex flex-col gap-3.5 sm:flex-row sm:items-center"
                 >
                     <a
-                        href="{{ route('products.index') }}"
-                        class="inline-flex items-center justify-center gap-2.5 rounded-xl px-6 py-3.5 text-base font-semibold flowiq-btn-primary"
+                        href="#products"
+                        class="inline-flex items-center justify-center gap-2.5 rounded-xl px-6 py-3.5 text-sm font-semibold sm:text-base flowiq-btn-primary"
                     >
                         <span>Explore Products</span>
-                        <i data-lucide="arrow-right" class="h-4 w-4"></i>
                     </a>
 
                     <a
-                        href="#consultation"
-                        class="inline-flex items-center justify-center gap-2.5 rounded-xl px-6 py-3.5 text-base font-semibold flowiq-btn-secondary"
+                        href="{{ route('demo.show') }}"
+                        class="inline-flex items-center justify-center gap-2.5 rounded-xl px-6 py-3.5 text-sm font-semibold sm:text-base flowiq-btn-secondary"
                     >
-                        <span>Let's Talk</span>
+                        <span>Book a Demo</span>
                     </a>
-                </div>
-
-                {{-- Concise Product & Engineering Highlights --}}
-                <div
-                    data-gsap-hero="trust-pillars"
-                    class="mt-10 grid grid-cols-3 gap-4 border-t border-[var(--border-subtle)] pt-7"
-                >
-                    <div>
-                        <p class="font-display text-sm font-semibold text-[var(--text-primary)]">10 Product Concepts</p>
-                        <p class="mt-1 text-xs text-[var(--text-secondary)]">AI, voice, chat &amp; workflow tools</p>
-                    </div>
-                    <div>
-                        <p class="font-display text-sm font-semibold text-[var(--text-primary)]">Vendor-Independent</p>
-                        <p class="mt-1 text-xs text-[var(--text-secondary)]">Built for your existing stack</p>
-                    </div>
-                    <div>
-                        <p class="font-display text-sm font-semibold text-[var(--text-primary)]">Custom Engineering</p>
-                        <p class="mt-1 text-xs text-[var(--text-secondary)]">Tailored to how you operate</p>
-                    </div>
                 </div>
             </div>
 
-            {{-- Right Column: Interactive Sculptural Three.js Experience --}}
+            {{-- Right Column: Five-Channel Architectural 3D Stage --}}
             <div class="min-w-0 lg:col-span-6">
                 <div
                     data-gsap-hero="stage"
                     data-hero-stage
-                    class="relative h-[360px] w-full overflow-hidden rounded-3xl border border-[var(--border-subtle)] bg-[var(--bg-secondary)]/65 sm:h-[440px] lg:h-[480px]"
+                    class="relative h-[285px] w-full overflow-hidden rounded-3xl border border-[#303040] bg-[#181825]/85 shadow-2xl sm:h-[430px] lg:h-[470px]"
                 >
                     <canvas
                         data-hero-canvas
                         class="block h-full w-full transition-opacity duration-500"
-                        aria-label="Interactive 3D sculptural visualization of flowing ribbons, orbital rings, and connected intelligence nodes"
+                        aria-label="Interactive 3D visualization connecting WhatsApp, Instagram, AI Chatbots, Email, and Voice channels through the FlowIQ hub into calmer business operations"
                     ></canvas>
 
                     <x-ui.hero-webgl-fallback />
+
+                    {{-- Subtle Architectural Channel Strip --}}
+                    <div class="pointer-events-none absolute inset-x-4 bottom-3.5 flex items-center justify-between rounded-2xl border border-[#303040]/85 bg-[#10101C]/80 px-4 py-2 text-[11px] text-[#A5A5B8] backdrop-blur-md">
+                        <span class="font-medium text-[#F8F8FC]">Five Connected Channels</span>
+                        <span class="hidden sm:inline">WhatsApp · Instagram · Web Chat · Email · Voice</span>
+                    </div>
 
                     <span data-webgl-status-label class="sr-only">Interactive 3D Visual</span>
                 </div>

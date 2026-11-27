@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 440" fill="none">
+  <defs>
+    <radialGradient id="waGlow" cx="35%" cy="45%" r="55%">
+      <stop offset="0%" stop-color="#10B981" stop-opacity="0.12"/>
+      <stop offset="100%" stop-color="#10101C" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="680" height="440" rx="22" fill="#141422"/>
+  <rect width="680" height="440" rx="22" fill="url(#waGlow)"/>
+
+  <!-- Subtle Concept Pill -->
+  <rect x="24" y="22" width="166" height="26" rx="13" fill="#181825" stroke="#303040"/>
+  <circle cx="39" cy="35" r="4" fill="#10B981"/>
+  <text x="51" y="39" font-family="Inter, system-ui, sans-serif" font-size="10.5" font-weight="600" fill="#A5A5B8">Concept Preview</text>
+
+  <!-- Smartphone Frame -->
+  <rect x="44" y="64" width="322" height="344" rx="28" fill="#0C0C15" stroke="#303040" stroke-width="1.5"/>
+  <rect x="172" y="76" width="66" height="5" rx="2.5" fill="#222231"/>
+
+  <!-- Phone Header -->
+  <rect x="58" y="92" width="294" height="48" rx="14" fill="#181825"/>
+  <circle cx="82" cy="116" r="13" fill="#10B981" fill-opacity="0.18"/>
+  <circle cx="82" cy="116" r="5" fill="#10B981"/>
+  <text x="104" y="113" font-family="Space Grotesk, system-ui, sans-serif" font-size="12.5" font-weight="700" fill="#F8F8FC">FlowIQ Business Chat</text>
+  <text x="104" y="128" font-family="Inter, system-ui, sans-serif" font-size="10" fill="#A5A5B8">Automated WhatsApp Preview</text>
+
+  <!-- Customer Message -->
+  <rect x="64" y="154" width="238" height="62" rx="14" fill="#222231" stroke="#303040"/>
+  <text x="78" y="176" font-family="Inter, system-ui, sans-serif" font-size="11.5" fill="#F8F8FC">"Hi! Can we schedule a consultation</text>
+  <text x="78" y="194" font-family="Inter, system-ui, sans-serif" font-size="11.5" fill="#F8F8FC">for our 3 retail stores this week?"</text>
+
+  <!-- Automated Reply -->
+  <rect x="96" y="230" width="250" height="84" rx="14" fill="#0D2821" stroke="#10B981" stroke-opacity="0.45"/>
+  <text x="112" y="250" font-family="Inter, system-ui, sans-serif" font-size="9.5" font-weight="700" fill="#34D399">AUTOMATED REPLY</text>
+  <text x="112" y="268" font-family="Inter, system-ui, sans-serif" font-size="11.5" fill="#F8F8FC">"Welcome! Thursday at 3:00 PM is</text>
+  <text x="112" y="285" font-family="Inter, system-ui, sans-serif" font-size="11.5" fill="#F8F8FC">open. Shall I reserve it for you?"</text>
+  <rect x="112" y="294" width="88" height="14" rx="4" fill="#10B981" fill-opacity="0.22"/>
+  <text x="156" y="304" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="9" font-weight="600" fill="#6EE7B7">Thu · 3:00 PM</text>
+
+  <!-- Customer Confirmation -->
+  <rect x="64" y="328" width="168" height="38" rx="12" fill="#222231"/>
+  <text x="78" y="351" font-family="Inter, system-ui, sans-serif" font-size="11" fill="#F8F8FC">"Yes, Thursday works!"</text>
+
+  <!-- Connection Curve to Business Action Card -->
+  <path d="M366 246 C 394 246, 398 188, 424 188" stroke="#FF6D5A" stroke-width="2" stroke-dasharray="4 4"/>
+  <circle cx="366" cy="246" r="4" fill="#10B981"/>
+  <circle cx="424" cy="188" r="4" fill="#FF6D5A"/>
+
+  <!-- Right Outcome Cards -->
+  <rect x="424" y="128" width="224" height="118" rx="18" fill="#181825" stroke="#303040"/>
+  <text x="444" y="154" font-family="Inter, system-ui, sans-serif" font-size="9.5" font-weight="700" fill="#FF6D5A">LEAD CAPTURED</text>
+  <text x="444" y="178" font-family="Space Grotesk, system-ui, sans-serif" font-size="15" font-weight="700" fill="#F8F8FC">3-Store Retail Enquiry</text>
+  <text x="444" y="200" font-family="Inter, system-ui, sans-serif" font-size="11" fill="#A5A5B8">Slot reserved · Contact saved</text>
+  <text x="444" y="220" font-family="Inter, system-ui, sans-serif" font-size="10.5" font-weight="600" fill="#34D399">✓ Ready for your sales team</text>
+
+  <rect x="424" y="264" width="224" height="96" rx="18" fill="#181825" stroke="#303040"/>
+  <text x="444" y="290" font-family="Inter, system-ui, sans-serif" font-size="9.5" font-weight="700" fill="#A5A5B8">HUMAN HANDOVER</text>
+  <text x="444" y="314" font-family="Space Grotesk, system-ui, sans-serif" font-size="13.5" font-weight="700" fill="#F8F8FC">Full Context Attached</text>
+  <text x="444" y="336" font-family="Inter, system-ui, sans-serif" font-size="11" fill="#A5A5B8">Team steps in anytime seamlessly</text>
+</svg>

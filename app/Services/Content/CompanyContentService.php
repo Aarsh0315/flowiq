@@ -214,32 +214,32 @@ class CompanyContentService
 
         return [
             'seo' => [
-                'title' => 'About FlowIQ — Vision, Mission & Engineering Philosophy | FlowIQ Technologies',
-                'description' => 'Learn about FlowIQ Technologies: our vision, mission, product development philosophy, technology independence, and security-conscious engineering.',
+                'title' => 'About FlowIQ — Intelligence in Motion',
+                'description' => 'Learn about FlowIQ: our vision, mission, approach to intelligent automation, and the five automation products we are developing.',
                 'canonical' => $appUrl . '/about',
                 'og_type' => 'website',
-                'site_name' => 'FlowIQ Technologies',
+                'site_name' => 'FlowIQ',
             ],
             'pillars' => [
                 [
                     'title' => 'Practical Intelligence Over Hype',
                     'icon' => 'sparkles',
-                    'description' => 'We pair AI capabilities with deterministic business validation and human review checkpoints—so automation stays predictable, explainable, and safe for real business operations.',
+                    'description' => 'We pair intelligent automation with clear business rules and human review checkpoints—so customer communication stays dependable and natural.',
                 ],
                 [
-                    'title' => 'Product Vision + Custom Fit',
+                    'title' => 'Focused Five-Product Roadmap',
                     'icon' => 'layers',
-                    'description' => 'We are developing a focused portfolio of 10 intelligent automation products while engineering custom solutions around the exact software and rules each business relies on.',
+                    'description' => 'We are developing five core customer communication and inbox automation solutions across WhatsApp, Instagram, Web Chat, Email, and Voice.',
                 ],
                 [
-                    'title' => 'True Technology Independence',
+                    'title' => 'Built Around Everyday Operations',
                     'icon' => 'sliders',
-                    'description' => 'FlowIQ is never tied to a single automation vendor. We combine clean Laravel software, direct APIs, and workflow tools objectively around long-term maintainability and licensing clarity.',
+                    'description' => 'Our products are designed to fit into how teams already talk with customers, capture enquiries, and manage follow-ups without unnecessary complexity.',
                 ],
                 [
-                    'title' => 'Security-Conscious by Default',
+                    'title' => 'Privacy & Trust by Design',
                     'icon' => 'shield-check',
-                    'description' => 'From server-side credential isolation and self-hosted assets to transparent software licensing and privacy-first previews, trust is built into our architecture from day one.',
+                    'description' => 'From official platform policy compliance to clear human handover controls, customer trust guides every product decision we make.',
                 ],
             ],
         ];
@@ -251,19 +251,18 @@ class CompanyContentService
 
         return [
             'seo' => [
-                'title' => 'Contact FlowIQ — Product & Custom Solution Enquiries | FlowIQ Technologies',
-                'description' => 'Discuss FlowIQ product concepts, request a walkthrough, or explore custom AI, automation, and software development for your business.',
+                'title' => 'Contact FlowIQ — Business & Product Enquiries',
+                'description' => 'Get in touch with FlowIQ to discuss our five intelligent automation products or request a tailored walkthrough.',
                 'canonical' => $appUrl . '/contact',
                 'og_type' => 'website',
-                'site_name' => 'FlowIQ Technologies',
+                'site_name' => 'FlowIQ',
             ],
             'enquiry_types' => [
-                'Product Walkthrough & Early-Access Discussion',
-                'Custom Business Process Automation',
-                'AI Assistant or Document Extraction Project',
-                'Custom Laravel Software & Portal Development',
-                'API & CRM / ERP Integration Architecture',
-                'Technology Consulting & Architecture Review',
+                'Product Demonstration & Early-Access Enquiry',
+                'WhatsApp or Instagram Messaging Automation',
+                'Website AI Chatbot or Voice Assistant Enquiry',
+                'Smart Email Inbox Automation',
+                'General Business Consultation',
             ],
             'products' => $this->productService->getAllProducts(),
         ];
@@ -308,7 +307,7 @@ class CompanyContentService
                     ],
                     [
                         'heading' => '2. First-Party Intellectual Property',
-                        'body' => 'Original FlowIQ branding, custom vector illustrations, Three.js visual compositions, and written copy are proprietary to FlowIQ Technologies, excluding open-source software components licensed under their respective terms.',
+                        'body' => 'Original FlowIQ branding, custom vector illustrations, 3D visual compositions, and written copy are proprietary to FlowIQ, excluding open-source software components licensed under their respective terms.',
                     ],
                     [
                         'heading' => '3. Acceptable Use & Pre-Launch Scope',
@@ -329,32 +328,11 @@ class CompanyContentService
                     ],
                     [
                         'heading' => '2. Strictly Necessary Technical Storage',
-                        'body' => 'The website uses standard Laravel session/CSRF cookies solely for framework security hygiene and stores a single local browser preference key (`flowiq-theme`: `light` or `dark`) in `localStorage` when you toggle the visual theme.',
+                        'body' => 'The website uses essential first-party security session cookies solely for request integrity.',
                     ],
                     [
                         'heading' => '3. Future Consent Controls',
                         'body' => 'If optional analytics or external scheduling widgets are ever introduced in a future phase, explicit opt-in consent controls and updated disclosures will be published prior to activation.',
-                    ],
-                ],
-            ],
-            'third-party-notices' => [
-                'slug' => 'third-party-notices',
-                'title' => 'Third-Party Technology & Licensing Notices',
-                'seo_title' => 'Third-Party Technology & Font Notices | FlowIQ Technologies',
-                'seo_description' => 'Open-source software licenses, SIL OFL-1.1 font attributions, and trademark independence disclosures for FlowIQ Technologies.',
-                'summary' => 'FlowIQ Technologies maintains a transparent software and asset inventory. Below are our open-source attributions, self-hosted font licenses, fair-code boundaries, and trademark independence notices.',
-                'sections' => [
-                    [
-                        'heading' => '1. Open-Source & Frontend Runtime Dependencies',
-                        'body' => '• Laravel Framework — MIT License.\n• Three.js — MIT License.\n• Tailwind CSS — MIT License.\n• Lucide Icons — ISC License.\n• GSAP (GreenSock Animation Platform) — GSAP Standard "No Charge" Web License (commercial website usage permitted; not redistributed inside a competing visual builder).',
-                    ],
-                    [
-                        'heading' => '2. Self-Hosted Typography (SIL Open Font License 1.1)',
-                        'body' => 'Space Grotesk (Copyright 2020 The Space Grotesk Project Authors) and Inter (Copyright 2016 The Inter Project Authors) are self-hosted under the SIL Open Font License 1.1. The complete license text is publicly accessible at /fonts/OFL-LICENSES.txt.',
-                    ],
-                    [
-                        'heading' => '3. External Platform Licensing & Trademark Independence',
-                        'body' => 'FlowIQ Technologies is an independent technology company and is not affiliated with, endorsed by, or sponsored by Meta Platforms, Inc. (WhatsApp), OpenAI, Google, n8n GmbH, Make, Zapier, Docker, or Microsoft (Playwright). Where n8n is evaluated in client architectures, FlowIQ strictly respects the n8n Sustainable Use License (client self-hosted internal use vs. separate commercial licensing required for any embedded multi-tenant product).',
                     ],
                 ],
             ],
@@ -372,7 +350,7 @@ class CompanyContentService
                 'description' => $page['seo_description'],
                 'canonical' => $appUrl . '/legal/' . $page['slug'],
                 'og_type' => 'website',
-                'site_name' => 'FlowIQ Technologies',
+                'site_name' => 'FlowIQ',
             ],
             'legal' => $page,
             'allLegalPages' => array_map(
@@ -389,8 +367,6 @@ class CompanyContentService
         $urls = [
             $appUrl . '/',
             $appUrl . '/products',
-            $appUrl . '/services',
-            $appUrl . '/technologies',
             $appUrl . '/about',
             $appUrl . '/contact',
             $appUrl . '/book-demo',
@@ -402,7 +378,7 @@ class CompanyContentService
             }
         }
 
-        foreach (['privacy-policy', 'terms-of-use', 'cookie-policy', 'third-party-notices'] as $legalSlug) {
+        foreach (['privacy-policy', 'terms-of-use', 'cookie-policy'] as $legalSlug) {
             $urls[] = $appUrl . '/legal/' . $legalSlug;
         }
 

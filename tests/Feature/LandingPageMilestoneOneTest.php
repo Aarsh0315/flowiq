@@ -6,52 +6,64 @@ use Tests\TestCase;
 
 class LandingPageMilestoneOneTest extends TestCase
 {
-    public function test_homepage_renders_milestone_b_hero_and_brand_messaging(): void
+    public function test_homepage_renders_phase_e1_hero_and_concise_brand_messaging(): void
     {
         $response = $this->get('/');
 
         $response->assertStatus(200);
-        $response->assertSee('FlowIQ Technologies', false);
-        $response->assertSee('Intelligence in Motion.', false);
-        $response->assertSee('Less manual work.', false);
-        $response->assertSee('More possibilities.', false);
+        $response->assertSee('INTELLIGENCE IN MOTION', false);
+        $response->assertSee('Automate what', false);
+        $response->assertSee('matters.', false);
+        $response->assertSee('Smarter conversations. Simpler business. Connected possibilities.', false);
         $response->assertSee(
-            'Discover intelligent automation, AI-powered products and custom technology designed to transform the way businesses operate.',
+            'Discover intelligent automation solutions designed to simplify customer communication and everyday business operations.',
             false
         );
         $response->assertSee('Explore Products', false);
-        $response->assertSee("Let's Talk", false);
+        $response->assertSee('Book a Demo', false);
+        $response->assertSee('Making automation simpler.', false);
     }
 
-    public function test_homepage_showcases_six_featured_products_and_five_custom_services(): void
+    public function test_homepage_showcases_only_five_public_products_and_four_business_benefits(): void
     {
         $response = $this->get('/');
 
         $response->assertStatus(200);
 
-        $featuredProducts = [
+        $publicProducts = [
             'WhatsApp Automation',
-            'AI Voice Agents',
-            'AI Chatbots and Assistants',
-            'CRM Automation',
-            'Document AI',
+            'Instagram Automation',
+            'AI Chatbots',
             'Email Automation',
+            'AI Voice Agents',
         ];
 
-        foreach ($featuredProducts as $productName) {
+        foreach ($publicProducts as $productName) {
             $response->assertSee($productName, false);
         }
 
-        $customServices = [
-            'AI Development',
-            'Business Automation',
-            'Custom Software Development',
-            'API Integrations',
-            'Technology Consulting',
+        $hiddenProducts = [
+            'CRM Automation',
+            'Document AI',
+            'Appointment Automation',
+            'E-commerce Automation',
+            'Business Intelligence and Reporting',
+            'Custom Workflow Automation',
         ];
 
-        foreach ($customServices as $serviceName) {
-            $response->assertSee($serviceName, false);
+        foreach ($hiddenProducts as $hiddenName) {
+            $response->assertDontSee($hiddenName, false);
+        }
+
+        $benefits = [
+            'Reduce repetitive manual work',
+            'Simplify customer communication',
+            'Connect everyday business operations',
+            'Create more time for meaningful work',
+        ];
+
+        foreach ($benefits as $benefit) {
+            $response->assertSee($benefit, false);
         }
     }
 
@@ -74,14 +86,15 @@ class LandingPageMilestoneOneTest extends TestCase
         }
     }
 
-    public function test_seo_metadata_light_default_theme_and_webgl_fallback_are_present(): void
+    public function test_dark_only_theme_and_webgl_fallback_are_enforced_without_public_theme_switcher(): void
     {
         $response = $this->get('/');
 
         $response->assertStatus(200);
         $response->assertSee('application/ld+json', false);
-        $response->assertSee('data-theme="light"', false);
-        $response->assertSee('data-theme-toggle', false);
+        $response->assertSee('data-theme="dark"', false);
+        $response->assertDontSee('data-theme="light"', false);
+        $response->assertDontSee('data-theme-toggle', false);
         $response->assertSee('data-hero-canvas', false);
         $response->assertSee('data-hero-fallback', false);
     }

@@ -9,7 +9,10 @@ import { Vector3 } from 'three/src/math/Vector3.js';
 import { CatmullRomCurve3 } from 'three/src/extras/curves/CatmullRomCurve3.js';
 import { Group } from 'three/src/objects/Group.js';
 import { Mesh } from 'three/src/objects/Mesh.js';
+import { IcosahedronGeometry } from 'three/src/geometries/IcosahedronGeometry.js';
+import { OctahedronGeometry } from 'three/src/geometries/OctahedronGeometry.js';
 import { SphereGeometry } from 'three/src/geometries/SphereGeometry.js';
+import { TorusGeometry } from 'three/src/geometries/TorusGeometry.js';
 import { TubeGeometry } from 'three/src/geometries/TubeGeometry.js';
 import { MeshBasicMaterial } from 'three/src/materials/MeshBasicMaterial.js';
 import { MeshPhysicalMaterial } from 'three/src/materials/MeshPhysicalMaterial.js';
@@ -19,13 +22,14 @@ import { WebGLRenderer } from 'three/src/renderers/WebGLRenderer.js';
 import { getActiveTheme } from '../ui/themeToggle';
 
 /**
- * FlowIQ "Intelligence in Motion" Sculptural 3D Ribbon & Connected Flow Engine.
+ * FlowIQ "Intelligence in Motion" Sculptural 3D Hero Engine (Milestone B).
  *
- * Designed for a clean, modern enterprise aesthetic:
- *   - Smooth flowing 3D ribbons (TubeGeometry along harmonic Catmull-Rom curves)
- *   - Soft glass-like connected nodes gliding smoothly along the curves
- *   - Refined corporate blue palette (#2563EB, #3B82F6, #60A5FA) that adapts to Light and Dark themes
- *   - Subtle cursor parallax and off-screen IntersectionObserver pausing
+ * Combines:
+ *   - Central sculptural clearcoat core & precision intersecting orbital rings
+ *   - Four interwoven 3D flowing ribbons (TubeGeometry along harmonic Catmull-Rom curves)
+ *   - Floating glass/metallic signal spheres and geometric satellites gliding in 3D space
+ *   - 4-point studio lighting balanced for both Light (#FFFFFF/#F8FAFC) and Navy Dark (#0B1120) themes
+ *   - Smooth cursor parallax, IntersectionObserver off-screen pausing, and WebGL resource disposal
  */
 export class HeroFlowScene {
     constructor(container, options = {}) {
@@ -47,6 +51,7 @@ export class HeroFlowScene {
         this.ribbons = [];
         this.gliders = [];
         this.anchorNodes = [];
+        this.disposables = [];
 
         this.handleResize = this.onResize.bind(this);
         this.handlePointerMove = this.onPointerMove.bind(this);
@@ -69,32 +74,34 @@ export class HeroFlowScene {
                 powerPreference: 'high-performance',
             });
         } catch {
-            this.activateFallback('WebGL context rejected');
+            this.activateFallback();
             return false;
         }
 
         const width = this.container.clientWidth || 640;
-        const height = this.container.clientHeight || 460;
-        const maxPixelRatio = width < 768 ? 1.5 : 1.75;
+        const height = this.container.clientHeight || 480;
+        const isMobile = width < 768;
+        const maxPixelRatio = isMobile ? 1.5 : 1.85;
 
         this.renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, maxPixelRatio));
         this.renderer.setSize(width, height, false);
         this.canvas.style.width = '100%';
         this.canvas.style.height = '100%';
         this.renderer.toneMapping = ACESFilmicToneMapping;
-        this.renderer.toneMappingExposure = 1.1;
+        this.renderer.toneMappingExposure = 1.15;
 
         this.scene = new Scene();
 
-        this.camera = new PerspectiveCamera(38, width / height, 0.1, 100);
-        this.camera.position.set(0, 0.1, 12.2);
+        this.camera = new PerspectiveCamera(36, width / height, 0.1, 100);
+        this.camera.position.set(0, 0.15, isMobile ? 14.2 : 12.0);
 
         this.rootGroup = new Group();
         this.scene.add(this.rootGroup);
 
-        this.setupLights();
-        this.buildFlowingRibbons();
-        this.buildAnchorNodes();
+        this.setupStudioLights();
+        this.buildSculpturalCore();
+        this.buildFlowingRibbons(isMobile);
+        this.buildFloatingSatellites();
 
         this.applyThemePalette(getActiveTheme());
         this.bindEvents();
@@ -106,10 +113,10 @@ export class HeroFlowScene {
         this.canvas.classList.add('opacity-100');
 
         if (this.statusBadgeEl) {
-            this.statusBadgeEl.textContent = 'Live 3D Flow Visual Active';
+            this.statusBadgeEl.textContent = 'Interactive 3D Visual Active';
         }
 
-        this.renderSingleFrame(0.5);
+        this.renderSingleFrame(0.6);
 
         if (!this.prefersReducedMotion) {
             this.start();
@@ -118,98 +125,182 @@ export class HeroFlowScene {
         return true;
     }
 
-    setupLights() {
-        this.ambientLight = new AmbientLight(0xffffff, 1.8);
+    setupStudioLights() {
+        this.ambientLight = new AmbientLight(0xffffff, 1.85);
         this.scene.add(this.ambientLight);
 
-        this.dirLight = new DirectionalLight(0xffffff, 2.2);
-        this.dirLight.position.set(4, 6, 7);
-        this.scene.add(this.dirLight);
+        this.keyLight = new DirectionalLight(0xffffff, 2.5);
+        this.keyLight.position.set(5, 7, 8);
+        this.scene.add(this.keyLight);
 
-        this.blueLight = new PointLight(0x2563eb, 12, 22, 1.4);
-        this.blueLight.position.set(-3.5, 2.5, 4.5);
-        this.scene.add(this.blueLight);
+        this.rimLight = new DirectionalLight(0x93c5fd, 1.6);
+        this.rimLight.position.set(-6, -4, 5);
+        this.scene.add(this.rimLight);
 
-        this.skyLight = new PointLight(0x60a5fa, 10, 22, 1.4);
-        this.skyLight.position.set(3.8, -2.2, 4.2);
-        this.scene.add(this.skyLight);
+        this.bluePointLight = new PointLight(0x2563eb, 14, 24, 1.4);
+        this.bluePointLight.position.set(-3.2, 2.6, 4.8);
+        this.scene.add(this.bluePointLight);
+
+        this.softPointLight = new PointLight(0x60a5fa, 12, 24, 1.4);
+        this.softPointLight.position.set(3.5, -2.4, 4.5);
+        this.scene.add(this.softPointLight);
     }
 
-    buildFlowingRibbons() {
+    buildSculpturalCore() {
+        this.coreGroup = new Group();
+        this.rootGroup.add(this.coreGroup);
+
+        // Inner faceted sculptural jewel
+        const coreGeo = new IcosahedronGeometry(0.92, 1);
+        this.coreMat = new MeshPhysicalMaterial({
+            color: 0x2563eb,
+            emissive: 0x1d4ed8,
+            emissiveIntensity: 0.22,
+            roughness: 0.14,
+            metalness: 0.25,
+            clearcoat: 1.0,
+            clearcoatRoughness: 0.08,
+            flatShading: true,
+        });
+        this.coreMesh = new Mesh(coreGeo, this.coreMat);
+        this.coreGroup.add(this.coreMesh);
+
+        // Translucent outer glass shell
+        const shellGeo = new SphereGeometry(1.24, 32, 32);
+        this.shellMat = new MeshPhysicalMaterial({
+            color: 0x60a5fa,
+            roughness: 0.1,
+            metalness: 0.05,
+            clearcoat: 1.0,
+            transparent: true,
+            opacity: 0.18,
+        });
+        this.shellMesh = new Mesh(shellGeo, this.shellMat);
+        this.coreGroup.add(this.shellMesh);
+
+        // Two precision sculptural orbital rings
+        const ringGeo1 = new TorusGeometry(1.75, 0.028, 16, 100);
+        const ringGeo2 = new TorusGeometry(2.18, 0.02, 16, 100);
+
+        this.ringMat1 = new MeshPhysicalMaterial({
+            color: 0x2563eb,
+            roughness: 0.2,
+            metalness: 0.3,
+            clearcoat: 0.9,
+            transparent: true,
+            opacity: 0.72,
+        });
+
+        this.ringMat2 = new MeshPhysicalMaterial({
+            color: 0x60a5fa,
+            roughness: 0.2,
+            metalness: 0.25,
+            clearcoat: 0.9,
+            transparent: true,
+            opacity: 0.52,
+        });
+
+        this.ring1 = new Mesh(ringGeo1, this.ringMat1);
+        this.ring1.rotation.set(Math.PI * 0.34, Math.PI * 0.14, 0);
+
+        this.ring2 = new Mesh(ringGeo2, this.ringMat2);
+        this.ring2.rotation.set(-Math.PI * 0.28, -Math.PI * 0.2, Math.PI * 0.18);
+
+        this.coreGroup.add(this.ring1, this.ring2);
+        this.disposables.push(coreGeo, shellGeo, ringGeo1, ringGeo2, this.coreMat, this.shellMat, this.ringMat1, this.ringMat2);
+    }
+
+    buildFlowingRibbons(isMobile) {
         const ribbonConfigs = [
             {
                 points: [
-                    [-5.2, -0.9, -0.6],
-                    [-2.4, 1.45, 0.7],
-                    [0.2, -0.35, 1.1],
-                    [2.6, 1.25, 0.3],
-                    [5.2, 0.3, -0.5],
+                    [-5.3, -1.1, -0.7],
+                    [-2.5, 1.55, 0.75],
+                    [0.0, 0.0, 1.25],
+                    [2.5, 1.35, 0.45],
+                    [5.3, 0.35, -0.55],
                 ],
-                radius: 0.095,
+                radius: 0.105,
                 color: 0x2563eb,
-                gliderCount: 3,
-                speed: 0.14,
+                gliderCount: isMobile ? 2 : 3,
+                speed: 0.13,
             },
             {
                 points: [
-                    [-5.0, 1.2, -0.4],
-                    [-2.1, -1.15, 0.5],
-                    [0.4, 0.95, 0.8],
-                    [2.8, -0.95, 0.5],
-                    [5.1, -0.2, -0.4],
+                    [-5.1, 1.3, -0.45],
+                    [-2.2, -1.25, 0.55],
+                    [0.15, 0.85, 0.95],
+                    [2.7, -1.05, 0.55],
+                    [5.2, -0.25, -0.45],
                 ],
-                radius: 0.075,
+                radius: 0.08,
                 color: 0x3b82f6,
                 gliderCount: 2,
-                speed: 0.11,
+                speed: 0.105,
             },
             {
                 points: [
-                    [-4.8, 0.15, -1.1],
-                    [-1.8, 0.35, -0.3],
-                    [0.0, -1.35, 0.4],
-                    [2.2, 0.25, 0.9],
-                    [4.9, 1.1, -0.7],
+                    [-4.9, 0.15, -1.1],
+                    [-1.8, 0.45, -0.2],
+                    [0.0, -1.45, 0.5],
+                    [2.1, 0.35, 0.95],
+                    [4.95, 1.15, -0.7],
                 ],
-                radius: 0.055,
+                radius: 0.06,
                 color: 0x60a5fa,
                 gliderCount: 2,
-                speed: 0.17,
+                speed: 0.16,
+            },
+            {
+                points: [
+                    [-4.7, -0.45, 0.4],
+                    [-1.5, -0.35, 1.1],
+                    [0.3, 1.5, -0.2],
+                    [2.4, -0.25, -0.5],
+                    [4.8, -1.15, 0.3],
+                ],
+                radius: 0.048,
+                color: 0x0f172a,
+                gliderCount: isMobile ? 1 : 2,
+                speed: 0.12,
             },
         ];
 
-        const gliderGeo = new SphereGeometry(0.18, 24, 24);
+        const gliderGeo = new SphereGeometry(0.17, 24, 24);
+        this.disposables.push(gliderGeo);
 
         ribbonConfigs.forEach((cfg, idx) => {
             const vectors = cfg.points.map((p) => new Vector3(p[0], p[1], p[2]));
             const curve = new CatmullRomCurve3(vectors);
-            const tubeGeo = new TubeGeometry(curve, 84, cfg.radius, 16, false);
+            const tubeSegments = isMobile ? 64 : 92;
+            const tubeGeo = new TubeGeometry(curve, tubeSegments, cfg.radius, 16, false);
 
             const tubeMat = new MeshPhysicalMaterial({
                 color: cfg.color,
-                roughness: 0.22,
-                metalness: 0.15,
-                clearcoat: 0.85,
-                clearcoatRoughness: 0.15,
+                roughness: 0.2,
+                metalness: 0.18,
+                clearcoat: 0.9,
+                clearcoatRoughness: 0.12,
                 transparent: true,
-                opacity: idx === 0 ? 0.92 : 0.76,
+                opacity: idx === 0 ? 0.94 : idx === 3 ? 0.55 : 0.8,
             });
 
             const mesh = new Mesh(tubeGeo, tubeMat);
             this.rootGroup.add(mesh);
-            this.ribbons.push({ mesh, mat: tubeMat, curve, baseColor: cfg.color, idx });
+            this.ribbons.push({ mesh, mat: tubeMat, curve, idx });
+            this.disposables.push(tubeGeo, tubeMat);
 
             for (let g = 0; g < cfg.gliderCount; g++) {
                 const gliderMat = new MeshPhysicalMaterial({
                     color: 0xffffff,
-                    emissive: cfg.color,
+                    emissive: idx === 3 ? 0x2563eb : cfg.color,
                     emissiveIntensity: 0.55,
-                    roughness: 0.15,
+                    roughness: 0.12,
                     metalness: 0.1,
                     clearcoat: 1.0,
                 });
                 const gliderMesh = new Mesh(gliderGeo, gliderMat);
-                const progress = (idx * 0.23 + g / cfg.gliderCount) % 1;
+                const progress = (idx * 0.21 + g / cfg.gliderCount) % 1;
                 gliderMesh.position.copy(curve.getPointAt(progress));
 
                 this.rootGroup.add(gliderMesh);
@@ -218,38 +309,42 @@ export class HeroFlowScene {
                     mat: gliderMat,
                     curve,
                     progress,
-                    speed: cfg.speed * (0.9 + g * 0.12),
+                    speed: cfg.speed * (0.92 + g * 0.11),
                 });
+                this.disposables.push(gliderMat);
             }
         });
     }
 
-    buildAnchorNodes() {
+    buildFloatingSatellites() {
         const nodePositions = [
-            { pos: [-2.2, 1.15, 0.7], size: 0.34, primary: true, phase: 0.4 },
-            { pos: [0.25, 0.3, 1.05], size: 0.46, primary: true, phase: 1.5 },
-            { pos: [2.5, 0.85, 0.5], size: 0.36, primary: false, phase: 2.6 },
-            { pos: [-1.7, -0.95, 0.5], size: 0.28, primary: false, phase: 3.4 },
-            { pos: [2.1, -0.8, 0.6], size: 0.30, primary: true, phase: 4.2 },
+            { pos: [-2.45, 1.35, 0.75], size: 0.32, type: 'sphere', primary: true, phase: 0.4 },
+            { pos: [2.5, 1.05, 0.55], size: 0.34, type: 'sphere', primary: false, phase: 1.8 },
+            { pos: [-1.85, -1.1, 0.55], size: 0.27, type: 'octa', primary: false, phase: 2.9 },
+            { pos: [2.25, -0.9, 0.65], size: 0.29, type: 'sphere', primary: true, phase: 3.7 },
+            { pos: [-3.6, 0.15, 0.2], size: 0.22, type: 'octa', primary: true, phase: 4.5 },
+            { pos: [3.65, 0.1, 0.2], size: 0.24, type: 'octa', primary: false, phase: 5.2 },
         ];
 
         const sphereGeo = new SphereGeometry(1, 28, 28);
+        const octaGeo = new OctahedronGeometry(1, 0);
+        const haloGeo = new SphereGeometry(1.36, 20, 20);
+        this.disposables.push(sphereGeo, octaGeo, haloGeo);
 
         nodePositions.forEach((n) => {
             const mat = new MeshPhysicalMaterial({
                 color: n.primary ? 0x2563eb : 0x60a5fa,
-                roughness: 0.18,
-                metalness: 0.12,
+                roughness: 0.16,
+                metalness: 0.18,
                 clearcoat: 0.95,
                 clearcoatRoughness: 0.1,
+                flatShading: n.type === 'octa',
             });
 
-            const mesh = new Mesh(sphereGeo, mat);
+            const mesh = new Mesh(n.type === 'octa' ? octaGeo : sphereGeo, mat);
             mesh.scale.setScalar(n.size);
             mesh.position.set(n.pos[0], n.pos[1], n.pos[2]);
 
-            // Subtle outer ring halo
-            const haloGeo = new SphereGeometry(1.32, 20, 20);
             const haloMat = new MeshBasicMaterial({
                 color: n.primary ? 0x2563eb : 0x60a5fa,
                 transparent: true,
@@ -265,22 +360,39 @@ export class HeroFlowScene {
                 haloMat,
                 basePos: new Vector3(n.pos[0], n.pos[1], n.pos[2]),
                 baseScale: n.size,
+                type: n.type,
                 primary: n.primary,
                 phase: n.phase,
             });
+            this.disposables.push(mat, haloMat);
         });
     }
 
     applyThemePalette(theme) {
         const isDark = theme === 'dark';
 
+        if (this.coreMat && this.shellMat) {
+            this.coreMat.color.setHex(isDark ? 0x3b82f6 : 0x2563eb);
+            this.coreMat.emissive.setHex(isDark ? 0x2563eb : 0x1d4ed8);
+            this.shellMat.color.setHex(isDark ? 0x93c5fd : 0x60a5fa);
+            this.shellMat.opacity = isDark ? 0.22 : 0.16;
+        }
+
+        if (this.ringMat1 && this.ringMat2) {
+            this.ringMat1.color.setHex(isDark ? 0x60a5fa : 0x2563eb);
+            this.ringMat2.color.setHex(isDark ? 0x93c5fd : 0x3b82f6);
+        }
+
         this.ribbons.forEach((r) => {
             if (r.idx === 0) {
                 r.mat.color.setHex(isDark ? 0x3b82f6 : 0x2563eb);
             } else if (r.idx === 1) {
                 r.mat.color.setHex(isDark ? 0x60a5fa : 0x3b82f6);
-            } else {
+            } else if (r.idx === 2) {
                 r.mat.color.setHex(isDark ? 0x93c5fd : 0x60a5fa);
+            } else {
+                r.mat.color.setHex(isDark ? 0x1e293b : 0x0f172a);
+                r.mat.opacity = isDark ? 0.7 : 0.45;
             }
         });
 
@@ -299,7 +411,7 @@ export class HeroFlowScene {
         });
 
         if (!this.isRunning) {
-            this.renderSingleFrame(this.elapsed || 0.5);
+            this.renderSingleFrame(this.elapsed || 0.6);
         }
     }
 
@@ -353,15 +465,15 @@ export class HeroFlowScene {
     onResize() {
         if (!this.renderer || !this.camera || !this.container) return;
         const width = this.container.clientWidth || 640;
-        const height = this.container.clientHeight || 460;
+        const height = this.container.clientHeight || 480;
 
         this.camera.aspect = width / height;
-        this.camera.position.z = width < 640 ? 14.2 : 12.2;
+        this.camera.position.z = width < 640 ? 14.2 : 12.0;
         this.camera.updateProjectionMatrix();
 
         this.renderer.setSize(width, height, false);
         if (!this.isRunning) {
-            this.renderSingleFrame(this.elapsed || 0.5);
+            this.renderSingleFrame(this.elapsed || 0.6);
         }
     }
 
@@ -398,15 +510,26 @@ export class HeroFlowScene {
 
     updateScene(delta) {
         this.elapsed += delta;
-        this.pointer.lerp(this.targetPointer, 0.05);
+        this.pointer.lerp(this.targetPointer, 0.055);
 
         if (this.rootGroup) {
-            this.rootGroup.rotation.y = this.pointer.x * 0.16 + Math.sin(this.elapsed * 0.35) * 0.05;
-            this.rootGroup.rotation.x = -this.pointer.y * 0.10 + Math.cos(this.elapsed * 0.28) * 0.03;
+            this.rootGroup.rotation.y = this.pointer.x * 0.18 + Math.sin(this.elapsed * 0.32) * 0.05;
+            this.rootGroup.rotation.x = -this.pointer.y * 0.11 + Math.cos(this.elapsed * 0.25) * 0.035;
+        }
+
+        if (this.coreMesh && this.ring1 && this.ring2) {
+            this.coreMesh.rotation.y += delta * 0.35;
+            this.coreMesh.rotation.x += delta * 0.18;
+            this.ring1.rotation.z += delta * 0.38;
+            this.ring2.rotation.z -= delta * 0.28;
         }
 
         this.anchorNodes.forEach((node) => {
-            node.mesh.position.y = node.basePos.y + Math.sin(this.elapsed * 1.2 + node.phase) * 0.12;
+            node.mesh.position.y = node.basePos.y + Math.sin(this.elapsed * 1.25 + node.phase) * 0.12;
+            if (node.type === 'octa') {
+                node.mesh.rotation.y += delta * 0.55;
+                node.mesh.rotation.x += delta * 0.25;
+            }
             const scale = node.baseScale * (1 + Math.sin(this.elapsed * 1.6 + node.phase) * 0.05);
             node.mesh.scale.setScalar(scale);
         });
@@ -432,5 +555,17 @@ export class HeroFlowScene {
             this.fallbackEl.classList.remove('hidden');
             this.fallbackEl.classList.add('flex');
         }
+    }
+
+    dispose() {
+        this.stop();
+        window.removeEventListener('resize', this.handleResize);
+        window.removeEventListener('flowiq:theme-changed', this.handleThemeChange);
+        document.removeEventListener('visibilitychange', this.handleVisibilityChange);
+        if (this.observer) this.observer.disconnect();
+        this.disposables.forEach((item) => {
+            if (item && typeof item.dispose === 'function') item.dispose();
+        });
+        if (this.renderer) this.renderer.dispose();
     }
 }

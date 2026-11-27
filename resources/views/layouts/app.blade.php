@@ -103,8 +103,7 @@
     {{-- Clean Sticky Navigation Bar --}}
     <x-layout.navbar
         :navigation="$navigation ?? []"
-        :primary-services="$primaryServices ?? []"
-        :solution-pillars="$solutionPillars ?? []"
+        :featured-products="$featuredProducts ?? []"
     />
 
     {{-- Main Page Content --}}
@@ -115,7 +114,7 @@
     {{-- Minimal Enterprise Footer --}}
     <x-layout.footer
         :navigation="$navigation ?? []"
-        :primary-services="$primaryServices ?? []"
+        :featured-products="$featuredProducts ?? []"
         :footer="$footer ?? []"
     />
 </body>

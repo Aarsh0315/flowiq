@@ -1,34 +1,54 @@
 @props([
     'whyFlowiq' => [],
     'securityTrust' => [],
+    'aboutFlowiq' => [],
 ])
 
 <section
     id="why-flowiq"
     aria-labelledby="why-flowiq-heading"
-    class="border-t border-[var(--border-subtle)] bg-[var(--bg-secondary)] py-20 sm:py-24 lg:py-28"
+    class="py-20 sm:py-24 lg:py-28"
 >
-    {{-- Preserve #security anchor for footer legal/security links --}}
+    {{-- Anchor aliases for About and Security --}}
+    <span id="about" class="sr-only" aria-hidden="true"></span>
     <span id="security" class="sr-only" aria-hidden="true"></span>
 
     <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div class="max-w-2xl" data-gsap-reveal>
-            <p class="text-sm font-semibold text-[var(--accent-primary)]">
-                Why FlowIQ
-            </p>
-            <h2
-                id="why-flowiq-heading"
-                class="mt-2 font-display text-3xl font-bold tracking-tight text-[var(--text-primary)] sm:text-4xl"
-            >
-                Independent advice, reliable engineering and built-in security.
-            </h2>
-            <p class="mt-4 text-base leading-relaxed text-[var(--text-secondary)]">
-                We focus on long-term reliability and clear communication—building systems your business can depend on without vendor lock-in.
-            </p>
+        {{-- Top Narrative: About FlowIQ & Meaning of Flow + IQ --}}
+        <div class="grid grid-cols-1 items-start gap-10 lg:grid-cols-12" data-gsap-reveal>
+            <div class="lg:col-span-7">
+                <p class="text-sm font-semibold text-[var(--accent-primary)]">
+                    Why FlowIQ
+                </p>
+                <h2
+                    id="why-flowiq-heading"
+                    class="mt-2 font-display text-3xl font-bold tracking-tight text-[var(--text-primary)] sm:text-4xl"
+                >
+                    {{ $aboutFlowiq['headline'] ?? 'Building the next generation of intelligent business products.' }}
+                </h2>
+                <p class="mt-4 text-base leading-relaxed text-[var(--text-secondary)]">
+                    {{ $aboutFlowiq['lead'] ?? '' }}
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:col-span-5">
+                <div class="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-secondary)] p-5">
+                    <p class="font-display text-base font-bold text-[var(--text-primary)]">Flow</p>
+                    <p class="mt-1.5 text-xs leading-relaxed text-[var(--text-secondary)]">
+                        {{ $aboutFlowiq['name_meaning']['flow'] ?? '' }}
+                    </p>
+                </div>
+                <div class="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-secondary)] p-5">
+                    <p class="font-display text-base font-bold text-[var(--accent-primary)]">IQ</p>
+                    <p class="mt-1.5 text-xs leading-relaxed text-[var(--text-secondary)]">
+                        {{ $aboutFlowiq['name_meaning']['iq'] ?? '' }}
+                    </p>
+                </div>
+            </div>
         </div>
 
-        {{-- 6 Core Principles Grid --}}
-        <div class="mt-12 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+        {{-- 4 Core Principles --}}
+        <div class="mt-12 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-4">
             @foreach ($whyFlowiq as $principle)
                 <article
                     data-gsap-reveal
@@ -47,37 +67,22 @@
             @endforeach
         </div>
 
-        {{-- Integrated Security, Privacy & Licensing Trust Bar --}}
+        {{-- Security & Licensing Governance Strip --}}
         <div
             data-gsap-reveal
-            class="mt-10 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)] p-6 sm:p-8"
+            class="mt-10 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-secondary)] p-6 sm:p-8"
         >
-            <div class="flex flex-col justify-between gap-4 border-b border-[var(--border-subtle)] pb-5 sm:flex-row sm:items-center">
-                <div>
-                    <h3 class="font-display text-lg font-bold text-[var(--text-primary)]">
-                        Security, Data Privacy &amp; Software Licensing
-                    </h3>
-                    <p class="mt-1 text-xs text-[var(--text-secondary)]">
-                        Honest technical safeguards implemented in our platform today—with zero fabricated compliance claims.
-                    </p>
-                </div>
-                <span class="inline-flex items-center gap-1.5 rounded-full bg-emerald-500/10 px-3 py-1 text-xs font-semibold text-emerald-600 dark:text-emerald-400">
-                    <i data-lucide="shield-check" class="h-3.5 w-3.5"></i>
-                    <span>Security-First Architecture</span>
-                </span>
-            </div>
-
-            <div class="mt-6 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+            <div class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
                 @foreach ($securityTrust as $trust)
                     <div>
-                        <span class="inline-block rounded bg-[var(--bg-subtle)] px-2 py-0.5 text-[11px] font-semibold text-[var(--accent-primary)]">
-                            {{ $trust['status'] ?? $trust['status_badge'] ?? 'Active' }}
+                        <span class="inline-block rounded bg-[var(--bg-badge)] px-2 py-0.5 text-[11px] font-semibold text-[var(--accent-primary)]">
+                            {{ $trust['status'] }}
                         </span>
                         <h4 class="mt-2 font-display text-sm font-bold text-[var(--text-primary)]">
                             {{ $trust['title'] }}
                         </h4>
                         <p class="mt-1 text-xs leading-relaxed text-[var(--text-secondary)]">
-                            {{ $trust['description'] ?? $trust['summary'] ?? '' }}
+                            {{ $trust['description'] }}
                         </p>
                     </div>
                 @endforeach

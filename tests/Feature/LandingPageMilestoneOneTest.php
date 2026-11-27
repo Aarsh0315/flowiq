@@ -6,60 +6,56 @@ use Tests\TestCase;
 
 class LandingPageMilestoneOneTest extends TestCase
 {
-    public function test_landing_page_renders_flowiq_brand_and_hero_content(): void
+    public function test_homepage_renders_milestone_b_hero_and_brand_messaging(): void
     {
         $response = $this->get('/');
 
         $response->assertStatus(200);
         $response->assertSee('FlowIQ Technologies', false);
-        $response->assertSee('Intelligence in', false);
-        $response->assertSee('Motion.', false);
+        $response->assertSee('Intelligence in Motion.', false);
+        $response->assertSee('Less manual work.', false);
+        $response->assertSee('More possibilities.', false);
         $response->assertSee(
-            'We build intelligent automation, AI solutions and custom technology that simplify operations and help businesses grow.',
+            'Discover intelligent automation, AI-powered products and custom technology designed to transform the way businesses operate.',
             false
         );
-        $response->assertSee('Explore Solutions', false);
+        $response->assertSee('Explore Products', false);
         $response->assertSee("Let's Talk", false);
     }
 
-    public function test_primary_and_detailed_service_categories_are_present(): void
+    public function test_homepage_showcases_six_featured_products_and_five_custom_services(): void
     {
         $response = $this->get('/');
 
         $response->assertStatus(200);
 
-        $primaryCategories = [
-            'AI Solutions and Agents',
-            'Business and Workflow Automation',
-            'Software and API Integrations',
-            'Custom Software Development',
-            'Sales and Communication Automation',
-            'Data and Cloud Solutions',
+        $featuredProducts = [
+            'WhatsApp Automation',
+            'AI Voice Agents',
+            'AI Chatbots and Assistants',
+            'CRM Automation',
+            'Document AI',
+            'Email Automation',
         ];
 
-        foreach ($primaryCategories as $category) {
-            $response->assertSee($category, false);
+        foreach ($featuredProducts as $productName) {
+            $response->assertSee($productName, false);
         }
 
-        $detailedServices = [
-            'AI Agents and Intelligent Assistants',
-            'Business Process Automation',
-            'Workflow Automation',
-            'Robotic Process Automation',
-            'Marketing and Sales Automation',
-            'WhatsApp and Communication Automation',
-            'Document and Data Automation',
-            'API and Software Integrations',
+        $customServices = [
+            'AI Development',
+            'Business Automation',
             'Custom Software Development',
-            'Cloud and IT Automation',
+            'API Integrations',
+            'Technology Consulting',
         ];
 
-        foreach ($detailedServices as $serviceTitle) {
-            $response->assertSee($serviceTitle, false);
+        foreach ($customServices as $serviceName) {
+            $response->assertSee($serviceName, false);
         }
     }
 
-    public function test_all_in_page_anchor_links_resolve_to_valid_dom_ids(): void
+    public function test_all_in_page_anchor_links_on_homepage_resolve_to_valid_dom_ids(): void
     {
         $response = $this->get('/');
         $html = $response->getContent();

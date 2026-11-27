@@ -1,6 +1,6 @@
 @props([
     'navigation' => [],
-    'primaryServices' => [],
+    'featuredProducts' => [],
     'footer' => [],
 ])
 
@@ -12,9 +12,9 @@
 
     <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div class="grid grid-cols-1 gap-10 md:grid-cols-12">
-            {{-- Brand Info (5 Cols) --}}
-            <div class="md:col-span-5">
-                <a href="#hero-top" class="inline-flex items-center gap-2.5">
+            {{-- Col 1: Brand Info (4 Cols) --}}
+            <div class="md:col-span-4">
+                <a href="{{ route('home') }}" class="inline-flex items-center gap-2.5">
                     <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-[#2563EB] text-white">
                         <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" aria-hidden="true">
                             <path d="M4 12C4 7.58172 7.58172 4 12 4H19" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
@@ -28,43 +28,46 @@
                 </a>
 
                 <p class="mt-3 max-w-sm text-sm leading-relaxed text-[var(--text-secondary)]">
-                    Intelligence in Motion. AI solutions, workflow automation, and custom software built to simplify operations and help businesses grow.
+                    Intelligence in Motion. Intelligent automation, AI-powered product concepts, and custom software solutions built to transform how businesses operate.
                 </p>
             </div>
 
-            {{-- Services (3 Cols) --}}
+            {{-- Col 2: Featured Products (3 Cols) --}}
             <div class="md:col-span-3">
                 <h3 class="font-display text-xs font-bold uppercase tracking-wider text-[var(--text-primary)]">
-                    Services
+                    Products (In Development)
                 </h3>
                 <ul class="mt-3 space-y-2 text-xs text-[var(--text-secondary)]">
-                    @foreach ($primaryServices as $service)
+                    @foreach ($featuredProducts as $product)
                         <li>
-                            <a href="#services" class="transition-colors hover:text-[var(--accent-primary)]">
-                                {{ $service['title'] }}
+                            <a href="{{ route('products.index') }}#product-{{ $product['slug'] }}" class="transition-colors hover:text-[var(--accent-primary)]">
+                                {{ $product['name'] }}
                             </a>
                         </li>
                     @endforeach
+                    <li>
+                        <a href="{{ route('products.index') }}" class="font-semibold text-[var(--accent-primary)] hover:underline">
+                            View Full 10-Product Catalogue →
+                        </a>
+                    </li>
                 </ul>
             </div>
 
-            {{-- Navigation (2 Cols) --}}
-            <div class="md:col-span-2">
+            {{-- Col 3: Company & Services (3 Cols) --}}
+            <div class="md:col-span-3">
                 <h3 class="font-display text-xs font-bold uppercase tracking-wider text-[var(--text-primary)]">
-                    Company
+                    Services &amp; Company
                 </h3>
                 <ul class="mt-3 space-y-2 text-xs text-[var(--text-secondary)]">
-                    <li><a href="#automation-lab" class="hover:text-[var(--accent-primary)]">Workflow Demo</a></li>
-                    <li><a href="#solutions" class="hover:text-[var(--accent-primary)]">Business Solutions</a></li>
-                    <li><a href="#why-flowiq" class="hover:text-[var(--accent-primary)]">Why FlowIQ</a></li>
-                    <li><a href="#process" class="hover:text-[var(--accent-primary)]">Our Process</a></li>
-                    <li><a href="#about" class="hover:text-[var(--accent-primary)]">About Us</a></li>
-                    <li><a href="#faq" class="hover:text-[var(--accent-primary)]">FAQ</a></li>
+                    <li><a href="{{ route('home') }}#services" class="hover:text-[var(--accent-primary)]">Custom Technology Services</a></li>
+                    <li><a href="{{ route('home') }}#technologies" class="hover:text-[var(--accent-primary)]">Technology Ecosystem</a></li>
+                    <li><a href="{{ route('home') }}#why-flowiq" class="hover:text-[var(--accent-primary)]">Why FlowIQ</a></li>
+                    <li><a href="{{ route('home') }}#about" class="hover:text-[var(--accent-primary)]">About Us</a></li>
                     <li><a href="#consultation" class="hover:text-[var(--accent-primary)]">Let's Talk</a></li>
                 </ul>
             </div>
 
-            {{-- Legal & Governance (2 Cols) --}}
+            {{-- Col 4: Legal & Licensing (2 Cols) --}}
             <div class="md:col-span-2">
                 <h3 class="font-display text-xs font-bold uppercase tracking-wider text-[var(--text-primary)]">
                     Legal &amp; Trust
@@ -86,7 +89,7 @@
                 &copy; {{ date('Y') }} FlowIQ Technologies. All rights reserved. Self-hosted fonts licensed under SIL OFL-1.1 (<a href="/fonts/OFL-LICENSES.txt" class="text-[var(--accent-primary)] hover:underline">Font Licenses</a>).
             </p>
             <p>
-                Legal pages &amp; backend consultation submission scheduled for upcoming phases.
+                All product mockups represent conceptual previews of products currently in development.
             </p>
         </div>
     </div>

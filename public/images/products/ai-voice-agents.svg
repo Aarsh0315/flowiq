@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" fill="none">
+  <defs>
+    <linearGradient id="va-bg" x1="0" y1="0" x2="640" y2="400" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F8FAFC"/>
+      <stop offset="100%" stop-color="#EEF2FF"/>
+    </linearGradient>
+    <filter id="va-shadow" x="-10%" y="-10%" width="120%" height="125%">
+      <feDropShadow dx="0" dy="10" stdDeviation="14" flood-color="#0F172A" flood-opacity="0.08"/>
+    </filter>
+  </defs>
+  <rect width="640" height="400" rx="20" fill="url(#va-bg)"/>
+  <circle cx="510" cy="90" r="140" fill="#4F46E5" fill-opacity="0.07"/>
+
+  <!-- Concept Preview Pill -->
+  <rect x="24" y="20" width="162" height="26" rx="13" fill="#FFFFFF" stroke="#E2E8F0"/>
+  <circle cx="38" cy="33" r="4" fill="#4F46E5"/>
+  <text x="50" y="37" font-family="Inter, system-ui, sans-serif" font-size="11" font-weight="600" fill="#0F172A">Product Concept Preview</text>
+
+  <!-- Active Voice Call Console Card -->
+  <g filter="url(#va-shadow)">
+    <rect x="44" y="64" width="310" height="286" rx="22" fill="#0F172A"/>
+    <circle cx="80" cy="100" r="18" fill="#4F46E5" fill-opacity="0.25"/>
+    <circle cx="80" cy="100" r="7" fill="#818CF8"/>
+    <text x="108" y="97" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="700" fill="#FFFFFF">Inbound Customer Call</text>
+    <text x="108" y="113" font-family="Inter, system-ui, sans-serif" font-size="11" fill="#94A3B8">AI Voice Receptionist · 00:42</text>
+    <rect x="282" y="88" width="52" height="22" rx="11" fill="#10B981" fill-opacity="0.2"/>
+    <text x="296" y="103" font-family="Inter, system-ui, sans-serif" font-size="10" font-weight="700" fill="#34D399">LIVE</text>
+
+    <!-- Dynamic Audio Waveform Visualization -->
+    <rect x="64" y="134" width="270" height="74" rx="14" fill="#1E293B"/>
+    <g fill="#60A5FA">
+      <rect x="84" y="162" width="4" height="18" rx="2"/>
+      <rect x="94" y="154" width="4" height="34" rx="2"/>
+      <rect x="104" y="146" width="4" height="50" rx="2" fill="#818CF8"/>
+      <rect x="114" y="158" width="4" height="26" rx="2"/>
+      <rect x="124" y="142" width="4" height="58" rx="2" fill="#38BDF8"/>
+      <rect x="134" y="150" width="4" height="42" rx="2"/>
+      <rect x="144" y="160" width="4" height="22" rx="2"/>
+      <rect x="154" y="148" width="4" height="46" rx="2" fill="#818CF8"/>
+      <rect x="164" y="138" width="4" height="66" rx="2" fill="#38BDF8"/>
+      <rect x="174" y="146" width="4" height="50" rx="2"/>
+      <rect x="184" y="156" width="4" height="30" rx="2"/>
+      <rect x="194" y="144" width="4" height="54" rx="2" fill="#818CF8"/>
+      <rect x="204" y="152" width="4" height="38" rx="2"/>
+      <rect x="214" y="162" width="4" height="18" rx="2"/>
+      <rect x="224" y="148" width="4" height="46" rx="2" fill="#38BDF8"/>
+      <rect x="234" y="142" width="4" height="58" rx="2"/>
+      <rect x="244" y="154" width="4" height="34" rx="2" fill="#818CF8"/>
+      <rect x="254" y="160" width="4" height="22" rx="2"/>
+      <rect x="264" y="150" width="4" height="42" rx="2"/>
+      <rect x="274" y="158" width="4" height="26" rx="2"/>
+      <rect x="284" y="164" width="4" height="14" rx="2"/>
+      <rect x="294" y="156" width="4" height="30" rx="2"/>
+      <rect x="304" y="163" width="4" height="16" rx="2"/>
+    </g>
+
+    <!-- Live Speech Transcript Box -->
+    <rect x="64" y="222" width="270" height="106" rx="14" fill="#1E293B"/>
+    <text x="78" y="242" font-family="Inter, system-ui, sans-serif" font-size="10" font-weight="700" fill="#93C5FD">CALLER TRANSCRIPT</text>
+    <text x="78" y="260" font-family="Inter, system-ui, sans-serif" font-size="11" fill="#F8FAFC">"I'd like to reschedule my Friday service</text>
+    <text x="78" y="275" font-family="Inter, system-ui, sans-serif" font-size="11" fill="#F8FAFC">visit to Monday morning at 10 AM."</text>
+    <text x="78" y="298" font-family="Inter, system-ui, sans-serif" font-size="10" font-weight="700" fill="#A5B4FC">VOICE AGENT RESPONSE</text>
+    <text x="78" y="314" font-family="Inter, system-ui, sans-serif" font-size="11" fill="#E2E8F0">"Done! Monday at 10:00 AM is confirmed."</text>
+  </g>
+
+  <!-- Right Side Intent & Action Cards -->
+  <g filter="url(#va-shadow)">
+    <rect x="378" y="84" width="224" height="110" rx="18" fill="#FFFFFF" stroke="#E2E8F0"/>
+    <rect x="396" y="102" width="108" height="20" rx="10" fill="#EEF2FF"/>
+    <text x="406" y="116" font-family="Inter, system-ui, sans-serif" font-size="10" font-weight="700" fill="#4F46E5">Intent Recognized</text>
+    <text x="396" y="144" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700" fill="#0F172A">Reschedule Visit</text>
+    <text x="396" y="164" font-family="Inter, system-ui, sans-serif" font-size="11" fill="#64748B">Entity: Monday · 10:00 AM</text>
+
+    <rect x="378" y="212" width="224" height="118" rx="18" fill="#FFFFFF" stroke="#E2E8F0"/>
+    <rect x="396" y="230" width="114" height="20" rx="10" fill="#EFF6FF"/>
+    <text x="406" y="244" font-family="Inter, system-ui, sans-serif" font-size="10" font-weight="700" fill="#2563EB">Automated Outcome</text>
+    <text x="396" y="272" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="700" fill="#0F172A">Calendar &amp; Call Log Synced</text>
+    <text x="396" y="292" font-family="Inter, system-ui, sans-serif" font-size="11" fill="#64748B">✓ Slot updated in booking system</text>
+    <text x="396" y="310" font-family="Inter, system-ui, sans-serif" font-size="11" fill="#64748B">✓ Call summary posted to CRM</text>
+  </g>
+</svg>

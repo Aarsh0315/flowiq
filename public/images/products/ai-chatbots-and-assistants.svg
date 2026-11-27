@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" fill="none">
+  <defs>
+    <linearGradient id="cb-bg" x1="0" y1="0" x2="640" y2="400" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F8FAFC"/>
+      <stop offset="100%" stop-color="#EFF6FF"/>
+    </linearGradient>
+    <filter id="cb-shadow" x="-10%" y="-10%" width="120%" height="125%">
+      <feDropShadow dx="0" dy="10" stdDeviation="14" flood-color="#0F172A" flood-opacity="0.08"/>
+    </filter>
+  </defs>
+  <rect width="640" height="400" rx="20" fill="url(#cb-bg)"/>
+
+  <!-- Concept Preview Pill -->
+  <rect x="24" y="20" width="162" height="26" rx="13" fill="#FFFFFF" stroke="#E2E8F0"/>
+  <circle cx="38" cy="33" r="4" fill="#2563EB"/>
+  <text x="50" y="37" font-family="Inter, system-ui, sans-serif" font-size="11" font-weight="600" fill="#0F172A">Product Concept Preview</text>
+
+  <!-- Main Assistant Window -->
+  <g filter="url(#cb-shadow)">
+    <rect x="52" y="62" width="536" height="304" rx="20" fill="#FFFFFF" stroke="#E2E8F0"/>
+    <!-- Window Top Bar -->
+    <path d="M52 82C52 70.9543 60.9543 62 72 62H568C579.046 62 588 70.9543 588 82V108H52V82Z" fill="#0F172A"/>
+    <circle cx="76" cy="85" r="5" fill="#3B82F6"/>
+    <circle cx="92" cy="85" r="5" fill="#60A5FA"/>
+    <text x="112" y="89" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="700" fill="#FFFFFF">FlowIQ Knowledge Assistant · Grounded Policy Engine</text>
+
+    <!-- User Question -->
+    <rect x="76" y="126" width="310" height="42" rx="12" fill="#F1F5F9"/>
+    <text x="92" y="151" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="500" fill="#0F172A">What is our enterprise SLA and onboarding timeline?</text>
+
+    <!-- AI Grounded Answer with Source Citation -->
+    <rect x="76" y="182" width="488" height="114" rx="14" fill="#EFF6FF" stroke="#BFDBFE"/>
+    <circle cx="98" cy="204" r="10" fill="#2563EB"/>
+    <text x="94" y="208" font-family="Inter, system-ui, sans-serif" font-size="10" font-weight="700" fill="#FFFFFF">IQ</text>
+    <text x="116" y="208" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="700" fill="#0F172A">AI Assistant · Verified Knowledge Response</text>
+    <text x="92" y="232" font-family="Inter, system-ui, sans-serif" font-size="12" fill="#1E293B">Standard onboarding completes in 3 milestones (Discovery, Setup &amp; Validation),</text>
+    <text x="92" y="250" font-family="Inter, system-ui, sans-serif" font-size="12" fill="#1E293B">with priority support response times under 4 business hours.</text>
+
+    <!-- Citation Pill & Human Handover Button -->
+    <rect x="92" y="264" width="224" height="22" rx="6" fill="#FFFFFF" stroke="#93C5FD"/>
+    <text x="104" y="279" font-family="Inter, system-ui, sans-serif" font-size="10" font-weight="600" fill="#2563EB">Source: Service_Guide_2026.pdf (p. 4)</text>
+
+    <rect x="330" y="264" width="166" height="22" rx="6" fill="#2563EB"/>
+    <text x="344" y="279" font-family="Inter, system-ui, sans-serif" font-size="10" font-weight="600" fill="#FFFFFF">Connect to Human Specialist →</text>
+
+    <!-- Prompt Input Bar -->
+    <rect x="76" y="312" width="488" height="36" rx="10" fill="#F8FAFC" stroke="#E2E8F0"/>
+    <text x="94" y="334" font-family="Inter, system-ui, sans-serif" font-size="11" fill="#64748B">Ask a question about products, policies, or order status...</text>
+  </g>
+</svg>

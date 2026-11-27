@@ -1,7 +1,6 @@
 @props([
     'navigation' => [],
-    'primaryServices' => [],
-    'solutionPillars' => [],
+    'featuredProducts' => [],
 ])
 
 <header
@@ -10,10 +9,10 @@
     class="sticky top-0 z-50 w-full flowiq-nav transition-shadow duration-200"
 >
     <div class="mx-auto flex max-w-7xl items-center justify-between px-4 py-3.5 sm:px-6 lg:px-8">
-        {{-- Brand Logo --}}
+        {{-- Refined FlowIQ Brand Presentation --}}
         <a
-            href="#hero-top"
-            class="group inline-flex items-center gap-2.5 focus:outline-none"
+            href="{{ route('home') }}"
+            class="group inline-flex items-center gap-3 focus:outline-none"
             aria-label="FlowIQ Technologies — Intelligence in Motion"
         >
             <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-[#2563EB] text-white shadow-sm transition-transform duration-200 group-hover:scale-105">
@@ -24,99 +23,115 @@
                 </svg>
             </span>
 
-            <span class="font-display text-xl font-bold tracking-tight text-[var(--text-primary)]">
-                Flow<span class="text-[var(--accent-primary)]">IQ</span>
+            <span class="flex flex-col">
+                <span class="font-display text-xl font-bold leading-none tracking-tight text-[var(--text-primary)]">
+                    Flow<span class="text-[var(--accent-primary)]">IQ</span>
+                </span>
+                <span class="mt-0.5 text-[10px] font-medium tracking-wider text-[var(--text-secondary)]">
+                    Intelligence in Motion
+                </span>
             </span>
         </a>
 
-        {{-- Primary Desktop Navigation: Home, Services, Solutions, About, Contact --}}
-        <nav aria-label="Primary Navigation" class="hidden md:flex md:items-center md:gap-1 lg:gap-2">
+        {{-- Primary Desktop Navigation: Home, Products, Services, Technologies, About, Contact --}}
+        <nav aria-label="Primary Navigation" class="hidden md:flex md:items-center md:gap-1 lg:gap-1.5">
             <a
-                href="#hero-top"
+                href="{{ route('home') }}"
                 class="rounded-lg px-3.5 py-2 text-sm font-medium text-[var(--text-secondary)] transition-colors hover:bg-[var(--bg-subtle)] hover:text-[var(--text-primary)]"
             >
                 Home
             </a>
 
-            {{-- Simple Services Dropdown --}}
+            {{-- Products Dropdown --}}
             <div class="relative" data-dropdown-container>
                 <button
                     type="button"
-                    data-dropdown-trigger="nav-services-dropdown"
+                    data-dropdown-trigger="nav-products-dropdown"
                     aria-expanded="false"
-                    aria-controls="nav-services-dropdown"
+                    aria-controls="nav-products-dropdown"
                     class="inline-flex items-center gap-1.5 rounded-lg px-3.5 py-2 text-sm font-medium text-[var(--text-secondary)] transition-colors hover:bg-[var(--bg-subtle)] hover:text-[var(--text-primary)]"
                 >
-                    <span>Services</span>
+                    <span>Products</span>
                     <i data-lucide="chevron-down" data-dropdown-chevron class="h-4 w-4 transition-transform duration-200"></i>
                 </button>
 
                 <div
-                    id="nav-services-dropdown"
+                    id="nav-products-dropdown"
                     role="region"
-                    aria-label="Services Menu"
-                    class="hidden absolute left-0 top-full mt-2 w-80 rounded-2xl p-2.5 flowiq-dropdown"
+                    aria-label="FlowIQ Products Menu"
+                    class="hidden absolute left-1/2 top-full mt-2.5 w-[560px] -translate-x-1/2 rounded-2xl p-4 flowiq-dropdown"
                 >
-                    <div class="space-y-1">
-                        @foreach ($primaryServices as $service)
+                    <div class="mb-3 flex items-center justify-between border-b border-[var(--border-subtle)] pb-2.5">
+                        <div>
+                            <p class="font-display text-xs font-bold uppercase tracking-wider text-[var(--accent-primary)]">
+                                Featured Product Portfolio
+                            </p>
+                            <p class="text-xs text-[var(--text-secondary)]">
+                                Intelligent automation &amp; AI products currently in development
+                            </p>
+                        </div>
+                        <a
+                            href="{{ route('products.index') }}"
+                            class="text-xs font-semibold text-[var(--accent-primary)] hover:underline"
+                        >
+                            View All (10) →
+                        </a>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-1.5">
+                        @foreach ($featuredProducts as $product)
                             <a
-                                href="#services"
-                                class="flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium text-[var(--text-primary)] transition-colors hover:bg-[var(--bg-subtle)]"
+                                href="{{ route('products.index') }}#product-{{ $product['slug'] }}"
+                                class="group flex items-start gap-3 rounded-xl p-2.5 transition-colors hover:bg-[var(--bg-subtle)]"
                             >
-                                <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[var(--bg-badge)] text-[var(--accent-primary)]">
-                                    <i data-lucide="{{ $service['icon'] }}" class="h-4 w-4"></i>
+                                <span class="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[var(--bg-badge)] text-[var(--accent-primary)]">
+                                    <i data-lucide="{{ $product['icon'] }}" class="h-4 w-4"></i>
                                 </span>
-                                <span>{{ $service['title'] }}</span>
+                                <span class="min-w-0 flex-1">
+                                    <span class="flex items-center justify-between gap-1">
+                                        <span class="truncate text-xs font-bold text-[var(--text-primary)] group-hover:text-[var(--accent-primary)]">
+                                            {{ $product['name'] }}
+                                        </span>
+                                    </span>
+                                    <span class="mt-0.5 line-clamp-1 block text-[11px] text-[var(--text-secondary)]">
+                                        {{ $product['headline'] }}
+                                    </span>
+                                </span>
                             </a>
                         @endforeach
                     </div>
-                </div>
-            </div>
 
-            {{-- Simple Solutions Dropdown --}}
-            <div class="relative" data-dropdown-container>
-                <button
-                    type="button"
-                    data-dropdown-trigger="nav-solutions-dropdown"
-                    aria-expanded="false"
-                    aria-controls="nav-solutions-dropdown"
-                    class="inline-flex items-center gap-1.5 rounded-lg px-3.5 py-2 text-sm font-medium text-[var(--text-secondary)] transition-colors hover:bg-[var(--bg-subtle)] hover:text-[var(--text-primary)]"
-                >
-                    <span>Solutions</span>
-                    <i data-lucide="chevron-down" data-dropdown-chevron class="h-4 w-4 transition-transform duration-200"></i>
-                </button>
-
-                <div
-                    id="nav-solutions-dropdown"
-                    role="region"
-                    aria-label="Solutions Menu"
-                    class="hidden absolute left-0 top-full mt-2 w-80 rounded-2xl p-2.5 flowiq-dropdown"
-                >
-                    <div class="space-y-1">
-                        @foreach ($solutionPillars as $pillar)
-                            <a
-                                href="{{ $pillar['href'] }}"
-                                class="flex items-start gap-3 rounded-xl px-3 py-2.5 transition-colors hover:bg-[var(--bg-subtle)]"
-                            >
-                                <span class="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[var(--bg-badge)] text-[var(--accent-primary)]">
-                                    <i data-lucide="{{ $pillar['icon'] }}" class="h-4 w-4"></i>
-                                </span>
-                                <span>
-                                    <span class="block text-sm font-semibold text-[var(--text-primary)]">
-                                        {{ $pillar['title'] }}
-                                    </span>
-                                    <span class="mt-0.5 block text-xs text-[var(--text-secondary)]">
-                                        {{ $pillar['summary'] }}
-                                    </span>
-                                </span>
-                            </a>
-                        @endforeach
+                    <div class="mt-3 flex items-center justify-between border-t border-[var(--border-subtle)] pt-3">
+                        <span class="text-xs text-[var(--text-secondary)]">
+                            Also exploring: Appointment, E-commerce, BI &amp; Custom Workflows
+                        </span>
+                        <a
+                            href="{{ route('products.index') }}"
+                            class="inline-flex items-center gap-1 rounded-lg bg-[var(--bg-badge)] px-3 py-1.5 text-xs font-semibold text-[var(--accent-primary)] transition-colors hover:bg-[var(--accent-primary)] hover:text-white"
+                        >
+                            <span>Explore Full Catalogue</span>
+                            <i data-lucide="arrow-right" class="h-3.5 w-3.5"></i>
+                        </a>
                     </div>
                 </div>
             </div>
 
             <a
-                href="#about"
+                href="{{ route('home') }}#services"
+                class="rounded-lg px-3.5 py-2 text-sm font-medium text-[var(--text-secondary)] transition-colors hover:bg-[var(--bg-subtle)] hover:text-[var(--text-primary)]"
+            >
+                Services
+            </a>
+
+            <a
+                href="{{ route('home') }}#technologies"
+                class="rounded-lg px-3.5 py-2 text-sm font-medium text-[var(--text-secondary)] transition-colors hover:bg-[var(--bg-subtle)] hover:text-[var(--text-primary)]"
+            >
+                Technologies
+            </a>
+
+            <a
+                href="{{ route('home') }}#about"
                 class="rounded-lg px-3.5 py-2 text-sm font-medium text-[var(--text-secondary)] transition-colors hover:bg-[var(--bg-subtle)] hover:text-[var(--text-primary)]"
             >
                 About
@@ -130,7 +145,7 @@
             </a>
         </nav>
 
-        {{-- Right Actions: Theme Switcher + Let's Talk CTA + Mobile Menu Toggle --}}
+        {{-- Right Actions: Theme Switcher + Let's Talk CTA + Mobile Menu Trigger --}}
         <div class="flex items-center gap-2.5">
             <button
                 type="button"
@@ -184,25 +199,32 @@
         <div class="mx-auto max-w-7xl space-y-4 px-4 py-5 sm:px-6">
             <nav aria-label="Mobile Navigation" class="flex flex-col space-y-1">
                 <a
-                    href="#hero-top"
+                    href="{{ route('home') }}"
                     class="rounded-xl px-3.5 py-2.5 text-base font-medium text-[var(--text-primary)] hover:bg-[var(--bg-subtle)]"
                 >
                     Home
                 </a>
                 <a
-                    href="#services"
+                    href="{{ route('products.index') }}"
+                    class="flex items-center justify-between rounded-xl px-3.5 py-2.5 text-base font-medium text-[var(--text-primary)] hover:bg-[var(--bg-subtle)]"
+                >
+                    <span>Products</span>
+                    <span class="rounded-full bg-[var(--bg-badge)] px-2.5 py-0.5 text-xs font-semibold text-[var(--accent-primary)]">10 Concepts</span>
+                </a>
+                <a
+                    href="{{ route('home') }}#services"
                     class="rounded-xl px-3.5 py-2.5 text-base font-medium text-[var(--text-primary)] hover:bg-[var(--bg-subtle)]"
                 >
                     Services
                 </a>
                 <a
-                    href="#solutions"
+                    href="{{ route('home') }}#technologies"
                     class="rounded-xl px-3.5 py-2.5 text-base font-medium text-[var(--text-primary)] hover:bg-[var(--bg-subtle)]"
                 >
-                    Solutions
+                    Technologies
                 </a>
                 <a
-                    href="#about"
+                    href="{{ route('home') }}#about"
                     class="rounded-xl px-3.5 py-2.5 text-base font-medium text-[var(--text-primary)] hover:bg-[var(--bg-subtle)]"
                 >
                     About

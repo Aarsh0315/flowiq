@@ -99,7 +99,9 @@ class LandingPageMilestoneOneTest extends TestCase
 
         $this->assertSame(5, substr_count($response->getContent(), 'class="workflow-panel"'));
         $this->assertSame(20, substr_count($response->getContent(), 'data-workflow-node'));
-        $response->assertSee('data-workflow-replay', false);
+        $response->assertSee('data-workflow-next', false);
+        $response->assertDontSee('data-workflow-replay', false);
+        $response->assertDontSee('data-workflow-play-label', false);
         $this->assertSame(12, substr_count($response->getContent(), 'data-ecosystem-app'));
     }
 }

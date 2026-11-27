@@ -1,9 +1,8 @@
 const stepDuration = 1050;
+const loopDelay = 700;
 
 export function initHeroWorkflow(workflow) {
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-    const toggle = workflow.querySelector('[data-workflow-play]');
-    const toggleLabel = toggle.querySelector('[data-workflow-play-label]');
     let panel;
     let steps;
     let index = 0;
@@ -11,7 +10,6 @@ export function initHeroWorkflow(workflow) {
     let started = 0;
     let remaining = stepDuration;
     let inView = !('IntersectionObserver' in window);
-    let paused = false;
 
     function selectNode(node) {
         panel.querySelectorAll('[data-workflow-node]').forEach((button) => {
@@ -31,11 +29,9 @@ export function initHeroWorkflow(workflow) {
 
     function updatePlayback() {
         const finished = index === steps.length;
-        const running = !paused && inView && !document.hidden && !finished && !reducedMotion.matches;
+        const running = inView && !document.hidden && !reducedMotion.matches;
 
-        workflow.dataset.playback = finished ? 'complete' : running ? 'playing' : 'paused';
-        toggle.setAttribute('aria-disabled', String(finished || reducedMotion.matches));
-        toggleLabel.textContent = finished ? 'Workflow complete' : paused ? 'Resume workflow' : 'Pause workflow';
+        workflow.dataset.playback = running ? 'playing' : 'paused';
 
         if (!running) {
             stopTimer();
@@ -44,15 +40,22 @@ export function initHeroWorkflow(workflow) {
         if (timer !== undefined) return;
 
         const step = steps[index];
-        step.dataset.state = 'active';
-        step.setAttribute('aria-current', 'step');
+        if (step) {
+            step.dataset.state = 'active';
+            step.setAttribute('aria-current', 'step');
+        }
         started = performance.now();
         timer = window.setTimeout(() => {
             timer = undefined;
-            step.dataset.state = 'complete';
-            step.removeAttribute('aria-current');
-            index += 1;
-            remaining = stepDuration;
+            if (finished) {
+                steps.forEach((node) => { delete node.dataset.state; });
+                index = 0;
+            } else {
+                step.dataset.state = 'complete';
+                step.removeAttribute('aria-current');
+                index += 1;
+            }
+            remaining = index === steps.length ? loopDelay : stepDuration;
             updatePlayback();
         }, remaining);
     }
@@ -73,15 +76,6 @@ export function initHeroWorkflow(workflow) {
     }
 
     workflow.addEventListener('flowiq:tab-change', reset);
-    workflow.querySelector('[data-workflow-replay]').addEventListener('click', () => {
-        paused = false;
-        reset();
-    });
-    toggle.addEventListener('click', () => {
-        if (toggle.getAttribute('aria-disabled') === 'true') return;
-        paused = !paused;
-        updatePlayback();
-    });
     workflow.addEventListener('click', (event) => {
         const node = event.target.closest('[data-workflow-node]');
         if (node) selectNode(node.getAttribute('aria-expanded') === 'true' ? null : node);

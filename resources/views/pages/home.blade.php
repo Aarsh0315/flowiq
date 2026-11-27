@@ -93,11 +93,42 @@
         </div>
     </section>
 
-    <section class="marketing-final marketing-dots" aria-labelledby="final-heading">
+    <x-sections.customer-use-case-strip :products="$featuredProducts" :workflows="$workflows" />
+
+    <section class="marketing-workflow-cta marketing-dots" aria-labelledby="marketing-workflow-cta-heading">
         <div class="marketing-wrap">
-            <h2 id="final-heading">What would you automate first?</h2>
-            <p class="marketing-lede">Start with a product and tell us which everyday requests you’d like to make easier.</p>
-            <a href="{{ route('demo.show') }}" class="marketing-button">Book a Demo</a>
+            <p class="marketing-kicker">Plan your first workflow</p>
+            <h2 id="marketing-workflow-cta-heading">What would you automate first?</h2>
+            <p class="marketing-lede">Choose a product to see how a sample customer request could move from enquiry to follow-up.</p>
+            <div class="marketing-workflow-examples" data-tab-group>
+                <div class="marketing-tabs" role="tablist" aria-label="Automation examples">
+                    @foreach (array_slice($featuredProducts, 0, 5) as $product)
+                        @php($example = $workflows[$product['slug']] ?? null)
+                        <button type="button" role="tab" id="first-tab-{{ $product['slug'] }}" aria-controls="first-panel-{{ $product['slug'] }}"
+                            aria-selected="{{ $loop->first ? 'true' : 'false' }}" tabindex="{{ $loop->first ? '0' : '-1' }}">
+                            {{ $example['label'] ?? $product['name'] }}
+                        </button>
+                    @endforeach
+                </div>
+                @foreach (array_slice($featuredProducts, 0, 5) as $product)
+                    @php($example = $workflows[$product['slug']] ?? null)
+                    <div class="marketing-workflow-cta-grid" role="tabpanel" id="first-panel-{{ $product['slug'] }}"
+                        aria-labelledby="first-tab-{{ $product['slug'] }}" @if (! $loop->first) hidden @endif>
+                        <div>
+                            @if ($example)
+                                <p class="marketing-workflow-example-quote">“{{ $example['sample'] }}”</p>
+                                <p>{{ $example['result'] }}</p>
+                            @else
+                                <p>{{ $product['short_description'] }}</p>
+                            @endif
+                            <a href="{{ route('demo.show', ['product' => $product['slug']]) }}" class="marketing-button marketing-button--pink">Book a Demo</a>
+                        </div>
+                        @if ($example)
+                            <x-sections.flow-diagram :steps="$example['steps']" :icon="$product['icon']" />
+                        @endif
+                    </div>
+                @endforeach
+            </div>
         </div>
     </section>
 @endsection

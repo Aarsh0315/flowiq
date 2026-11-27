@@ -10,6 +10,8 @@
 @import './chatbots.css';
 @import './email.css';
 @import './voice.css';
+@import './catalogue.css';
+@import './about.css';
 
 @source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
 @source '../../storage/framework/views/*.php';

@@ -28,54 +28,57 @@
                     <span class="marketing-kicker workflow-simulation"><span class="marketing-status-dot"></span> Simulation</span>
                 </div>
 
-                @foreach ($products as $product)
-                    @php($workflow = $workflows[$product['slug']])
-                    <div id="workflow-{{ $product['slug'] }}" role="tabpanel" aria-labelledby="workflow-tab-{{ $product['slug'] }}"
-                        class="workflow-panel" @if (! $loop->first) hidden @endif>
-                        <div class="workflow-board">
-                            <blockquote>{{ $workflow['sample'] }}</blockquote>
-                            <ol class="workflow-nodes">
-                                @foreach ($workflow['steps'] as $step)
-                                    <li data-workflow-step>
-                                        <button type="button" class="workflow-node" data-workflow-node
-                                            aria-label="{{ $step }}" aria-expanded="false"
-                                            aria-controls="context-{{ $product['slug'] }}-{{ $loop->index }}">
-                                            <span class="workflow-node-icon">
-                                                @if ($loop->first && isset($workflow['app_icon']))
-                                                    <img src="{{ asset('images/ecosystem/' . $workflow['app_icon'] . '.svg') }}" width="28" height="28" alt="">
-                                                @else
-                                                    <i data-lucide="{{ [$product['icon'], 'sparkles', 'layers', 'check-circle-2'][$loop->index] }}"></i>
-                                                @endif
-                                            </span>
-                                            <span class="workflow-node-label">{{ $step }}</span>
-                                        </button>
-                                        @unless ($loop->last)
-                                            <svg class="workflow-wire" viewBox="0 0 100 64" preserveAspectRatio="none" fill="none" aria-hidden="true">
-                                                <path d="M0 8C50 8 50 56 100 56"/>
-                                                <path class="workflow-signal" pathLength="100" d="M0 8C50 8 50 56 100 56"/>
-                                            </svg>
-                                        @endunless
-                                    </li>
-                                @endforeach
-                            </ol>
-                        </div>
-                        <div class="workflow-outcome" aria-live="polite">
-                            <p data-workflow-summary><strong>Sample outcome</strong> {{ $workflow['result'] }}</p>
-                            @foreach ($workflow['details'] as $detail)
-                                <p id="context-{{ $product['slug'] }}-{{ $loop->index }}" data-workflow-context hidden>
-                                    <strong>{{ $workflow['steps'][$loop->index] }}</strong> {{ $detail }}
-                                </p>
-                            @endforeach
-                        </div>
+                <div class="workflow-stage">
+                    <div>
+                        @foreach ($products as $product)
+                            @php($workflow = $workflows[$product['slug']])
+                            <div id="workflow-{{ $product['slug'] }}" role="tabpanel" aria-labelledby="workflow-tab-{{ $product['slug'] }}"
+                                class="workflow-panel" @if (! $loop->first) hidden @endif>
+                                <div class="workflow-board">
+                                    <blockquote>{{ $workflow['sample'] }}</blockquote>
+                                    <ol class="workflow-nodes">
+                                        @foreach ($workflow['steps'] as $step)
+                                            <li data-workflow-step>
+                                                <button type="button" class="workflow-node" data-workflow-node
+                                                    aria-label="{{ $step }}" aria-expanded="false"
+                                                    aria-controls="context-{{ $product['slug'] }}-{{ $loop->index }}">
+                                                    <span class="workflow-node-icon">
+                                                        @if ($loop->first && isset($workflow['app_icon']))
+                                                            <img src="{{ asset('images/ecosystem/' . $workflow['app_icon'] . '.svg') }}" width="28" height="28" alt="">
+                                                        @else
+                                                            <i data-lucide="{{ [$product['icon'], 'sparkles', 'layers', 'check-circle-2'][$loop->index] }}"></i>
+                                                        @endif
+                                                    </span>
+                                                    <span class="workflow-node-label">{{ $step }}</span>
+                                                </button>
+                                                @unless ($loop->last)
+                                                    <svg class="workflow-wire" viewBox="0 0 100 64" preserveAspectRatio="none" fill="none" aria-hidden="true">
+                                                        <path d="M0 8C50 8 50 56 100 56"/>
+                                                        <path class="workflow-signal" pathLength="100" d="M0 8C50 8 50 56 100 56"/>
+                                                    </svg>
+                                                @endunless
+                                            </li>
+                                        @endforeach
+                                    </ol>
+                                </div>
+                                <div class="workflow-outcome" aria-live="polite">
+                                    <p data-workflow-summary><strong>Sample outcome</strong> {{ $workflow['result'] }}</p>
+                                    @foreach ($workflow['details'] as $detail)
+                                        <p id="context-{{ $product['slug'] }}-{{ $loop->index }}" data-workflow-context hidden>
+                                            <strong>{{ $workflow['steps'][$loop->index] }}</strong> {{ $detail }}
+                                        </p>
+                                    @endforeach
+                                </div>
+                            </div>
+                        @endforeach
                     </div>
-                @endforeach
-
-                <div class="workflow-controls">
-                    <button type="button" class="marketing-button marketing-button--small marketing-button--outline"
-                        data-workflow-play aria-disabled="true"><span data-workflow-play-label>Pause workflow</span></button>
-                    <button type="button" class="marketing-button marketing-button--small marketing-button--outline"
-                        data-workflow-replay><i data-lucide="refresh-cw"></i> Replay</button>
+                    @if (count($products) > 1)
+                        <button type="button" class="workflow-next" data-workflow-next aria-label="Show next workflow" title="Show next workflow" hidden>
+                            <span aria-hidden="true">+</span>
+                        </button>
+                    @endif
                 </div>
+                <span class="sr-only" role="status" data-workflow-announcement></span>
             </div>
         @endif
     </div>

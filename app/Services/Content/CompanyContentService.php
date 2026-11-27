@@ -220,28 +220,13 @@ class CompanyContentService
                 'og_type' => 'website',
                 'site_name' => 'FlowIQ',
             ],
-            'pillars' => [
-                [
-                    'title' => 'Practical Intelligence Over Hype',
-                    'icon' => 'sparkles',
-                    'description' => 'We pair intelligent automation with clear business rules and human review checkpoints—so customer communication stays dependable and natural.',
-                ],
-                [
-                    'title' => 'Focused Five-Product Roadmap',
-                    'icon' => 'layers',
-                    'description' => 'We are developing five core customer communication and inbox automation solutions across WhatsApp, Instagram, Web Chat, Email, and Voice.',
-                ],
-                [
-                    'title' => 'Built Around Everyday Operations',
-                    'icon' => 'sliders',
-                    'description' => 'Our products are designed to fit into how teams already talk with customers, capture enquiries, and manage follow-ups without unnecessary complexity.',
-                ],
-                [
-                    'title' => 'Privacy & Trust by Design',
-                    'icon' => 'shield-check',
-                    'description' => 'From official platform policy compliance to clear human handover controls, customer trust guides every product decision we make.',
-                ],
+            'workflow' => [
+                ['message-square', 'Discover the need', 'Review how enquiries reach your team and where work gets repeated.'],
+                ['workflow', 'Map the workflow', 'Define the next step, the information it needs, and who reviews it.'],
+                ['play', 'Prototype and review', 'Walk through sample conversations and test how the workflow handles exceptions.'],
+                ['sliders', 'Refine with feedback', 'Adjust replies and handovers based on how your team would use them.'],
             ],
+            'products' => $this->productService->getAllProducts(),
         ];
     }
 

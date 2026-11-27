@@ -1,0 +1,37 @@
+.about-workflow {
+    margin: 0;
+    padding: clamp(12px, 2.5vw, 24px);
+    border: 1px solid var(--line);
+    border-radius: 17px;
+}
+.about-workflow figcaption {
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 5px 10px;
+    margin-block: 12px;
+    color: var(--ink);
+    font-size: clamp(1.15rem, 2.2vw, 1.5rem);
+    font-weight: 630;
+    letter-spacing: -.04em;
+}
+.about-workflow ol { display: grid; gap: 7px; }
+.about-workflow li { position: relative; display: grid; grid-template-columns: 38px minmax(0, 1fr); gap: 10px; align-items: start; }
+.about-workflow li:not(:last-child)::after { content: ''; position: absolute; left: 18px; top: 38px; height: calc(100% - 31px); border-left: 1px dashed #a27888; }
+.about-workflow-icon { display: grid; place-items: center; width: 38px; height: 38px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); color: var(--pink); }
+.about-workflow-icon svg, .about-product-links svg { width: 18px; height: 18px; flex: none; }
+.about-workflow li > div { padding: 9px 11px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); }
+.about-workflow li strong { color: var(--ink); font-size: .93rem; }
+.about-workflow li p { color: var(--muted); font-size: .81rem; line-height: 1.45; margin-top: 3px; }
+.about-purpose-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+.about-purpose-grid article { border-top: 1px solid var(--line); padding-top: 14px; }
+.about-purpose-grid h3 { font-size: 1.14rem; font-weight: 640; }
+.about-purpose-grid p { color: var(--muted); margin-top: 6px; max-width: 52ch; }
+.about-product-links { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); border-top: 1px solid var(--line); gap: 10px; padding-top: 12px; }
+.about-product-links a { display: flex; align-items: center; gap: 7px; min-height: 38px; font-size: .88rem; }
+.about-product-links a:hover { text-decoration: underline; }
+.about-product-links svg { color: var(--focus); }
+@media (max-width: 900px) {
+    .about-product-links { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 540px) {
+    .about-purpose-grid { grid-template-columns: minmax(0, 1fr); }
+    .about-product-links { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}

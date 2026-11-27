@@ -18,7 +18,7 @@ class LandingPageContentService
         return [
             'seo' => $this->getSeoMetadata(),
             'navigation' => $this->getNavigation(),
-            'featuredProducts' => $publicProducts,
+            'featuredProducts' => $this->productService->getPortfolioProducts(),
             'products' => $publicProducts,
             'workflows' => HomepageExperience::WORKFLOWS,
             'applications' => HomepageExperience::APPLICATIONS,

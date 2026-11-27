@@ -5,6 +5,7 @@
         <x-layout.brand />
 
         <nav class="hidden items-center md:flex" aria-label="Primary navigation">
+            <a class="marketing-nav-link" href="{{ route('home') }}" @if (request()->routeIs('home')) aria-current="page" @endif>Home</a>
             <div data-dropdown-container class="relative">
                 <button type="button" class="marketing-nav-link" data-dropdown-trigger="nav-products-dropdown"
                     aria-expanded="false" aria-controls="nav-products-dropdown">
@@ -39,6 +40,7 @@
 
         <div id="mobile-navigation-drawer" class="marketing-drawer hidden md:hidden" data-mobile-drawer aria-hidden="true">
             <nav aria-label="Mobile navigation">
+                <a href="{{ route('home') }}" @if (request()->routeIs('home')) aria-current="page" @endif>Home</a>
                 <details>
                     <summary>Products</summary>
                     @foreach ($allProducts as $product)

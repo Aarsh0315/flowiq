@@ -30,7 +30,7 @@
                         <a class="marketing-button marketing-button--pink" href="{{ route('products.show', $product['slug']) }}">Explore Product</a>
                     </div>
                     <figure class="showcase-visual marketing-dots">
-                        <img src="{{ $product['image'] }}" alt="{{ $product['image_alt'] }}" width="680" height="440" loading="lazy" decoding="async">
+                        <x-products.portfolio-preview :product="$product" />
                         <figcaption><i data-lucide="check-circle-2"></i> {{ $workflows[$product['slug']]['result'] ?? $product['main_benefit'] }}</figcaption>
                     </figure>
                 </div>

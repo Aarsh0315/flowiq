@@ -25,6 +25,8 @@
 .marketing-hero {
     padding-top: clamp(65px, 7vw, 106px);
     padding-bottom: clamp(40px, 5vw, 67px);
+}
+.marketing-hero, .contact-hero {
     background-color: var(--page);
     background-image: radial-gradient(ellipse at 50% 21%, var(--page) 3%, transparent 66%), radial-gradient(var(--dot) .9px, transparent 1px);
     background-size: auto, 16px 16px;
@@ -37,7 +39,7 @@
 .marketing-hero .marketing-button--outline { background: var(--soft); }
 .workflow-canvas {
     position: relative;
-    width: min(100%, 1050px);
+    width: 100%;
     margin: clamp(28px, 5vw, 50px) auto 0;
     padding: 0 0 1px;
     --graph-gap: clamp(15px, 5.7vw, 78px);
@@ -47,16 +49,26 @@
     flex-wrap: wrap;
     justify-content: center;
     gap: 2px;
-    padding: 4px;
-    border: 1px solid var(--line);
-    border-radius: 999px;
-    background: var(--surface);
+    padding: 0;
 }
 .workflow-tabs > button { min-height: 34px; border-radius: 999px; padding-inline: 13px; }
 .workflow-tabs > button[aria-selected="true"] { background: var(--hero-node-active); }
 .workflow-tabs [aria-selected="true"] svg { color: var(--focus); }
 .workflow-simulation { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
-.workflow-board { padding: 23px 15px 21px; }
+.workflow-stage { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 8px; }
+.workflow-next {
+    display: grid;
+    place-items: center;
+    width: 38px;
+    height: 38px;
+    border-radius: 8px;
+    background: var(--ink);
+    color: var(--page);
+    cursor: pointer;
+    font: 500 1.5rem/1 var(--font-sans);
+}
+.workflow-next:hover { background: var(--pink); color: #171717; }
+.workflow-board { padding: 21px 8px 12px; }
 .workflow-board blockquote {
     width: fit-content;
     max-width: 100%;
@@ -78,70 +90,64 @@
     list-style: none;
 }
 .workflow-nodes li { position: relative; min-width: 0; }
-.workflow-nodes li:nth-child(even) { translate: 0 19px; }
+.workflow-nodes { --node-size: 54px; --node-rise: 31px; }
+.workflow-nodes li:nth-child(even) { translate: 0 var(--node-rise); }
 .workflow-node {
     position: relative;
     z-index: 1;
     display: grid;
-    align-content: center;
     justify-items: center;
+    align-content: start;
     width: 100%;
-    min-height: 108px;
-    padding: 10px;
-    gap: 7px;
-    border: 1px solid var(--hero-track);
-    border-radius: 13px;
-    background: var(--hero-node-bg);
+    min-height: 89px;
+    gap: 8px;
     color: var(--ink);
-    box-shadow: 0 7px 20px -14px #0008;
     cursor: pointer;
-    transition: transform .2s, background .25s, border-color .25s, box-shadow .25s;
 }
-.workflow-node:hover { transform: scale(1.025); }
 .workflow-node-icon {
     display: grid;
     place-items: center;
-    width: 43px;
-    height: 43px;
+    width: var(--node-size);
+    height: var(--node-size);
+    border: 1px solid var(--line);
     border-radius: 10px;
     background: var(--soft);
     color: var(--focus);
+    transition: transform .2s, background .25s, border-color .25s;
 }
+.workflow-node:hover .workflow-node-icon { transform: scale(1.07); }
 .workflow-node-icon :is(img, svg) { width: 26px; height: 26px; }
-.workflow-node-label { font-size: .84rem; line-height: 1.2; font-weight: 630; }
-[data-workflow-step][data-state="active"] .workflow-node,
-.workflow-node[aria-expanded="true"] {
+.workflow-node-label { max-width: 17ch; font-size: .84rem; line-height: 1.2; font-weight: 610; }
+[data-workflow-step][data-state="active"] .workflow-node-icon,
+.workflow-node[aria-expanded="true"] .workflow-node-icon {
     background: var(--hero-node-active);
     border-color: var(--hero-signal);
-    box-shadow: 0 0 0 3px color-mix(in srgb, var(--pink) 40%, transparent);
 }
-[data-workflow-step][data-state="complete"] .workflow-node { border-color: color-mix(in srgb, var(--hero-signal) 70%, var(--line)); }
+[data-workflow-step][data-state="complete"] .workflow-node-icon { border-color: color-mix(in srgb, var(--hero-signal) 70%, var(--line)); }
 .workflow-wire {
     position: absolute;
-    left: 100%;
-    top: calc(50% - 3px);
-    width: calc(var(--graph-gap) + 2px);
-    height: 26px;
+    left: calc(50% + var(--node-size) / 2);
+    top: calc(var(--node-size) / 2 - 5px);
+    width: calc(100% + var(--graph-gap) - var(--node-size));
+    height: 41px;
     pointer-events: none;
     overflow: visible;
 }
-.workflow-nodes li:nth-child(even) .workflow-wire { scale: 1 -1; top: calc(50% - 23px); }
+.workflow-nodes li:nth-child(even) .workflow-wire { scale: 1 -1; top: calc(var(--node-size) / 2 - 36px); }
 .workflow-wire path { stroke: var(--hero-track); stroke-width: 1.5; vector-effect: non-scaling-stroke; }
 .workflow-wire .workflow-signal { stroke: var(--hero-signal); stroke-width: 3; stroke-linecap: round; stroke-dasharray: 12 100; opacity: 0; }
 [data-state="active"] .workflow-signal { opacity: 1; animation: graph-signal 1.05s linear both; }
 [data-playback="paused"] .workflow-signal { animation-play-state: paused; }
 @keyframes graph-signal { from { stroke-dashoffset: 12; } to { stroke-dashoffset: -100; } }
-.workflow-outcome { margin: 13px auto 0; width: min(100%, 680px); min-height: 52px; text-align: center; display: grid; align-items: center; }
+.workflow-outcome { margin: 28px auto 0; width: min(100%, 680px); min-height: 52px; text-align: center; display: grid; align-items: center; }
 .workflow-outcome p { color: var(--muted); font-size: .88rem; line-height: 1.5; }
 .workflow-outcome strong { color: var(--ink); font-weight: 640; margin-right: 5px; }
-.workflow-controls { display: flex; justify-content: center; gap: 7px; }
-.workflow-controls button { min-width: 94px; }
-.workflow-controls button[aria-disabled="true"] { cursor: default; }
 
 .sales-section {
     padding-block: clamp(50px, 8vw, 100px);
     background: var(--page);
 }
+.contact-hero .sales-layout { align-items: center; }
 .sales-layout { display: grid; grid-template-columns: minmax(0, .98fr) minmax(0, 1.16fr); gap: clamp(35px, 7vw, 105px); align-items: start; }
 .sales-copy h1 { font-size: clamp(2.65rem, 5.4vw, 4.8rem); max-width: 13ch; margin-top: 15px; font-weight: 575; line-height: 1; letter-spacing: -.075em; text-wrap: balance; }
 .sales-copy > .marketing-lede { margin-top: 19px; }
@@ -261,16 +267,17 @@ textarea.sales-input { min-height: 84px; resize: vertical; }
     .workflow-tabs > button { padding-inline: 6px; font-size: .74rem; min-height: 32px; gap: 3px; }
     .workflow-tabs svg { width: 12px; height: 12px; }
     .workflow-board blockquote { margin-bottom: 13px; font-size: .73rem; }
-    .workflow-nodes { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .workflow-nodes { --node-size: 40px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .workflow-stage { grid-template-columns: minmax(0, 1fr); }
+    .workflow-next { justify-self: center; }
     .workflow-nodes li:nth-child(even) { translate: none; }
     .workflow-node { min-height: 70px; gap: 4px; }
     .workflow-node-label { font-size: .74rem; }
-    .workflow-node-icon { width: 33px; height: 33px; }
     .workflow-node-icon :is(svg, img) { width: 21px; height: 21px; }
-    .workflow-wire { height: 10px; top: calc(50% - 5px); }
-    .workflow-nodes li:nth-child(2) .workflow-wire { left: calc(50% - 8px); top: calc(100% + 2px); rotate: 90deg; scale: 1; }
+    .workflow-wire, .workflow-nodes li:nth-child(even) .workflow-wire { height: 10px; top: calc(var(--node-size) / 2 - 5px); }
+    .workflow-nodes li:nth-child(2) .workflow-wire { left: calc(50% - 16px); top: calc(100% - 5px); width: 32px; rotate: 90deg; scale: 1; }
     .workflow-nodes li:nth-child(3) { grid-area: 2 / 2; }
-    .workflow-nodes li:nth-child(3) .workflow-wire { left: auto; right: 100%; scale: -1 1; }
+    .workflow-nodes li:nth-child(3) .workflow-wire { left: auto; right: calc(50% + var(--node-size) / 2); scale: -1 1; }
     .workflow-outcome { margin-top: 4px; min-height: 54px; }
     .workflow-outcome p { font-size: .8rem; }
     .sales-layout { grid-template-columns: minmax(0, 1fr); }
@@ -278,6 +285,7 @@ textarea.sales-input { min-height: 84px; resize: vertical; }
     .sales-copy > :is(.marketing-kicker, h1, .marketing-lede, .sales-expectations) { margin: 0; }
     .sales-layout { gap: 14px; }
     .sales-panel { grid-row: 4; margin-top: 6px; }
+    .contact-hero .sales-panel { grid-row: auto; }
     .sales-expectations { margin-top: 9px; }
 }
 @media (max-width: 460px) {

@@ -293,6 +293,17 @@ class ProductContentService
         return $ordered;
     }
 
+    /**
+     * Public product summaries with the data used by their catalogue previews.
+     */
+    public function getPortfolioProducts(): array
+    {
+        return array_map(
+            fn (array $product) => $this->getPublishedProductDetail($product['slug']) ?? $product,
+            $this->getAllProducts()
+        );
+    }
+
     public function getFeaturedProducts(): array
     {
         return $this->getAllProducts();

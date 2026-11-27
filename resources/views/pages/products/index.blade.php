@@ -1,228 +1,85 @@
 @extends('layouts.app')
 
 @section('content')
-    {{-- Product Catalogue Hero Banner --}}
-    <section
-        aria-labelledby="catalogue-heading"
-        style="background: var(--hero-surface);"
-        class="border-b border-[var(--border-subtle)] py-16 sm:py-20"
-    >
-        <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            <div class="max-w-3xl" data-gsap-reveal>
-                <div class="inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 text-xs font-semibold flowiq-pill">
-                    <span class="h-2 w-2 rounded-full bg-[var(--accent-primary)]"></span>
-                    <span>FlowIQ Product Suite · 5 Products in Development</span>
-                </div>
-
-                <h1
-                    id="catalogue-heading"
-                    class="mt-5 font-display text-4xl font-bold tracking-tight text-[var(--text-primary)] sm:text-5xl"
-                >
-                    Intelligent automation products built for modern customer conversations.
-                </h1>
-
-                <p class="mt-4 text-lg leading-relaxed text-[var(--text-secondary)]">
-                    Explore our five intelligent automation solutions currently in development and concept preview—designed to simplify customer communication and everyday business operations.
-                </p>
-            </div>
-
-            {{-- Simple Category Filtering Controls --}}
-            <div
-                data-gsap-reveal
-                class="mt-9 flex flex-wrap items-center justify-between gap-4"
-            >
-                <div
-                    class="inline-flex flex-wrap items-center gap-2 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)] p-1.5"
-                    role="tablist"
-                    aria-label="Filter product portfolio by category"
-                >
-                    @foreach ($categories as $index => $cat)
-                        @php $isFirst = $index === 0; @endphp
-                        <button
-                            type="button"
-                            role="tab"
-                            aria-selected="{{ $isFirst ? 'true' : 'false' }}"
-                            data-product-category-filter="{{ $cat['key'] }}"
-                            class="rounded-xl px-4 py-2 text-xs font-semibold transition-colors {{ $isFirst ? 'bg-[var(--accent-primary)] text-white' : 'text-[var(--text-secondary)] hover:bg-[var(--bg-subtle)] hover:text-[var(--text-primary)]' }}"
-                        >
-                            <span>{{ $cat['label'] }}</span>
-                            <span class="ml-1 opacity-80">({{ $cat['count'] }})</span>
-                        </button>
-                    @endforeach
-                </div>
-
-                <div class="flex flex-wrap items-center gap-3 text-xs text-[var(--text-secondary)]">
-                    <span class="inline-flex items-center gap-1.5">
-                        <span class="h-2 w-2 rounded-full bg-[#2563EB]"></span>
-                        <span>In Development</span>
-                    </span>
-                    <span class="inline-flex items-center gap-1.5">
-                        <span class="h-2 w-2 rounded-full bg-[#4F46E5]"></span>
-                        <span>Concept Preview</span>
-                    </span>
-                    <span class="inline-flex items-center gap-1.5">
-                        <span class="h-2 w-2 rounded-full bg-[#64748B]"></span>
-                        <span>Coming Soon</span>
-                    </span>
+    <section class="catalogue-intro product-hero marketing-dots" aria-labelledby="catalogue-heading">
+        <div class="marketing-wrap">
+            <x-layout.breadcrumb current="Products" />
+            <div class="product-hero-copy catalogue-intro-copy">
+                <p class="marketing-kicker"><span class="marketing-status-dot" aria-hidden="true"></span> FlowIQ product suite</p>
+                <h1 id="catalogue-heading">Explore FlowIQ products.</h1>
+                <p class="marketing-lede">Five automation concepts for the conversations and enquiries your team handles every day.</p>
+                <div class="product-actions">
+                    <a href="#product-catalogue" class="marketing-button marketing-button--pink">Explore Products</a>
+                    <a href="{{ route('demo.show') }}" class="marketing-button marketing-button--outline">Book a Demo</a>
                 </div>
             </div>
         </div>
     </section>
 
-    {{-- Complete 10-Product Catalogue Grid --}}
-    <section aria-label="All FlowIQ Products" class="py-16 sm:py-20 lg:py-24">
-        <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            <div class="grid grid-cols-1 gap-8 md:grid-cols-2">
-                @foreach ($products as $product)
-                    <article
-                        id="product-{{ $product['slug'] }}"
-                        data-product-card="{{ $product['category_key'] }}"
-                        data-gsap-reveal
-                        class="group flex flex-col justify-between overflow-hidden rounded-3xl scroll-mt-24 flowiq-card"
-                    >
-                        <div>
-                            {{-- Product Illustration Frame --}}
-                            <div class="relative overflow-hidden border-b border-[var(--border-subtle)] bg-[var(--bg-secondary)] p-4">
-                                @if (! empty($product['has_dedicated_page']))
-                                    <a href="{{ route('products.show', $product['slug']) }}" class="block focus:outline-none">
-                                        <img
-                                            src="{{ $product['image'] }}"
-                                            alt="{{ $product['image_alt'] }}"
-                                            width="640"
-                                            height="400"
-                                            loading="lazy"
-                                            class="h-auto w-full rounded-2xl object-cover transition-transform duration-300 group-hover:scale-[1.015]"
-                                        >
-                                    </a>
-                                @else
-                                    <img
-                                        src="{{ $product['image'] }}"
-                                        alt="{{ $product['image_alt'] }}"
-                                        width="640"
-                                        height="400"
-                                        loading="lazy"
-                                        class="h-auto w-full rounded-2xl object-cover transition-transform duration-300 group-hover:scale-[1.015]"
-                                    >
-                                @endif
-                            </div>
+    <section id="product-catalogue" class="marketing-wrap catalogue-grid" aria-label="FlowIQ products">
+        @foreach ($products as $product)
+            <article class="catalogue-card" id="product-{{ $product['slug'] }}">
+                <div class="catalogue-preview marketing-charcoal marketing-dots">
+                    <x-products.portfolio-preview :product="$product" />
+                </div>
+                <div class="catalogue-card-copy">
+                    <p class="catalogue-status"><span class="marketing-status-dot"></span>{{ $product['status'] }}</p>
+                    <h2>{{ $product['name'] }}</h2>
+                    <p>{{ $product['short_description'] }}</p>
+                    <ul class="catalogue-capabilities" aria-label="Planned capabilities">
+                        @foreach (array_slice($product['preview_highlights'] ?? [], 0, 3) as $highlight)
+                            <li><i data-lucide="check-circle-2"></i><span>{{ $highlight }}</span></li>
+                        @endforeach
+                    </ul>
+                    @if ($product['has_dedicated_page'])
+                        <a class="catalogue-product-link" href="{{ route('products.show', $product['slug']) }}">Explore {{ $product['name'] }}</a>
+                    @endif
+                </div>
+            </article>
+        @endforeach
+    </section>
 
-                            {{-- Product Content --}}
-                            <div class="p-6 sm:p-8">
-                                <div class="flex flex-wrap items-center justify-between gap-2">
-                                    <span class="inline-flex items-center gap-2 text-xs font-semibold text-[var(--accent-primary)]">
-                                        <i data-lucide="{{ $product['icon'] }}" class="h-4 w-4"></i>
-                                        <span>{{ $product['category'] }}</span>
-                                    </span>
-
-                                    <span class="rounded-full bg-[var(--bg-badge)] px-3 py-1 text-xs font-semibold text-[var(--accent-primary)]">
-                                        {{ $product['status'] }}
-                                    </span>
-                                </div>
-
-                                <h2 class="mt-3 font-display text-2xl font-bold text-[var(--text-primary)]">
-                                    @if (! empty($product['has_dedicated_page']))
-                                        <a href="{{ route('products.show', $product['slug']) }}" class="transition-colors hover:text-[var(--accent-primary)]">
-                                            {{ $product['name'] }}
-                                        </a>
-                                    @else
-                                        {{ $product['name'] }}
-                                    @endif
-                                </h2>
-
-                                <p class="mt-1 font-display text-base font-semibold text-[var(--text-primary)]/85">
-                                    {{ $product['headline'] }}
-                                </p>
-
-                                <p class="mt-3 text-sm leading-relaxed text-[var(--text-secondary)]">
-                                    {{ $product['short_description'] }}
-                                </p>
-
-                                {{-- Main Business Benefit --}}
-                                <div class="mt-5 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-secondary)] p-4">
-                                    <p class="text-xs font-semibold text-[var(--accent-primary)]">
-                                        Main Business Benefit
-                                    </p>
-                                    <p class="mt-1 text-sm font-medium text-[var(--text-primary)]">
-                                        {{ $product['main_benefit'] }}
-                                    </p>
-                                </div>
-
-                                {{-- Honest Preview State Disclosure (Planned Capabilities & Target Integrations) --}}
-                                <details class="group/preview mt-5 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-secondary)]/60">
-                                    <summary class="flex cursor-pointer list-none items-center justify-between px-4 py-3 text-xs font-semibold text-[var(--accent-primary)] hover:underline">
-                                        <span>Explore Product Concept Preview &amp; Planned Capabilities</span>
-                                        <i data-lucide="chevron-down" class="h-4 w-4 transition-transform duration-200 group-open/preview:rotate-180"></i>
-                                    </summary>
-
-                                    <div class="space-y-3 border-t border-[var(--border-subtle)] p-4 text-xs">
-                                        <p class="font-semibold text-[var(--text-primary)]">
-                                            Planned Product Capabilities:
-                                        </p>
-                                        <ul class="space-y-1.5 text-[var(--text-secondary)]">
-                                            @foreach ($product['preview_highlights'] as $highlight)
-                                                <li class="flex items-start gap-2">
-                                                    <i data-lucide="check-circle-2" class="mt-0.5 h-3.5 w-3.5 shrink-0 text-[var(--accent-primary)]"></i>
-                                                    <span>{{ $highlight }}</span>
-                                                </li>
-                                            @endforeach
-                                        </ul>
-
-                                        <div class="pt-2">
-                                            <p class="font-semibold text-[var(--text-primary)]">
-                                                Target Integration Ecosystem:
-                                            </p>
-                                            <div class="mt-1.5 flex flex-wrap gap-1.5">
-                                                @foreach ($product['target_integrations'] as $targetTech)
-                                                    <span class="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-2.5 py-1 text-[11px] font-medium text-[var(--text-secondary)]">
-                                                        {{ $targetTech }}
-                                                    </span>
-                                                @endforeach
-                                            </div>
-                                        </div>
-                                    </div>
-                                </details>
-                            </div>
-                        </div>
-
-                        {{-- Card Footer: Dedicated Showcase for Enabled Products vs Honest Preview State --}}
-                        <div class="flex flex-wrap items-center justify-between gap-3 border-t border-[var(--border-subtle)] bg-[var(--bg-secondary)]/40 px-6 py-4 sm:px-8">
-                            @if (! empty($product['has_dedicated_page']))
-                                <a
-                                    href="{{ route('products.show', $product['slug']) }}"
-                                    class="inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--accent-primary)] hover:underline sm:text-sm"
-                                >
-                                    <span>Explore Product Showcase</span>
-                                    <i data-lucide="arrow-right" class="h-4 w-4"></i>
-                                </a>
-                                <a
-                                    href="{{ route('demo.show', ['product' => $product['slug']]) }}"
-                                    class="inline-flex items-center gap-1.5 rounded-xl px-4 py-2 text-xs font-semibold flowiq-btn-primary"
-                                >
-                                    <span>Book a Demo</span>
-                                    <i data-lucide="arrow-right" class="h-3.5 w-3.5"></i>
-                                </a>
-                            @else
-                                <span class="text-xs text-[var(--text-secondary)]">
-                                    Dedicated showcase page planned for Milestone D
-                                </span>
-                                <a
-                                    href="#consultation"
-                                    data-select-product="{{ $product['name'] }} (Product Preview)"
-                                    class="inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--accent-primary)] hover:underline"
-                                >
-                                    <span>Enquire About This Product</span>
-                                    <i data-lucide="arrow-right" class="h-3.5 w-3.5"></i>
-                                </a>
-                            @endif
-                        </div>
-                    </article>
-                @endforeach
+    <section class="catalogue-use-cases" aria-labelledby="catalogue-use-cases-heading">
+        <div class="marketing-wrap">
+            <div class="catalogue-use-cases-heading">
+                <div>
+                    <p class="marketing-kicker">Where it could help</p>
+                    <h2 id="catalogue-use-cases-heading">Start with a task your team repeats.</h2>
+                </div>
+                <a href="{{ route('demo.show') }}" class="marketing-button marketing-button--outline">Book a Demo</a>
+            </div>
+            <div class="catalogue-examples">
+                <article>
+                    <i data-lucide="message-circle"></i>
+                    <h3>Respond to everyday questions</h3>
+                    <p>Give visitors clear answers about products, orders, and opening hours across your site and messaging channels.</p>
+                </article>
+                <article>
+                    <i data-lucide="calendar"></i>
+                    <h3>Capture enquiries and booking preferences</h3>
+                    <p>Collect the reason for a call or message and the customer’s preferred time so your team can follow up.</p>
+                </article>
+                <article>
+                    <i data-lucide="mail"></i>
+                    <h3>Prepare replies for review</h3>
+                    <p>Organize quote requests and support emails, then give your team a draft they can review before sending.</p>
+                </article>
             </div>
         </div>
     </section>
-
-    {{-- Consultation & Product Enquiry Section --}}
-    <x-sections.consultation-form
-        :consultation="$consultation"
-    />
+    <section class="catalogue-audience" aria-labelledby="catalogue-audience-heading">
+        <div class="marketing-wrap catalogue-audience-layout">
+            <div>
+                <p class="marketing-kicker">Who we serve</p>
+                <h2 id="catalogue-audience-heading">For teams that talk with customers every day.</h2>
+                <p class="marketing-lede">FlowIQ is building for small and growing businesses that need a clearer way to handle enquiries across channels.</p>
+            </div>
+            <dl>
+                <div><dt>Retail and e-commerce</dt><dd>Answer product questions, prepare quote replies, and guide customers on returns.</dd></div>
+                <div><dt>Creators and marketing teams</dt><dd>Turn interest from social posts into conversations your team can follow up on.</dd></div>
+                <div><dt>Clinics, studios, and local services</dt><dd>Collect appointment preferences and pass them to the right person to confirm.</dd></div>
+                <div><dt>Professional services and support teams</dt><dd>Organize incoming requests and keep enough context for a useful human handover.</dd></div>
+            </dl>
+        </div>
+    </section>
 @endsection

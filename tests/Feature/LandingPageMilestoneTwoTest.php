@@ -106,35 +106,11 @@ class LandingPageMilestoneTwoTest extends TestCase
         }
     }
 
-    public function test_consultation_preview_form_on_products_cannot_transmit_data_even_without_javascript(): void
+    public function test_product_catalogue_links_to_the_demo_preview_without_an_inline_form(): void
     {
-        $response = $this->get('/products');
-        $html = $response->getContent();
-
-        $this->assertMatchesRegularExpression(
-            '/<form[^>]*id="flowiq-consultation-preview-form"[^>]*>(.*?)<\/form>/s',
-            $html
-        );
-
-        preg_match(
-            '/<form[^>]*id="flowiq-consultation-preview-form"[^>]*>(.*?)<\/form>/s',
-            $html,
-            $matches
-        );
-
-        $formInnerHtml = $matches[1] ?? '';
-        $this->assertNotEmpty($formInnerHtml);
-
-        $this->assertDoesNotMatchRegularExpression(
-            '/<(input|select|textarea)\b[^>]*\bname\s*=/i',
-            $formInnerHtml,
-            'Preview form on /products must not carry HTML name attributes.'
-        );
-
-        $this->assertDoesNotMatchRegularExpression(
-            '/<button\b[^>]*\btype\s*=\s*["\']submit["\']/i',
-            $formInnerHtml,
-            'Preview form on /products must not contain a native type=submit button.'
-        );
+        $this->get('/products')
+            ->assertOk()
+            ->assertSee('href="' . route('demo.show') . '"', false)
+            ->assertDontSee('<form', false);
     }
 }

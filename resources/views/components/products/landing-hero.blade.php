@@ -2,11 +2,7 @@
 
 <section class="product-hero marketing-dots" aria-labelledby="product-heading">
     <div class="marketing-wrap">
-        <nav aria-label="Breadcrumb" class="product-breadcrumb">
-            <a href="{{ route('products.index') }}">Products</a>
-            <i data-lucide="chevron-right" aria-hidden="true"></i>
-            <span aria-current="page">{{ $product['name'] }}</span>
-        </nav>
+        <x-layout.breadcrumb :current="$product['name']" parent="Products" :parent-url="route('products.index')" />
 
         <div class="product-hero-grid">
             <div class="product-hero-copy">

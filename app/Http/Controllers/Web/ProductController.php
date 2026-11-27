@@ -16,7 +16,7 @@ class ProductController extends Controller
     ) {}
 
     /**
-     * Render the FlowIQ Product Catalogue (/products) showcasing all 10 proposed products.
+     * Render the catalogue of publicly enabled products.
      */
     public function index(): View
     {
@@ -32,9 +32,7 @@ class ProductController extends Controller
             'seo' => $seo,
             'navigation' => $this->landingService->getNavigation(),
             'featuredProducts' => $this->productService->getFeaturedProducts(),
-            'products' => $this->productService->getAllProducts(),
-            'categories' => $this->productService->getProductCategories(),
-            'consultation' => $this->landingService->getConsultationOptions(),
+            'products' => $this->productService->getPortfolioProducts(),
             'footer' => $this->landingService->getFooterData(),
         ]);
     }

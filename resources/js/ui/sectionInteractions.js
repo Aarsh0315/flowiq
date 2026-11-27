@@ -179,15 +179,11 @@ function initConsultationPreviewForms() {
     const consultation = document.querySelector('[data-sales-consultation]');
     if (!consultation) return;
     const select = consultation.querySelector('[data-consultation-select]');
-    const panels = consultation.querySelectorAll('[data-consultation-product]');
     const hint = consultation.querySelector('[data-consultation-hint] span');
 
     function updateConsultation() {
-        const message = select.selectedOptions[0]?.dataset.useCase ?? 'Select a product to see a suggested use case.';
+        const message = select.selectedOptions[0]?.dataset.useCase ?? 'Select a product to see what you could explore.';
         if (hint.textContent !== message) hint.textContent = message;
-        panels.forEach((panel) => {
-            panel.hidden = panel.dataset.consultationProduct !== select.value;
-        });
     }
 
     select.addEventListener('change', updateConsultation);

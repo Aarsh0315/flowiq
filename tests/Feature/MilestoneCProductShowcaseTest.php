@@ -56,11 +56,12 @@ class MilestoneCProductShowcaseTest extends TestCase
     {
         $genericResponse = $this->get('/book-demo');
         $genericResponse->assertStatus(200);
-        $genericResponse->assertSee('Start with a real business need.', false);
+        $genericResponse->assertSee("Let's automate your business.", false);
+        $genericResponse->assertDontSee('sales-product-preview', false);
 
         $waResponse = $this->get('/book-demo?product=whatsapp-automation');
         $waResponse->assertStatus(200);
-        $waResponse->assertSee('data-consultation-product="whatsapp-automation" >', false);
+        $waResponse->assertSee('Automated customer replies around the clock · Conversational lead capture', false);
         $this->assertMatchesRegularExpression(
             '/<option\s+value="whatsapp-automation"\s+selected\b/i',
             $waResponse->getContent()
@@ -69,7 +70,7 @@ class MilestoneCProductShowcaseTest extends TestCase
         $hiddenProductResponse = $this->get('/book-demo?product=crm-automation');
         $hiddenProductResponse->assertStatus(200);
         $hiddenProductResponse->assertDontSee('CRM Automation', false);
-        $hiddenProductResponse->assertSee('data-consultation-product="" >', false);
+        $hiddenProductResponse->assertSee('Select a product to see what you could explore.', false);
         $genericResponse->assertDontSee('value="custom-solution"', false);
 
         $invalidResponse = $this->get('/book-demo?product=%3Cscript%3Ealert(1)%3C%2Fscript%3E');

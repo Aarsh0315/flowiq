@@ -151,13 +151,16 @@
 .sales-expectations li { display: flex; align-items: start; gap: 9px; font-size: .87rem; color: var(--muted); }
 .sales-expectations svg { color: var(--focus); flex: none; width: 17px; height: 17px; margin-top: 3px; }
 .sales-expectations p { color: var(--muted); margin-top: 7px; margin-bottom: 16px; }
-.sales-product-preview { display: grid; margin-top: 24px; border-radius: 13px; overflow: hidden; border: 1px solid #333; }
-.sales-product-preview article { padding: 17px 19px 0; min-width: 0; animation: sales-panel-in .3s ease-out both; }
-.sales-product-preview h2 { font-size: 1.24rem; line-height: 1.2; margin-top: 5px; font-weight: 620; letter-spacing: -.035em; }
-.sales-product-preview p { margin-top: 6px; color: var(--muted); font-size: .86rem; }
-.sales-product-preview ul { list-style: disc; padding-left: 16px; padding-top: 7px; color: var(--muted); font-size: .8rem; }
-.sales-product-preview img { width: 100%; height: 135px; margin-top: 10px; object-fit: cover; object-position: center 35%; border-radius: 8px 8px 0 0; }
-@keyframes sales-panel-in { from { opacity: .25; } to { opacity: 1; } }
+[data-sales-consultation] .sales-copy h1 {
+    font-size: clamp(2.5rem, 4.8vw, 4.15rem);
+    line-height: 1.09;
+    letter-spacing: -.06em;
+    max-width: 16ch;
+}
+[data-sales-consultation] .sales-expectations svg {
+    color: color-mix(in srgb, var(--focus) 80%, var(--pink));
+}
+[data-sales-consultation] .sales-panel { box-shadow: 0 8px 24px -22px #0008; }
 
 .sales-panel { min-width: 0; padding: clamp(18px, 3.4vw, 34px); background: var(--surface); border: 1px solid var(--line); border-radius: 17px; box-shadow: 0 14px 38px -28px #0009; }
 .sales-panel-heading { padding-bottom: 16px; border-bottom: 1px solid var(--line); }

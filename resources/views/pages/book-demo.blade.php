@@ -5,39 +5,17 @@
         <div class="marketing-wrap sales-layout">
             <div class="sales-copy">
                 <p class="marketing-kicker"><span class="marketing-status-dot"></span> Product consultation</p>
-                <h1 id="book-demo-heading">Let’s automate something meaningful.</h1>
-                <p class="marketing-lede">Explore how intelligent automation could simplify your business operations and customer communication.</p>
+                <h1 id="book-demo-heading">Let's automate your business.</h1>
+                <p class="marketing-lede">Explore how automation could simplify customer conversations and everyday work.</p>
 
                 <div class="sales-expectations">
-                    <h2>What a walkthrough could cover</h2>
+                    <h2>What a consultation could cover</h2>
                     <ul>
                         <li><i data-lucide="workflow"></i> Map a recurring task from enquiry to next step.</li>
                         <li><i data-lucide="layers"></i> Explore ways to reduce manual follow-up.</li>
-                        <li><i data-lucide="user-check"></i> Identify where your team should review or take over.</li>
+                        <li><i data-lucide="network"></i> See how the tools you use could work together.</li>
+                        <li><i data-lucide="user-check"></i> Decide where your team should review or take over.</li>
                     </ul>
-                </div>
-
-                <div class="sales-product-preview marketing-charcoal">
-                    <article data-consultation-product="" @if ($selectedProduct) hidden @endif>
-                        <span class="marketing-kicker">Walkthrough focus</span>
-                        <h2>Start with a real business need.</h2>
-                        <p>Choose a product to see relevant use cases and the topics a walkthrough could cover.</p>
-                        <img src="{{ $products[0]['image'] ?? '/images/products/dark/whatsapp-automation.svg' }}"
-                            alt="" width="680" height="440" decoding="async">
-                    </article>
-                    @foreach ($products as $product)
-                        <article data-consultation-product="{{ $product['slug'] }}" @if (($selectedProduct['slug'] ?? null) !== $product['slug']) hidden @endif>
-                            <span class="marketing-kicker">{{ $product['status'] }}</span>
-                            <h2>{{ $product['name'] }}</h2>
-                            <p>{{ $product['main_benefit'] }}</p>
-                            <ul>
-                                @foreach (array_slice($product['preview_highlights'], 0, 2) as $useCase)
-                                    <li>{{ $useCase }}</li>
-                                @endforeach
-                            </ul>
-                            <img src="{{ $product['image'] }}" alt="{{ $product['image_alt'] }}" width="680" height="440" loading="lazy" decoding="async">
-                        </article>
-                    @endforeach
                 </div>
             </div>
 
@@ -54,11 +32,11 @@
                 <x-forms.preview-field id="demo_interested_product" field="interested_product" label="Product of interest" type="select" data-consultation-select aria-describedby="demo-product-hint" required>
                     <option value="">Choose a product</option>
                     @foreach ($products as $product)
-                        <option value="{{ $product['slug'] }}" @selected(($selectedProduct['slug'] ?? null) === $product['slug']) data-use-case="{{ $product['preview_highlights'][0] ?? $product['main_benefit'] }}">{{ $product['name'] }}</option>
+                        <option value="{{ $product['slug'] }}" @selected(($selectedProduct['slug'] ?? null) === $product['slug']) data-use-case="{{ implode(' · ', array_slice($product['preview_highlights'], 0, 2)) }}">{{ $product['name'] }}</option>
                     @endforeach
                 </x-forms.preview-field>
                 <p id="demo-product-hint" data-consultation-hint role="status" class="sales-product-hint">
-                    <strong>Walkthrough topic</strong> <span>{{ $selectedProduct['preview_highlights'][0] ?? 'Select a product to see a suggested use case.' }}</span>
+                    <strong>Walkthrough topics</strong> <span>{{ $selectedProduct ? implode(' · ', array_slice($selectedProduct['preview_highlights'], 0, 2)) : 'Select a product to see what you could explore.' }}</span>
                 </p>
                 <x-forms.preview-field id="demo_business_requirements" field="business_requirements" label="What would you like to automate?" type="textarea" placeholder="For example, route booking enquiries to the right team." required />
                 <details class="sales-optional-details">

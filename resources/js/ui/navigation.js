@@ -111,7 +111,7 @@ export function initNavigation() {
 
     // Close mobile drawer when clicking any anchor link inside it
     if (mobileDrawer) {
-        mobileDrawer.querySelectorAll('a[href^="#"]').forEach((link) => {
+        mobileDrawer.querySelectorAll('a[href]').forEach((link) => {
             link.addEventListener('click', () => {
                 setMobileDrawerOpen(false);
             });

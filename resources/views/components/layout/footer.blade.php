@@ -1,93 +1,59 @@
-@props([
-    'navigation' => [],
-    'allProducts' => [],
-    'footer' => [],
-])
+@props(['allProducts' => [], 'footer' => []])
 
-<footer
-    aria-labelledby="footer-heading"
-    class="border-t border-[#303040] bg-[#0C0C15] py-16"
->
-    <h2 id="footer-heading" class="sr-only">FlowIQ Footer</h2>
-
-    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div class="grid grid-cols-1 gap-10 md:grid-cols-12">
-            {{-- Brand & Tagline --}}
-            <div class="md:col-span-5">
-                <a href="{{ route('home') }}" class="inline-flex items-center gap-3">
-                    <span class="flex h-8 w-8 items-center justify-center rounded-lg border border-[#303040] bg-[#181825]">
-                        <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                            <path d="M4 12C4 7.58172 7.58172 4 12 4H19" stroke="#FF6D5A" stroke-width="2.2" stroke-linecap="round"/>
-                            <path d="M20 12C20 16.4183 16.4183 20 12 20H5" stroke="#F8F8FC" stroke-opacity="0.78" stroke-width="2.2" stroke-linecap="round"/>
-                            <circle cx="12" cy="12" r="2.4" fill="#FF6D5A"/>
-                        </svg>
-                    </span>
-                    <span class="font-display text-lg font-bold tracking-tight text-[#F8F8FC]">
-                        Flow<span class="text-[#FF6D5A]">IQ</span>
-                    </span>
-                </a>
-
-                <p class="mt-2 font-display text-xs font-semibold uppercase tracking-widest text-[#FF6D5A]">
-                    Intelligence in Motion
-                </p>
-
-                <p class="mt-3 max-w-sm text-sm leading-relaxed text-[#A5A5B8]">
-                    Intelligent automation solutions in development to simplify customer communication and everyday business operations.
-                </p>
+<footer class="marketing-footer marketing-charcoal" aria-label="FlowIQ footer">
+    <div class="marketing-wrap">
+        <div class="marketing-footer-links">
+            <div>
+                <x-layout.brand />
+                <p>Intelligence in Motion</p>
             </div>
-
-            {{-- Five Public Products --}}
-            <div class="md:col-span-3">
-                <h3 class="font-display text-xs font-semibold uppercase tracking-wider text-[#F8F8FC]">
-                    Products
-                </h3>
-                <ul class="mt-3.5 space-y-2.5 text-sm text-[#A5A5B8]">
+            <div>
+                <h2>Products</h2>
+                <ul>
                     @foreach ($allProducts as $product)
-                        <li>
-                            <a href="{{ route('products.show', $product['slug']) }}" class="transition-colors hover:text-[#F8F8FC]">
-                                {{ $product['name'] }}
-                            </a>
-                        </li>
+                        <li><a href="{{ route('products.show', $product['slug']) }}">{{ $product['name'] }}</a></li>
                     @endforeach
                 </ul>
             </div>
-
-            {{-- Company --}}
-            <div class="md:col-span-2">
-                <h3 class="font-display text-xs font-semibold uppercase tracking-wider text-[#F8F8FC]">
-                    Company
-                </h3>
-                <ul class="mt-3.5 space-y-2.5 text-sm text-[#A5A5B8]">
-                    <li><a href="{{ route('about.index') }}" class="transition-colors hover:text-[#F8F8FC]">About</a></li>
-                    <li><a href="{{ route('contact.index') }}" class="transition-colors hover:text-[#F8F8FC]">Contact</a></li>
-                    <li><a href="{{ route('demo.show') }}" class="font-medium text-[#FF6D5A] transition-colors hover:text-[#FF897A]">Book a Demo</a></li>
+            <div>
+                <h2>Company</h2>
+                <ul>
+                    <li><a href="{{ route('home') }}#solutions">Solutions</a></li>
+                    <li><a href="{{ route('about.index') }}">About</a></li>
+                    <li><a href="{{ route('contact.index') }}">Contact</a></li>
+                    <li><a href="{{ route('demo.show') }}">Book a Demo</a></li>
                 </ul>
             </div>
-
-            {{-- Draft Legal Links --}}
-            <div class="md:col-span-2">
-                <h3 class="font-display text-xs font-semibold uppercase tracking-wider text-[#F8F8FC]">
-                    Legal
-                </h3>
-                <ul class="mt-3.5 space-y-2.5 text-sm text-[#A5A5B8]">
-                    @foreach (($footer['legal_links'] ?? []) as $legal)
-                        <li>
-                            <a href="{{ $legal['href'] }}" class="transition-colors hover:text-[#F8F8FC]">
-                                {{ $legal['label'] }}
-                            </a>
-                        </li>
+            <div>
+                <h2>Legal</h2>
+                <ul>
+                    @foreach (($footer['legal_links'] ?? app(\App\Services\Content\LandingPageContentService::class)->getFooterData()['legal_links']) as $legal)
+                        <li><a href="{{ $legal['href'] }}">{{ $legal['label'] }}</a></li>
                     @endforeach
+                    <li><a href="/fonts/OFL-LICENSES.txt">Font licenses</a></li>
                 </ul>
             </div>
         </div>
 
-        <div class="mt-12 flex flex-col items-start justify-between gap-3 border-t border-[#303040] pt-6 text-xs text-[#A5A5B8] sm:flex-row sm:items-center">
-            <p>
-                &copy; {{ date('Y') }} FlowIQ. All rights reserved. <a href="/fonts/OFL-LICENSES.txt" class="underline-offset-2 hover:text-[#F8F8FC] hover:underline">Font Licenses</a>.
-            </p>
-            <p>
-                Product previews represent conceptual interfaces currently in development.
-            </p>
+        <div class="marketing-footer-art" data-viewport-motion aria-hidden="true">
+            <svg viewBox="0 0 1120 240" fill="none" preserveAspectRatio="xMidYMid slice">
+                <defs>
+                    <pattern id="footer-dots" width="12" height="12" patternUnits="userSpaceOnUse">
+                        <circle cx="3" cy="3" r="1.6" fill="#515151"/>
+                    </pattern>
+                    <pattern id="footer-type" width="8" height="8" patternUnits="userSpaceOnUse">
+                        <rect x="1" y="1" width="5" height="5" rx="1" fill="#ffb5c5"/>
+                    </pattern>
+                </defs>
+                <rect width="1120" height="240" fill="url(#footer-dots)"/>
+                <path class="footer-circuit" d="M0 60h180l60 60h640l60-60h180M0 190h240l42-42h556l42 42h240M93 0v34l77 77m857 129v-34l-77-77"/>
+                <text x="560" y="190" text-anchor="middle" fill="#161616" stroke="#161616" stroke-width="16" font-size="194" font-weight="700" letter-spacing="-15">FlowIQ</text>
+                <text x="560" y="190" text-anchor="middle" fill="url(#footer-type)" font-size="194" font-weight="700" letter-spacing="-15">FlowIQ</text>
+            </svg>
+        </div>
+        <div class="marketing-footer-note">
+            <span>&copy; {{ date('Y') }} FlowIQ</span>
+            <span>Product previews use fictional data.</span>
         </div>
     </div>
 </footer>

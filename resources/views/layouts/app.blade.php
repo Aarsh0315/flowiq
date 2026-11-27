@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="{{ str_replace('_', '-', app()->getLocale()) }}" data-theme="dark" class="dark">
+<html lang="{{ str_replace('_', '-', app()->getLocale()) }}" data-theme="light">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -64,13 +64,21 @@
             '@graph' => $graph,
         ];
 
-        $publicNavProducts = $products ?? app(\App\Services\Content\ProductContentService::class)->getAllProducts();
+        $publicNavProducts = app(\App\Services\Content\ProductContentService::class)->getAllProducts();
     @endphp
     <script type="application/ld+json">{!! json_encode($jsonLd, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) !!}</script>
 
+    <script>
+        try {
+            if (localStorage.getItem('flowiq-theme') === 'dark') {
+                document.documentElement.dataset.theme = 'dark';
+                document.documentElement.classList.add('dark');
+            }
+        } catch {}
+    </script>
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
-<body id="hero-top" class="antialiased selection:bg-[#FF6D5A]/25 selection:text-[#F8F8FC]">
+<body id="hero-top" class="antialiased {{ request()->routeIs('home') ? 'marketing-page' : 'marketing-page inner-page' }}">
     {{-- Keyboard Accessibility Skip Link --}}
     <a
         href="#main-content"
@@ -79,9 +87,8 @@
         Skip to main content
     </a>
 
-    {{-- Clean Sticky Dark Navigation Bar --}}
+    {{-- Floating navigation --}}
     <x-layout.navbar
-        :navigation="$navigation ?? []"
         :all-products="$publicNavProducts"
     />
 
@@ -90,9 +97,8 @@
         @yield('content')
     </main>
 
-    {{-- Concise Dark Footer --}}
+    {{-- Site footer --}}
     <x-layout.footer
-        :navigation="$navigation ?? []"
         :all-products="$publicNavProducts"
         :footer="$footer ?? []"
     />

@@ -328,7 +328,7 @@ class CompanyContentService
                     ],
                     [
                         'heading' => '2. Strictly Necessary Technical Storage',
-                        'body' => 'The website uses essential first-party security session cookies solely for request integrity.',
+                        'body' => 'The website uses essential first-party security session cookies for request integrity. The selected light or dark theme is saved in local storage in this browser.',
                     ],
                     [
                         'heading' => '3. Future Consent Controls',

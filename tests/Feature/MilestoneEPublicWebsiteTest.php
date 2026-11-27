@@ -80,7 +80,7 @@ class MilestoneEPublicWebsiteTest extends TestCase
         $sitemap->assertSee('/products/instagram-automation', false);
     }
 
-    public function test_every_public_page_renders_200_with_valid_links_dark_theme_and_zero_tech_stack_leakage(): void
+    public function test_every_public_page_renders_200_with_valid_links_theme_switch_and_zero_tech_stack_leakage(): void
     {
         $companyService = app(CompanyContentService::class);
         $urls = $companyService->getSitemapUrls();
@@ -96,8 +96,8 @@ class MilestoneEPublicWebsiteTest extends TestCase
             $checkedPaths[$path] = true;
 
             $html = $resp->getContent();
-            $this->assertStringContainsString('data-theme="dark"', $html);
-            $this->assertStringNotContainsString('data-theme-toggle', $html);
+            $this->assertStringContainsString('data-theme="light"', $html);
+            $this->assertStringContainsString('data-theme-toggle', $html);
 
             // Check visible text for internal website tech stack
             $visibleText = strip_tags((string) preg_replace('/<(script|style)\b[^>]*>.*?<\/\1>/is', ' ', $html));

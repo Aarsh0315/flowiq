@@ -1,26 +1,36 @@
-const DARK_THEME = 'dark';
+const preferenceKey = 'flowiq-theme';
 
-/**
- * FlowIQ uses a refined Dark-Only design system (#10101C / #FF6D5A).
- * Reusable theme helpers remain available internally for Three.js scene modules.
- */
 export function getActiveTheme() {
-    return DARK_THEME;
+    return document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light';
 }
 
-export function applyTheme() {
+export function applyTheme(theme) {
     const root = document.documentElement;
-    root.setAttribute('data-theme', DARK_THEME);
-    root.classList.add('dark');
-    root.classList.remove('light');
+    const dark = theme === 'dark';
+    const changed = root.dataset.theme !== theme;
+    root.dataset.theme = theme;
+    root.classList.toggle('dark', dark);
 
-    try {
-        localStorage.removeItem('flowiq-theme');
-    } catch {
-        // Ignore storage restrictions
+    document.querySelectorAll('[data-theme-toggle]').forEach((button) => {
+        button.setAttribute('aria-pressed', String(dark));
+    });
+
+    if (changed) {
+        window.dispatchEvent(new CustomEvent('flowiq:theme-changed', { detail: { theme } }));
     }
 }
 
 export function initThemeToggle() {
-    applyTheme();
+    applyTheme(getActiveTheme());
+    document.querySelectorAll('[data-theme-toggle]').forEach((button) => {
+        button.addEventListener('click', () => {
+            const theme = getActiveTheme() === 'dark' ? 'light' : 'dark';
+            applyTheme(theme);
+            try {
+                localStorage.setItem(preferenceKey, theme);
+            } catch {
+                // The current page can still switch themes with storage disabled.
+            }
+        });
+    });
 }

@@ -6,17 +6,16 @@ use Tests\TestCase;
 
 class LandingPageMilestoneOneTest extends TestCase
 {
-    public function test_homepage_renders_phase_e1_hero_and_concise_brand_messaging(): void
+    public function test_homepage_renders_phase_e1_1_workflow_hero_and_brand_messaging(): void
     {
         $response = $this->get('/');
 
         $response->assertStatus(200);
-        $response->assertSee('INTELLIGENCE IN MOTION', false);
-        $response->assertSee('Automate what', false);
-        $response->assertSee('matters.', false);
-        $response->assertSee('Smarter conversations. Simpler business. Connected possibilities.', false);
+        $response->assertSee('Intelligence in motion', false);
+        $response->assertSee('Connect everything.', false);
+        $response->assertSee('Automate what matters.', false);
         $response->assertSee(
-            'Discover intelligent automation solutions designed to simplify customer communication and everyday business operations.',
+            'Intelligent automation designed to simplify customer communication and connect everyday business operations.',
             false
         );
         $response->assertSee('Explore Products', false);
@@ -86,16 +85,19 @@ class LandingPageMilestoneOneTest extends TestCase
         }
     }
 
-    public function test_dark_only_theme_and_webgl_fallback_are_enforced_without_public_theme_switcher(): void
+    public function test_homepage_defaults_to_light_and_renders_all_workflows_without_webgl(): void
     {
         $response = $this->get('/');
 
         $response->assertStatus(200);
         $response->assertSee('application/ld+json', false);
-        $response->assertSee('data-theme="dark"', false);
-        $response->assertDontSee('data-theme="light"', false);
-        $response->assertDontSee('data-theme-toggle', false);
-        $response->assertSee('data-hero-canvas', false);
-        $response->assertSee('data-hero-fallback', false);
+        $response->assertSee('data-theme="light"', false);
+        $response->assertSee('data-theme-toggle', false);
+        $response->assertSee('Workflow scenarios', false);
+        $response->assertSee('Potential integrations', false);
+        $response->assertDontSee('data-hero-canvas', false);
+
+        $this->assertSame(5, substr_count($response->getContent(), 'data-workflow-play'));
+        $this->assertSame(12, substr_count($response->getContent(), 'data-ecosystem-app'));
     }
 }

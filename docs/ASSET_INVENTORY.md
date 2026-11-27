@@ -109,3 +109,9 @@ Every product illustration carries an embedded **"Concept Preview"** or **"Produ
 - **Typography**: Self-hosted `Space Grotesk` and `Inter` variable `.woff2` fonts via official `@fontsource-variable` packages, licensed under **SIL Open Font License 1.1** (`/public/fonts/OFL-LICENSES.txt`).
 - **Iconography**: Official `lucide` ESM vector icons, licensed under the **ISC License**.
 - **3D Engine & Motion**: `three` (`MIT License`) and `gsap` (`GSAP Standard "No Charge" Web License`).
+
+## Phase E1.1 homepage
+
+- The workflow diagrams, handover example, and footer dot artwork are original FlowIQ interface illustrations using fictional examples. The product showcase reuses the five original FlowIQ mockups listed above.
+- The 12 ecosystem marks are local SVGs from [Simple Icons 13.21.0](https://www.npmjs.com/package/simple-icons/v/13.21.0), tinted for this design. The collection is distributed under [CC0 1.0](/public/images/ecosystem/LICENSE.md). Product names and marks belong to their respective owners and identify potential connections.
+- Inter remains self-hosted under SIL OFL 1.1. The supporting monospace labels use a native system font stack and require no extra font download.

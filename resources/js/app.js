@@ -1,3 +1,4 @@
+import { initHomepageExperience } from './ui/homepageExperience';
 import { initThemeToggle } from './ui/themeToggle';
 import { initIcons } from './ui/icons';
 import { initNavigation } from './ui/navigation';
@@ -5,16 +6,18 @@ import { initAutomationLab } from './ui/automationLab';
 import { initSectionInteractions } from './ui/sectionInteractions';
 import { initProductDemo } from './ui/productDemo';
 import { evaluateVisualCapabilities } from './three/webglDetector';
-import { initHeroAnimations } from './animations/heroAnimations';
-import { initScrollAnimations } from './animations/scrollAnimations';
 
 document.addEventListener('DOMContentLoaded', async () => {
-    // 1. Initialize persistent theme controller and Lucide icons
+    // Initialize the shared theme and homepage controls.
     initThemeToggle();
     initIcons();
+    initHomepageExperience();
 
-    // 2. Evaluate WebGL & Reduced Motion capabilities
-    const { webglSupported, prefersReducedMotion, reason } = evaluateVisualCapabilities();
+    // Probe WebGL only on pages with a 3D canvas.
+    const hasWebGLVisual = document.querySelector('[data-hero-stage], [data-product-hero-stage]');
+    const { webglSupported, prefersReducedMotion, reason } = hasWebGLVisual
+        ? evaluateVisualCapabilities()
+        : { prefersReducedMotion: window.matchMedia('(prefers-reduced-motion: reduce)').matches };
 
     // 3. Initialize responsive navigation, dropdowns, mobile drawer, section interactions & product demo
     initNavigation();
@@ -23,8 +26,12 @@ document.addEventListener('DOMContentLoaded', async () => {
     initProductDemo(prefersReducedMotion);
 
     // 4. Run GSAP entrance & scroll-triggered animations (skipped if prefersReducedMotion is true)
-    initHeroAnimations(prefersReducedMotion);
-    initScrollAnimations(prefersReducedMotion);
+    if (!prefersReducedMotion && document.querySelector('[data-gsap-hero], [data-gsap-nav]')) {
+        import('./animations/heroAnimations').then(({ initHeroAnimations }) => initHeroAnimations());
+    }
+    if (!prefersReducedMotion && document.querySelector('[data-gsap-reveal], [data-process-progress-bar]')) {
+        import('./animations/scrollAnimations').then(({ initScrollAnimations }) => initScrollAnimations());
+    }
 
     // 5. Initialize Homepage Three.js Hero scene (when present)
     const heroStage = document.querySelector('[data-hero-stage]');

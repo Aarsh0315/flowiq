@@ -49,9 +49,11 @@ class ProductController extends Controller
 
         abort_if($product === null, 404);
 
-        return view('pages.products.show', [
+        $view = $slug === 'whatsapp-automation' ? 'pages.products.whatsapp' : 'pages.products.show';
+
+        return view($view, [
             'seo' => $product['seo'],
-            'faqs' => $product['faqs'] ?? [],
+            'faqs' => $slug === 'whatsapp-automation' ? [] : ($product['faqs'] ?? []),
             'product' => $product,
             'navigation' => $this->landingService->getNavigation(),
             'featuredProducts' => $this->productService->getFeaturedProducts(),

@@ -12,6 +12,8 @@ export function initProductDemo(prefersReducedMotion = false) {
     const root = document.querySelector('[data-product-demo-root]');
     if (!root) return;
 
+    const compact = root.hasAttribute('data-product-demo-compact');
+    const delays = compact ? [560, 1120, 1680, 2240] : [240, 500, 760, 1020];
     const configEl = root.querySelector('[data-product-demo-config]');
     if (!configEl) return;
 
@@ -134,6 +136,11 @@ export function initProductDemo(prefersReducedMotion = false) {
             }
 
             node.setAttribute('data-state', state);
+            if (compact) {
+                if (state === 'active') node.setAttribute('aria-current', 'step');
+                else node.removeAttribute('aria-current');
+                return;
+            }
 
             if (state === 'completed') {
                 node.className =
@@ -270,11 +277,16 @@ export function initProductDemo(prefersReducedMotion = false) {
             simStateEl.textContent = 'Ready';
         }
         if (startLabel) {
-            startLabel.textContent = 'Start Demo';
+            startLabel.textContent = compact ? 'Start preview' : 'Start Demo';
+        }
+        if (compact) {
+            startBtn.disabled = false;
+            startBtn.removeAttribute('aria-disabled');
         }
     };
 
     const runActiveScenario = () => {
+        if (compact && startBtn.getAttribute('aria-disabled') === 'true') return;
         const token = ++runToken;
         clearPendingTimers();
 
@@ -294,7 +306,7 @@ export function initProductDemo(prefersReducedMotion = false) {
                 showHint: false,
             });
             if (simStateEl) simStateEl.textContent = 'Completed';
-            if (startLabel) startLabel.textContent = 'Replay Demo';
+            if (startLabel) startLabel.textContent = compact ? 'Replay' : 'Replay Demo';
             return;
         }
 
@@ -309,10 +321,11 @@ export function initProductDemo(prefersReducedMotion = false) {
             showHint: false,
         });
         if (simStateEl) simStateEl.textContent = 'Simulating...';
-        if (startLabel) startLabel.textContent = 'Replay Demo';
+        if (startLabel) startLabel.textContent = compact ? 'Playing preview' : 'Replay Demo';
+        if (compact) startBtn.setAttribute('aria-disabled', 'true');
 
         // Step 2: Intelligent Processing / Validation
-        scheduleStep(token, 240, () => {
+        scheduleStep(token, delays[0], () => {
             applyWorkflowSteps(2, 'running');
             setChatVisibility({
                 showProcessing: true,
@@ -323,13 +336,13 @@ export function initProductDemo(prefersReducedMotion = false) {
         });
 
         // Step 3: Branching Decision / Action
-        scheduleStep(token, 500, () => {
+        scheduleStep(token, delays[1], () => {
             highlightBranch(scenario.key, true);
             applyWorkflowSteps(3, 'running');
         });
 
         // Step 4: Output / Draft / Reply Prepared
-        scheduleStep(token, 760, () => {
+        scheduleStep(token, delays[2], () => {
             applyWorkflowSteps(4, 'running');
             setChatVisibility({
                 showProcessing: true,
@@ -340,7 +353,7 @@ export function initProductDemo(prefersReducedMotion = false) {
         });
 
         // Step 5: System Sync & Completion
-        scheduleStep(token, 1020, () => {
+        scheduleStep(token, delays[3], () => {
             setWaveformActive(false);
             applyWorkflowSteps(totalSteps, 'completed');
             setChatVisibility({
@@ -350,6 +363,10 @@ export function initProductDemo(prefersReducedMotion = false) {
                 showHint: false,
             });
             if (simStateEl) simStateEl.textContent = 'Completed';
+            if (compact) {
+                startBtn.removeAttribute('aria-disabled');
+                if (startLabel) startLabel.textContent = 'Replay';
+            }
         });
     };
 
@@ -391,5 +408,9 @@ export function initProductDemo(prefersReducedMotion = false) {
         resetBtn.addEventListener('click', () => {
             resetToReady();
         });
+    }
+    if (compact) {
+        resetToReady();
+        resetBtn.disabled = false;
     }
 }

@@ -14,7 +14,10 @@ class MilestoneCProductShowcaseTest extends TestCase
         $wa->assertSee('Turn conversations into opportunities.', false);
         $wa->assertSee('Intelligent WhatsApp automation designed to simplify customer communication and everyday business enquiries.', false);
         $wa->assertSee('In Development', false);
-        $wa->assertSee('/images/products/dark/whatsapp-automation.svg', false);
+        $wa->assertSee('/images/ecosystem/whatsapp.svg', false);
+        $wa->assertSee('Fictional simulation', false);
+        $wa->assertSee('data-product-demo-compact', false);
+        $wa->assertDontSee('data-demo-scenario', false);
         $wa->assertSee('Book a Demo', false);
         $wa->assertDontSee('CRM Automation', false);
         $wa->assertDontSee('Laravel', false);

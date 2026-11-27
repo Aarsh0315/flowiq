@@ -380,8 +380,7 @@ html[data-theme],
 .home-use-case-strip-track { display: flex; width: max-content; }
 .home-use-case-strip-window:not(.is-ready) .home-use-case-strip-list[aria-hidden="true"] { display: none; }
 .home-use-case-strip-window.is-ready .home-use-case-strip-track { animation: use-case-slide 42s linear infinite; }
-.home-use-case-strip-window:is(:hover, :focus-visible, .is-offscreen) .home-use-case-strip-track,
-.home-use-case-strip-window.is-paused .home-use-case-strip-track { animation-play-state: paused; }
+.home-use-case-strip-window.is-offscreen .home-use-case-strip-track { animation-play-state: paused; }
 .home-use-case-strip-list { display: flex; gap: clamp(16px, 2vw, 28px); padding-right: clamp(16px, 2vw, 28px); }
 .home-use-case-strip-card {
     display: flex;
@@ -421,7 +420,7 @@ html[data-theme],
 .home-use-case-strip-card:has(.example-flow) .home-use-case-card-copy h3 { font-size: 1.02rem; }
 @keyframes use-case-slide { to { transform: translateX(-25%); } }
 @media (prefers-reduced-motion: reduce) {
-    .home-use-case-strip-heading [data-use-case-motion], .home-use-case-strip-list[aria-hidden="true"] { display: none; }
+    .home-use-case-strip-list[aria-hidden="true"] { display: none; }
     .home-use-case-strip-window.is-ready { overflow-x: auto; }
     .home-use-case-strip-list { padding-left: 12px; }
 }

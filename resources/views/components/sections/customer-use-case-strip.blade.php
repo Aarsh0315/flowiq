@@ -13,8 +13,6 @@
 <section class="home-use-case-strip" aria-labelledby="home-use-case-strip-heading">
     <div class="marketing-wrap home-use-case-strip-heading">
         <h2 id="home-use-case-strip-heading">Automation in everyday work.</h2>
-        <button type="button" class="marketing-button marketing-button--small marketing-button--outline"
-            data-use-case-motion hidden>Pause animation</button>
     </div>
     <div class="home-use-case-strip-window" data-use-case-strip tabindex="0" role="region" aria-label="Illustrative product use cases">
         <div class="home-use-case-strip-track">

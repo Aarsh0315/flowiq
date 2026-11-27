@@ -57,13 +57,7 @@ export function initHomepageExperience() {
 
     const strip = document.querySelector('[data-use-case-strip]');
     if (strip) {
-        const button = document.querySelector('[data-use-case-motion]');
-        button.hidden = false;
         strip.classList.add('is-ready');
-        button.addEventListener('click', () => {
-            const paused = strip.classList.toggle('is-paused');
-            button.textContent = paused ? 'Resume animation' : 'Pause animation';
-        });
         if ('IntersectionObserver' in window) {
             const observer = new IntersectionObserver(([entry]) => {
                 strip.classList.toggle('is-offscreen', !entry.isIntersecting);

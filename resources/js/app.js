@@ -1,3 +1,4 @@
+import { initInstagramDemo } from './ui/instagramDemo';
 import { initHomepageExperience } from './ui/homepageExperience';
 import { initThemeToggle } from './ui/themeToggle';
 import { initIcons } from './ui/icons';
@@ -12,6 +13,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     initThemeToggle();
     initIcons();
     initHomepageExperience();
+    initInstagramDemo();
 
     // Probe WebGL only on pages with a 3D canvas.
     const hasWebGLVisual = document.querySelector('[data-hero-stage], [data-product-hero-stage]');

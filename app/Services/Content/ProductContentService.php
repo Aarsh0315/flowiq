@@ -346,7 +346,7 @@ class ProductContentService
         if ($slug === 'whatsapp-automation') {
             $detail = $this->buildWhatsAppAutomationDetail($baseProduct, $publicProducts, $appUrl);
         } elseif ($slug === 'instagram-automation') {
-            $detail = InstagramAutomationData::getProductDetail($baseProduct, $publicProducts, $appUrl);
+            $detail = InstagramAutomationData::getProductDetail($baseProduct, $appUrl);
         } elseif ($d1 = BatchD1CommunicationData::getProductDetail($slug, $baseProduct, $publicProducts, $appUrl)) {
             $detail = $d1;
         } elseif ($d2 = BatchD2OperationsData::getProductDetail($slug, $baseProduct, $publicProducts, $appUrl)) {

@@ -25,10 +25,13 @@ class MilestoneCProductShowcaseTest extends TestCase
         $ig = $this->get('/products/instagram-automation');
         $ig->assertStatus(200);
         $ig->assertSee('Turn engagement into opportunities.', false);
-        $ig->assertSee('Intelligent Instagram automation designed to help businesses and creators manage conversations and capture customer interest.', false);
+        $ig->assertSee('Intelligent Instagram automation designed to simplify customer interactions, capture enquiries and support meaningful conversations.', false);
         $ig->assertSee('Concept Preview', false);
-        $ig->assertSee('/images/products/dark/instagram-automation.svg', false);
-        $ig->assertSee('Comment-to-DM Automation', false);
+        $ig->assertSee('/images/ecosystem/instagram.svg', false);
+        $ig->assertSee('Comment-to-DM automation', false);
+        $ig->assertSee('Fictional simulation', false);
+        $ig->assertSee('Potential integrations', false);
+        $ig->assertSee('data-ig-pause', false);
     }
 
     public function test_invalid_and_hidden_product_slugs_return_404(): void

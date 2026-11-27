@@ -5,6 +5,7 @@
 @import './marketing.css';
 @import './sales.css';
 @import './whatsapp.css';
+@import './instagram.css';
 
 @source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
 @source '../../storage/framework/views/*.php';

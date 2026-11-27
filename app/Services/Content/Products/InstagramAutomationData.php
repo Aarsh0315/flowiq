@@ -4,135 +4,61 @@ namespace App\Services\Content\Products;
 
 class InstagramAutomationData
 {
-    public static function getProductDetail(array $base, array $publicProducts, string $appUrl): array
+    public static function getProductDetail(array $base, string $appUrl): array
     {
-        $related = array_values(array_filter(
-            $publicProducts,
-            fn (array $p): bool => in_array($p['slug'], ['whatsapp-automation', 'ai-chatbots-and-assistants', 'email-automation'], true)
-        ));
+        $description = 'Intelligent Instagram automation designed to simplify customer interactions, capture enquiries and support meaningful conversations.';
 
         return array_merge($base, [
-            'scene_variant' => 'whatsapp',
-            'demo_ui' => 'chatbot',
             'seo' => [
                 'title' => 'Instagram Automation — Turn Engagement into Opportunities | FlowIQ',
-                'description' => 'Intelligent Instagram automation designed to help businesses and creators manage conversations and capture customer interest.',
+                'description' => $description,
                 'canonical' => $appUrl . '/products/instagram-automation',
                 'og_type' => 'website',
                 'site_name' => 'FlowIQ',
             ],
             'hero' => [
-                'eyebrow' => 'Instagram Automation · Concept Preview',
                 'headline' => 'Turn engagement into opportunities.',
-                'description' => 'Intelligent Instagram automation designed to help businesses and creators manage conversations and capture customer interest.',
-                'primary_cta_label' => 'Book a Demo',
-                'primary_cta_url' => route('demo.show', ['product' => 'instagram-automation']),
-                'secondary_cta_label' => 'See How It Works',
-                'secondary_cta_url' => '#interactive-demo',
-                'mockup_image' => '/images/products/dark/instagram-automation.svg',
-                'mockup_alt' => 'Concept preview of FlowIQ Instagram Automation showing a customer post comment triggering a policy-compliant direct message reply and lead capture.',
-                'highlights' => [
-                    ['title' => 'Comment-to-DM', 'subtitle' => 'Respond to post interest promptly'],
-                    ['title' => 'Lead Collection', 'subtitle' => 'Capture enquiries in direct chat'],
-                    ['title' => 'Policy Compliant', 'subtitle' => 'Designed for official Meta APIs'],
-                ],
+                'description' => $description,
             ],
-            'problem_solution' => [
-                'section_label' => 'Why Instagram Automation',
-                'headline' => 'Respond while audience interest is at its peak.',
-                'summary' => 'Comments on reels and product posts arrive around the clock, and manual DM replies often reach interested followers hours too late.',
-                'problem_badge' => 'Manual DM Bottlenecks',
-                'problem_title' => 'When post comments and DMs are handled manually',
-                'solution_title' => 'Timely, policy-compliant conversation workflows',
-                'problems' => [
-                    'High-intent comments on product posts go unanswered during busy hours.',
-                    'Followers lose interest waiting for links, catalogues, or booking details.',
-                    'Important buyer enquiries get buried beneath casual reactions in the inbox.',
-                ],
-                'solutions' => [
-                    'Send helpful private replies when followers comment with relevant keywords.',
-                    'Answer common product and availability questions naturally inside DMs.',
-                    'Capture contact details and route serious enquiries cleanly to your team.',
-                ],
-            ],
-            'spotlights_heading' => 'Designed for authentic social commerce and brand engagement.',
-            'spotlights_subheading' => 'Conceptual interface preview illustrating policy-compliant comment-to-DM and lead collection flows.',
-            'editorial_spotlights' => [
-                [
-                    'badge' => 'Comment-to-DM & Lead Capture',
-                    'title' => 'Guide interested followers from a post comment into a helpful conversation.',
-                    'description' => 'When a customer comments on a post asking for details, send a clear, relevant direct message that shares information and captures their enquiry.',
-                    'points' => [
-                        'Keyword and intent-aware comment triggers via official messaging APIs',
-                        'Structured enquiry collection without leaving the conversation',
-                        'Clean handover to your team whenever personal assistance is needed',
-                    ],
-                    'primary_image' => '/images/products/dark/instagram-automation.svg',
-                    'primary_alt' => 'Dark-theme interface preview of Instagram comment-to-DM automation and lead capture.',
-                    'secondary_image' => null,
-                    'secondary_alt' => null,
-                ],
-            ],
-            'features_heading' => 'Key capabilities in development.',
             'features' => [
-                ['title' => 'Comment-to-DM Automation', 'description' => 'Follow up on relevant post and reel comments with helpful private replies.', 'icon' => 'message-circle'],
-                ['title' => 'Customer Enquiry Responses', 'description' => 'Answer everyday product, pricing-request, and availability questions promptly.', 'icon' => 'sparkles'],
-                ['title' => 'Lead Collection', 'description' => 'Gather customer contact preferences and requirements naturally inside DMs.', 'icon' => 'users'],
-                ['title' => 'Conversation Management', 'description' => 'Keep routine replies automated while escalating nuanced chats to your team.', 'icon' => 'user-check'],
+                ['message-circle', 'Comment-to-DM automation', 'Prepare relevant private replies for eligible comments that ask about a product or service.'],
+                ['sparkles', 'Intelligent direct message assistance', 'Help respond to common questions about availability, pricing or product details.'],
+                ['clipboard-check', 'Lead capture and qualification', 'Gather the enquiry details your team needs to prioritize and follow up.'],
+                ['user-check', 'Customer engagement and human handover', 'Give a teammate the context to take over when a conversation needs personal attention.'],
             ],
-            'demo_meta' => [
-                'heading' => 'Preview how a post comment becomes a captured enquiry.',
-                'description' => 'Click Start Demo to watch a simulated follower comment trigger a private message and structured lead capture.',
-                'console_title' => 'FlowIQ Social DM Preview · Fictional Simulation',
-                'console_footer' => 'Conceptual Simulation · Official Messaging Policy Scope',
-                'input_label' => 'Fictional Post Comment',
-                'output_label' => 'Simulated Private DM Reply',
+            'steps' => [
+                ['message-circle', 'New comment', 'A shopper asks about a lamp finish.'],
+                ['sparkles', 'Understand interest', 'Identify the product and requested finish.'],
+                ['send', 'Prepare DM', 'Draft a helpful private reply.'],
+                ['clipboard-check', 'Capture enquiry', 'Record the interest for team follow-up.'],
             ],
-            'workflow' => [
-                'subtitle' => 'Simple 4-stage flow from public post engagement to private customer conversation',
-                'steps' => [
-                    ['step' => 1, 'title' => 'Customer Comment', 'subtitle' => 'Follower comments on a product post', 'icon' => 'message-circle'],
-                    ['step' => 2, 'title' => 'Relevant Trigger', 'subtitle' => 'Matches approved keyword or enquiry rule', 'icon' => 'sparkles'],
-                    ['step' => 3, 'title' => 'Private Reply', 'subtitle' => 'Sends helpful direct message response', 'icon' => 'send'],
-                    ['step' => 4, 'title' => 'Lead Capture', 'subtitle' => 'Records customer interest for your team', 'icon' => 'check-circle-2'],
-                ],
-                'branches' => [
-                    ['key' => 'comment_dm', 'label' => 'Comment-to-DM Flow'],
-                ],
-            ],
-            'demo_scenarios' => [
-                [
-                    'key' => 'comment_dm',
-                    'label' => 'Comment-to-DM Preview',
-                    'branch_badge' => 'Flow: Comment Trigger → Private DM',
-                    'customer_name' => '@aria.designstudio (Fictional)',
-                    'customer_org' => 'Product Launch Post Comment',
-                    'meta_pills' => ['Comment Trigger', 'Official API Scope', 'Simulated'],
-                    'incoming_message' => 'Commented on studio lighting post: "Love this setup! Could you share the catalogue and consultation details?"',
-                    'processing_note' => 'Matched enquiry intent on published post · Prepared approved DM welcome card.',
-                    'business_action' => 'Initiated private reply with overview link and optional consultation prompt.',
-                    'automated_response' => '"Thanks for your comment! Here is our studio lighting overview. Reply with your email or preferred city if you would like our team to prepare a custom quote."',
-                    'system_update' => 'Lead Interest Captured · Ready for Team Follow-Up',
-                    'final_outcome' => 'Engaged an interested follower promptly and captured a qualified enquiry.',
-                ],
-            ],
-            'use_cases_heading' => 'Built for brands, retail, hospitality, and service businesses.',
-            'use_cases' => [
-                ['sector' => 'Retail & Consumer Brands', 'icon' => 'shopping-bag', 'description' => 'Share collection links and product answers when followers comment on launches.'],
-                ['sector' => 'Studios, Clinics & Salons', 'icon' => 'calendar', 'description' => 'Turn service reel enquiries into structured consultation requests.'],
-                ['sector' => 'Creators & Educators', 'icon' => 'book-open', 'description' => 'Deliver resource guides and program overviews automatically via DM.'],
+            'scenario' => [
+                'commenter' => 'Avery M.',
+                'comment' => 'Does the Arc lamp come in a matte finish?',
+                'reply' => 'Thanks for asking, Avery! The Arc lamp comes in matte sand and charcoal. Which finish would you like to see?',
+                'outcome' => 'Enquiry captured. Avery’s interest in a matte Arc lamp is ready for the team to follow up.',
             ],
             'integrations' => [
-                ['name' => 'Official Meta Messaging APIs', 'role' => 'Policy-Compliant Comment & DM Events', 'status' => 'Proposed Integration', 'verified' => false],
-                ['name' => 'CRM Platforms', 'role' => 'Lead & Contact Synchronization', 'status' => 'Proposed Integration', 'verified' => false],
-                ['name' => 'Calendar Systems', 'role' => 'Consultation Booking Handoff', 'status' => 'Proposed Integration', 'verified' => false],
-                ['name' => 'Support Inbox', 'role' => 'Human Team Escalation', 'status' => 'Proposed Integration', 'verified' => false],
+                ['asset' => 'instagram', 'name' => 'Instagram', 'role' => 'Eligible comments and private replies.'],
+                ['asset' => 'googlesheets', 'name' => 'Google Sheets', 'role' => 'Shared enquiry tracking.'],
+                ['asset' => 'gmail', 'name' => 'Gmail', 'role' => 'Internal follow-up drafts.'],
+                ['asset' => null, 'name' => 'CRM applications', 'role' => 'Lead records and ownership.'],
+                ['asset' => null, 'name' => 'AI assistants', 'role' => 'Intent recognition and draft replies.'],
+            ],
+            'use_cases' => [
+                ['Content creators', 'Share a resource or programme overview when followers ask for details.'],
+                ['E-commerce brands', 'Answer questions about product variants during a collection launch.'],
+                ['Marketing agencies', 'Group campaign enquiries and hand qualified interest to the client team.'],
+                ['Local businesses', 'Respond when someone asks about a menu, opening hours or availability.'],
+                ['Professional service providers', 'Collect the context needed for a consultation follow-up.'],
             ],
             'faqs' => [
-                ['id' => 'ig-faq-policy', 'question' => 'Does Instagram Automation follow official platform messaging rules?', 'answer' => 'Yes. FlowIQ designs Instagram Automation strictly around capabilities permitted by official Meta Messaging APIs and platform policies—never unauthorized scraping or unsolicited spam.'],
-                ['id' => 'ig-faq-status', 'question' => 'What is the current development status of Instagram Automation?', 'answer' => 'Instagram Automation is currently in Concept Preview. Request a demo to explore how conversational social workflows can fit your business.'],
+                ['question' => 'What is Instagram Automation?', 'answer' => 'It is a FlowIQ product concept for responding to Instagram enquiries and organizing next steps for your team.'],
+                ['question' => 'How could comment-to-DM automation work?', 'answer' => 'An eligible comment could trigger a relevant private reply if the account, permissions and interaction meet Instagram’s messaging rules.'],
+                ['question' => 'Can businesses manage customer enquiries?', 'answer' => 'The concept is designed to organize enquiry details and keep the context available for follow-up.'],
+                ['question' => 'Can a human take over?', 'answer' => 'Human handover is an intended capability. The team would receive context to continue the conversation.'],
+                ['question' => 'Is the product currently available?', 'answer' => 'Instagram Automation is a concept preview. The example on this page uses fictional data, and live integrations and booking are still pending.'],
             ],
-            'related_products' => $related,
         ]);
     }
 }

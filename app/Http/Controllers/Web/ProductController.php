@@ -49,7 +49,11 @@ class ProductController extends Controller
 
         abort_if($product === null, 404);
 
-        $view = $slug === 'whatsapp-automation' ? 'pages.products.whatsapp' : 'pages.products.show';
+        $view = match ($slug) {
+            'whatsapp-automation' => 'pages.products.whatsapp',
+            'instagram-automation' => 'pages.products.instagram',
+            default => 'pages.products.show',
+        };
 
         return view($view, [
             'seo' => $product['seo'],

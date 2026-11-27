@@ -39,11 +39,11 @@ class InstagramAutomationData
                 'outcome' => 'Enquiry captured. Avery’s interest in a matte Arc lamp is ready for the team to follow up.',
             ],
             'integrations' => [
-                ['asset' => 'instagram', 'name' => 'Instagram', 'role' => 'Eligible comments and private replies.'],
-                ['asset' => 'googlesheets', 'name' => 'Google Sheets', 'role' => 'Shared enquiry tracking.'],
-                ['asset' => 'gmail', 'name' => 'Gmail', 'role' => 'Internal follow-up drafts.'],
-                ['asset' => null, 'name' => 'CRM applications', 'role' => 'Lead records and ownership.'],
-                ['asset' => null, 'name' => 'AI assistants', 'role' => 'Intent recognition and draft replies.'],
+                ['asset' => 'instagram', 'name' => 'Instagram', 'icon' => 'message-circle', 'role' => 'Eligible comments and private replies.'],
+                ['asset' => 'googlesheets', 'name' => 'Google Sheets', 'icon' => 'file-spreadsheet', 'role' => 'Shared enquiry tracking.'],
+                ['asset' => 'gmail', 'name' => 'Gmail', 'icon' => 'mail', 'role' => 'Internal follow-up drafts.'],
+                ['asset' => null, 'name' => 'CRM applications', 'icon' => 'users', 'role' => 'Lead records and ownership.'],
+                ['asset' => null, 'name' => 'AI assistants', 'icon' => 'bot', 'role' => 'Intent recognition and draft replies.'],
             ],
             'use_cases' => [
                 ['Content creators', 'Share a resource or programme overview when followers ask for details.'],

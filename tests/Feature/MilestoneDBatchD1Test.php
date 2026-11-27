@@ -6,6 +6,28 @@ use Tests\TestCase;
 
 class MilestoneDBatchD1Test extends TestCase
 {
+    public function test_all_public_products_share_the_landing_hierarchy(): void
+    {
+        $products = app(\App\Services\Content\ProductContentService::class)->getAllProducts();
+
+        $this->assertCount(5, $products);
+
+        foreach ($products as $product) {
+            $response = $this->get('/products/' . $product['slug']);
+
+            $response->assertOk();
+            $response->assertSeeInOrder([
+                'class="product-breadcrumb"',
+                'class="product-status"',
+                'id="product-heading"',
+                'product-hero-visual',
+                'id="product-capabilities"',
+                'id="interactive-demo"',
+                'id="product-final-heading"',
+            ], false);
+        }
+    }
+
     public function test_public_communication_product_pages_render_without_internal_stack_leakage(): void
     {
         $matrix = [

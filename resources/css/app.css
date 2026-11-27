@@ -4,6 +4,7 @@
 @custom-variant dark (&:where([data-theme='dark'], [data-theme='dark'] *));
 @import './marketing.css';
 @import './sales.css';
+@import './product-landing.css';
 @import './whatsapp.css';
 @import './instagram.css';
 @import './chatbots.css';

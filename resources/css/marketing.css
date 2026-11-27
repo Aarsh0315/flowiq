@@ -415,8 +415,7 @@ html[data-theme],
 .home-use-case-card-copy p { color: var(--muted); font-size: .83rem; line-height: 1.42; }
 .home-use-case-card-copy .home-use-case-product { display: flex; align-items: start; gap: 5px; margin-top: auto; padding-top: 8px; color: var(--muted); font: .66rem/1.5 var(--font-mono); }
 .home-use-case-product .marketing-status-dot { flex: none; width: 6px; height: 6px; margin-top: 3px; }
-.home-use-case-strip-card .example-flow--compact { background-color: var(--soft); margin: 11px 11px 0; border-radius: 9px; }
-.home-use-case-strip-card--workflow-light .example-flow--compact { background: transparent; border-color: transparent; }
+.home-use-case-strip-card .example-flow--compact { background: transparent; border-color: transparent; margin: 11px 11px 0; }
 .home-use-case-strip-card:has(.example-flow) .home-use-case-card-copy h3 { font-size: 1.02rem; }
 @keyframes use-case-slide { to { transform: translateX(-25%); } }
 @media (prefers-reduced-motion: reduce) {

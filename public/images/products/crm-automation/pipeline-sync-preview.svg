@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" fill="none">
+  <rect width="640" height="400" rx="22" fill="#F8FAFC"/>
+  <rect x="24" y="22" width="286" height="26" rx="13" fill="#F0F9FF" stroke="#BAE6FD"/>
+  <text x="40" y="39" font-family="Inter, system-ui, sans-serif" font-size="10.5" font-weight="600" fill="#0369A1">Concept Preview · Multi-Channel Lead Intake</text>
+
+  <rect x="28" y="68" width="250" height="302" rx="20" fill="#FFFFFF" stroke="#E2E8F0"/>
+  <text x="48" y="98" font-family="Space Grotesk, system-ui, sans-serif" font-size="14" font-weight="700" fill="#0F172A">Inbound Lead Channels</text>
+
+  <rect x="48" y="120" width="210" height="58" rx="12" fill="#F8FAFC" stroke="#CBD5E1"/>
+  <text x="64" y="144" font-family="Inter, system-ui, sans-serif" font-size="11.5" font-weight="700" fill="#0F172A">Website Enquiry Forms</text>
+  <text x="64" y="162" font-family="Inter, system-ui, sans-serif" font-size="10.5" fill="#64748B">Normalized &amp; validated</text>
+
+  <rect x="48" y="192" width="210" height="58" rx="12" fill="#F8FAFC" stroke="#CBD5E1"/>
+  <text x="64" y="216" font-family="Inter, system-ui, sans-serif" font-size="11.5" font-weight="700" fill="#0F172A">WhatsApp &amp; Chat Threads</text>
+  <text x="64" y="234" font-family="Inter, system-ui, sans-serif" font-size="10.5" fill="#64748B">Transcript &amp; intent attached</text>
+
+  <rect x="48" y="264" width="210" height="58" rx="12" fill="#F8FAFC" stroke="#CBD5E1"/>
+  <text x="64" y="288" font-family="Inter, system-ui, sans-serif" font-size="11.5" font-weight="700" fill="#0F172A">Email &amp; Event Imports</text>
+  <text x="64" y="306" font-family="Inter, system-ui, sans-serif" font-size="10.5" fill="#64748B">Duplicate check active</text>
+
+  <path d="M282 219H318" stroke="#0284C7" stroke-width="2.5" stroke-dasharray="4 4"/>
+
+  <rect x="322" y="68" width="290" height="302" rx="20" fill="#0F172A"/>
+  <text x="344" y="98" font-family="Space Grotesk, system-ui, sans-serif" font-size="14" font-weight="700" fill="#FFFFFF">Clean Unified CRM Record</text>
+  <text x="344" y="118" font-family="Inter, system-ui, sans-serif" font-size="11" fill="#94A3B8">Fictional Contact: Tanvi Kulkarni</text>
+
+  <rect x="344" y="138" width="246" height="130" rx="14" fill="#1E293B"/>
+  <text x="360" y="162" font-family="Inter, system-ui, sans-serif" font-size="11" fill="#E2E8F0">• Organization: Crestview Infra</text>
+  <text x="360" y="184" font-family="Inter, system-ui, sans-serif" font-size="11" fill="#E2E8F0">• Duplicate Check: Existing Account</text>
+  <text x="360" y="206" font-family="Inter, system-ui, sans-serif" font-size="11" fill="#E2E8F0">• Territory Rule: South Zone</text>
+  <text x="360" y="228" font-family="Inter, system-ui, sans-serif" font-size="11" font-weight="600" fill="#38BDF8">• Stage: Discovery Scheduled</text>
+
+  <rect x="344" y="286" width="246" height="58" rx="12" fill="#10B981" fill-opacity="0.16" stroke="#10B981" stroke-opacity="0.45"/>
+  <text x="467" y="320" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="11.5" font-weight="600" fill="#6EE7B7">✓ Assigned &amp; Logged Automatically</text>
+</svg>

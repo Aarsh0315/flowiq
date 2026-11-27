@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" fill="none">
+  <defs>
+    <linearGradient id="docBg" x1="0" y1="0" x2="640" y2="480" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFBEB"/>
+      <stop offset="55%" stop-color="#F8FAFC"/>
+      <stop offset="100%" stop-color="#EFF6FF"/>
+    </linearGradient>
+    <filter id="docShadow" x="-8%" y="-8%" width="116%" height="120%">
+      <feDropShadow dx="0" dy="12" stdDeviation="16" flood-color="#0F172A" flood-opacity="0.08"/>
+    </filter>
+  </defs>
+
+  <rect width="640" height="480" rx="24" fill="url(#docBg)"/>
+  <rect x="28" y="24" width="312" height="28" rx="14" fill="#FFFFFF" stroke="#E2E8F0"/>
+  <circle cx="44" cy="38" r="4.5" fill="#D97706"/>
+  <text x="56" y="42" font-family="Inter, system-ui, sans-serif" font-size="11" font-weight="600" fill="#334155">Concept Preview · Sample Document Extraction</text>
+
+  <!-- Left Sample Invoice Document -->
+  <g filter="url(#docShadow)">
+    <rect x="40" y="72" width="260" height="364" rx="20" fill="#FFFFFF" stroke="#CBD5E1"/>
+    <text x="62" y="106" font-family="Space Grotesk, system-ui, sans-serif" font-size="14" font-weight="700" fill="#0F172A">SAMPLE INVOICE (FICTIONAL)</text>
+    <text x="62" y="124" font-family="Inter, system-ui, sans-serif" font-size="10.5" fill="#64748B">Vendor: Apex Industrial Components</text>
+
+    <rect x="62" y="142" width="216" height="34" rx="8" fill="#FEF3C7" stroke="#FCD34D"/>
+    <text x="74" y="163" font-family="Inter, system-ui, sans-serif" font-size="11" font-weight="600" fill="#92400E">Invoice No: #INV-4092 · 14 Nov</text>
+
+    <rect x="62" y="190" width="216" height="96" rx="10" fill="#F8FAFC" stroke="#E2E8F0"/>
+    <text x="74" y="212" font-family="Inter, system-ui, sans-serif" font-size="10.5" fill="#334155">1. Valve Assembly x 10     42,000</text>
+    <text x="74" y="234" font-family="Inter, system-ui, sans-serif" font-size="10.5" fill="#334155">2. Pressure Sensor x 4     18,000</text>
+    <line x1="74" y1="250" x2="264" y2="250" stroke="#CBD5E1"/>
+    <text x="74" y="270" font-family="Inter, system-ui, sans-serif" font-size="11" font-weight="700" fill="#0F172A">Subtotal: INR 60,000</text>
+
+    <rect x="62" y="302" width="216" height="44" rx="8" fill="#ECFDF5" stroke="#6EE7B7"/>
+    <text x="74" y="328" font-family="Inter, system-ui, sans-serif" font-size="11" font-weight="700" fill="#065F46">Total (incl. Tax): INR 70,800</text>
+
+    <text x="62" y="380" font-family="Inter, system-ui, sans-serif" font-size="10" fill="#64748B">Highlighted regions mapped to schema</text>
+  </g>
+
+  <path d="M306 254H334" stroke="#D97706" stroke-width="2.5" stroke-dasharray="4 4"/>
+
+  <!-- Right Structured Output Panel -->
+  <g filter="url(#docShadow)">
+    <rect x="340" y="72" width="260" height="364" rx="20" fill="#0F172A"/>
+    <text x="362" y="106" font-family="Space Grotesk, system-ui, sans-serif" font-size="14" font-weight="700" fill="#FFFFFF">Structured Business Data</text>
+    <text x="362" y="124" font-family="Inter, system-ui, sans-serif" font-size="10.5" fill="#94A3B8">Deterministic Schema &amp; Math Check</text>
+
+    <rect x="362" y="144" width="216" height="176" rx="14" fill="#1E293B"/>
+    <text x="376" y="168" font-family="Inter, system-ui, sans-serif" font-size="10.5" fill="#FCD34D">invoice_id: "INV-4092"</text>
+    <text x="376" y="190" font-family="Inter, system-ui, sans-serif" font-size="10.5" fill="#E2E8F0">vendor: "Apex Industrial"</text>
+    <text x="376" y="212" font-family="Inter, system-ui, sans-serif" font-size="10.5" fill="#E2E8F0">line_items: 2 verified</text>
+    <text x="376" y="234" font-family="Inter, system-ui, sans-serif" font-size="10.5" fill="#E2E8F0">subtotal_inr: 60000</text>
+    <text x="376" y="256" font-family="Inter, system-ui, sans-serif" font-size="10.5" fill="#E2E8F0">tax_inr: 10800</text>
+    <text x="376" y="278" font-family="Inter, system-ui, sans-serif" font-size="10.5" font-weight="700" fill="#6EE7B7">total_inr: 70800</text>
+    <text x="376" y="302" font-family="Inter, system-ui, sans-serif" font-size="10" fill="#93C5FD">math_validation: "PASSED"</text>
+
+    <rect x="362" y="338" width="216" height="68" rx="12" fill="#10B981" fill-opacity="0.16" stroke="#10B981" stroke-opacity="0.45"/>
+    <text x="470" y="366" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="11" font-weight="700" fill="#6EE7B7">✓ Ready for Accounting Sync</text>
+    <text x="470" y="386" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="10" fill="#94A3B8">Simulated check · Zero manual typing</text>
+  </g>
+</svg>

@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" fill="none">
+  <rect width="640" height="400" rx="22" fill="#F8FAFC"/>
+  <rect x="24" y="22" width="302" height="26" rx="13" fill="#FFFFFF" stroke="#E2E8F0"/>
+  <text x="40" y="39" font-family="Inter, system-ui, sans-serif" font-size="10.5" font-weight="600" fill="#475569">Concept Preview · Reminders &amp; Self-Rescheduling</text>
+
+  <rect x="32" y="68" width="576" height="304" rx="22" fill="#0F172A"/>
+  <text x="58" y="102" font-family="Space Grotesk, system-ui, sans-serif" font-size="16" font-weight="700" fill="#FFFFFF">Reduce No-Shows Without Manual Reminder Calls</text>
+
+  <rect x="58" y="132" width="248" height="206" rx="16" fill="#1E293B"/>
+  <text x="76" y="160" font-family="Inter, system-ui, sans-serif" font-size="10" font-weight="700" fill="#5EEAD4">REMINDER SEQUENCE</text>
+  <text x="76" y="188" font-family="Inter, system-ui, sans-serif" font-size="11.5" fill="#F8FAFC">• Instant: Email + Calendar Invite</text>
+  <text x="76" y="214" font-family="Inter, system-ui, sans-serif" font-size="11.5" fill="#F8FAFC">• 24h Prior: Confirmation Prompt</text>
+  <text x="76" y="240" font-family="Inter, system-ui, sans-serif" font-size="11.5" fill="#F8FAFC">• 2h Prior: Location / Join Link</text>
+
+  <rect x="334" y="132" width="248" height="206" rx="16" fill="#1E293B"/>
+  <text x="352" y="160" font-family="Inter, system-ui, sans-serif" font-size="10" font-weight="700" fill="#93C5FD">ONE-CLICK RESCHEDULE</text>
+  <text x="352" y="188" font-family="Inter, system-ui, sans-serif" font-size="11.5" fill="#E2E8F0">Client moved Thu 02:30 PM →</text>
+  <text x="352" y="208" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="700" fill="#6EE7B7">Friday 11:00 AM IST</text>
+  <text x="352" y="236" font-family="Inter, system-ui, sans-serif" font-size="11" fill="#94A3B8">Previous Thursday slot reopened</text>
+  <text x="352" y="254" font-family="Inter, system-ui, sans-serif" font-size="11" fill="#94A3B8">automatically for new bookings.</text>
+</svg>

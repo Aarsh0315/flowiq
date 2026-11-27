@@ -3,6 +3,7 @@
 namespace App\Services\Content;
 
 use App\Services\Content\Products\BatchD1CommunicationData;
+use App\Services\Content\Products\BatchD2OperationsData;
 
 class ProductContentService
 {
@@ -102,7 +103,7 @@ class ProductContentService
                 'image' => '/images/products/crm-automation.svg',
                 'image_alt' => 'Product concept illustration of FlowIQ CRM Automation displaying a multi-stage sales pipeline board with simulated qualification tier, owner assignment, and follow-up triggers.',
                 'is_featured' => true,
-                'has_dedicated_page' => false,
+                'has_dedicated_page' => true,
                 'preview_highlights' => [
                     'Multi-channel lead capture & automatic duplicate detection',
                     'Rule-based and AI-assisted lead qualification & territory routing',
@@ -126,7 +127,7 @@ class ProductContentService
                 'image' => '/images/products/document-ai.svg',
                 'image_alt' => 'Product concept illustration of FlowIQ Document AI showing a split-screen invoice scanner with highlighted line items converted into validated records.',
                 'is_featured' => true,
-                'has_dedicated_page' => false,
+                'has_dedicated_page' => true,
                 'preview_highlights' => [
                     'Automated extraction of headers, line items, taxes & dates from PDFs',
                     'Deterministic math and schema validation gates for anomaly detection',
@@ -174,7 +175,7 @@ class ProductContentService
                 'image' => '/images/products/appointment-automation.svg',
                 'image_alt' => 'Product concept illustration of FlowIQ Appointment Automation showing a smart booking calendar with time-slot availability and automated reminder notifications.',
                 'is_featured' => false,
-                'has_dedicated_page' => false,
+                'has_dedicated_page' => true,
                 'preview_highlights' => [
                     'Real-time calendar availability sync & buffer-time enforcement',
                     'Automated confirmation & reminder flows via Email and WhatsApp',
@@ -328,6 +329,10 @@ class ProductContentService
 
         if ($d1 = BatchD1CommunicationData::getProductDetail($slug, $baseProduct, $allProducts, $appUrl)) {
             return $d1;
+        }
+
+        if ($d2 = BatchD2OperationsData::getProductDetail($slug, $baseProduct, $allProducts, $appUrl)) {
+            return $d2;
         }
 
         return null;

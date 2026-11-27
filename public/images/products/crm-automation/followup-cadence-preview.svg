@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" fill="none">
+  <rect width="640" height="400" rx="22" fill="#F8FAFC"/>
+  <rect x="24" y="22" width="290" height="26" rx="13" fill="#FFFFFF" stroke="#E2E8F0"/>
+  <text x="40" y="39" font-family="Inter, system-ui, sans-serif" font-size="10.5" font-weight="600" fill="#475569">Concept Preview · Automated Deal Follow-Ups</text>
+
+  <rect x="32" y="68" width="576" height="304" rx="22" fill="#FFFFFF" stroke="#E2E8F0"/>
+  <text x="58" y="102" font-family="Space Grotesk, system-ui, sans-serif" font-size="16" font-weight="700" fill="#0F172A">Proactive Stagnation Alerts &amp; Next-Action Tasks</text>
+  <text x="58" y="122" font-family="Inter, system-ui, sans-serif" font-size="11.5" fill="#64748B">Keep deals moving forward without reps manually checking spreadsheets.</text>
+
+  <rect x="58" y="148" width="524" height="86" rx="14" fill="#F0F9FF" stroke="#BAE6FD"/>
+  <text x="78" y="174" font-family="Inter, system-ui, sans-serif" font-size="10" font-weight="700" fill="#0284C7">TRIGGER · PROPOSAL STAGE IDLE RULE (FICTIONAL)</text>
+  <text x="78" y="196" font-family="Inter, system-ui, sans-serif" font-size="12.5" font-weight="700" fill="#0F172A">Deal #DL-512 (Northstar Supply) — 5 business days since proposal shared</text>
+  <text x="78" y="216" font-family="Inter, system-ui, sans-serif" font-size="11" fill="#475569">Automatically created priority call task &amp; prepared summary brief for account executive.</text>
+
+  <rect x="58" y="250" width="252" height="94" rx="14" fill="#F8FAFC" stroke="#CBD5E1"/>
+  <text x="76" y="276" font-family="Inter, system-ui, sans-serif" font-size="10" font-weight="700" fill="#2563EB">CRM TASK CREATED</text>
+  <text x="76" y="298" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="600" fill="#0F172A">Review Q3 Proposal Questions</text>
+  <text x="76" y="318" font-family="Inter, system-ui, sans-serif" font-size="11" fill="#64748B">Due Today · Linked to Deal #DL-512</text>
+
+  <rect x="330" y="250" width="252" height="94" rx="14" fill="#ECFDF5" stroke="#A7F3D0"/>
+  <text x="348" y="276" font-family="Inter, system-ui, sans-serif" font-size="10" font-weight="700" fill="#059669">TEAM NOTIFICATION</text>
+  <text x="348" y="298" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="600" fill="#064E3B">Rep Alert Delivered</text>
+  <text x="348" y="318" font-family="Inter, system-ui, sans-serif" font-size="11" fill="#065F46">Includes last touchpoint context</text>
+</svg>

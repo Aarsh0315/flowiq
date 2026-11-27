@@ -97,7 +97,9 @@ class LandingPageMilestoneOneTest extends TestCase
         $response->assertSee('Potential integrations', false);
         $response->assertDontSee('data-hero-canvas', false);
 
-        $this->assertSame(5, substr_count($response->getContent(), 'data-workflow-play'));
+        $this->assertSame(5, substr_count($response->getContent(), 'class="workflow-panel"'));
+        $this->assertSame(20, substr_count($response->getContent(), 'data-workflow-node'));
+        $response->assertSee('data-workflow-replay', false);
         $this->assertSame(12, substr_count($response->getContent(), 'data-ecosystem-app'));
     }
 }

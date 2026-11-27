@@ -1,3 +1,5 @@
+import { initHeroWorkflow } from './heroWorkflow';
+
 function initTabs(group) {
     const tablist = group.querySelector('[role="tablist"]');
     const tabs = [...tablist.querySelectorAll('[role="tab"]')];
@@ -37,71 +39,9 @@ function initTabs(group) {
     });
 }
 
-function initWorkflow(workflow) {
-    let timer;
-    const status = workflow.querySelector('[data-workflow-status]');
-    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-
-    function reset() {
-        window.clearTimeout(timer);
-        workflow.querySelectorAll('[data-workflow-step]').forEach((step) => {
-            delete step.dataset.state;
-            step.removeAttribute('aria-current');
-        });
-        workflow.querySelectorAll('[data-workflow-play]').forEach((button) => {
-            button.removeAttribute('aria-disabled');
-            button.querySelector('span').textContent = 'Play workflow';
-        });
-        status.textContent = '';
-    }
-
-    workflow.addEventListener('flowiq:tab-change', reset);
-    workflow.addEventListener('click', (event) => {
-        const button = event.target.closest('[data-workflow-play]');
-        if (!button || button.getAttribute('aria-disabled') === 'true') return;
-
-        reset();
-        const steps = [...button.closest('[role="tabpanel"]').querySelectorAll('[data-workflow-step]')];
-        const label = button.querySelector('span');
-        button.setAttribute('aria-disabled', 'true');
-        label.textContent = 'Playing workflow';
-
-        function finish() {
-            steps.forEach((step) => {
-                step.dataset.state = 'complete';
-                step.removeAttribute('aria-current');
-            });
-            button.removeAttribute('aria-disabled');
-            label.textContent = 'Replay workflow';
-            status.textContent = button.dataset.outcome;
-        }
-
-        function advance(index) {
-            if (index === steps.length || reducedMotion.matches) {
-                finish();
-                return;
-            }
-
-            const previous = steps[index - 1];
-            if (previous) {
-                previous.dataset.state = 'complete';
-                previous.removeAttribute('aria-current');
-            }
-
-            const step = steps[index];
-            step.dataset.state = 'active';
-            step.setAttribute('aria-current', 'step');
-            status.textContent = step.querySelector('strong').textContent;
-            timer = window.setTimeout(() => advance(index + 1), 620);
-        }
-
-        advance(0);
-    });
-}
-
 export function initHomepageExperience() {
     document.querySelectorAll('[data-tab-group]').forEach(initTabs);
-    document.querySelectorAll('[data-workflow]').forEach(initWorkflow);
+    document.querySelectorAll('[data-workflow]').forEach(initHeroWorkflow);
 
     const animated = document.querySelectorAll('[data-viewport-motion]');
     if ('IntersectionObserver' in window) {

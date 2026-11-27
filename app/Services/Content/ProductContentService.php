@@ -504,47 +504,15 @@ class ProductContentService
         $selectedProduct = $this->getProductBySlug($requestedSlug, true);
         $appUrl = rtrim((string) config('app.url', 'https://flowiq.test'), '/');
 
-        $defaultTopics = [
-            'Walk through how FlowIQ automation concepts fit your customer communication',
-            'Explore practical workflows for capturing enquiries and reducing manual tasks',
-            'Discuss human handover controls and team preferences',
-            'Outline clear next steps tailored around your business',
-        ];
-
-        $productTopics = $selectedProduct ? [
-            'Guided walkthrough of ' . $selectedProduct['name'],
-            'Exploring ' . strtolower($selectedProduct['preview_highlights'][0] ?? 'customer conversation workflows'),
-            'Reviewing ' . strtolower($selectedProduct['preview_highlights'][1] ?? 'lead capture and business handoffs'),
-            'Discussing how ' . $selectedProduct['name'] . ' can fit your daily operations',
-        ] : $defaultTopics;
-
-        $publishedDetail = $selectedProduct
-            ? $this->getPublishedProductDetail($selectedProduct['slug'])
-            : null;
-
-        $visualImage = $publishedDetail['hero']['mockup_image']
-            ?? ($selectedProduct['image'] ?? '/images/products/dark/whatsapp-automation.svg');
-        $visualAlt = $publishedDetail['hero']['mockup_alt']
-            ?? ($selectedProduct['image_alt'] ?? 'FlowIQ product interface preview.');
-
         return [
             'seo' => [
                 'title' => ($selectedProduct ? 'Book a ' . $selectedProduct['name'] . ' Demo' : 'Book a Demo') . ' | FlowIQ',
-                'description' => 'Request a personalized walkthrough of FlowIQ’s intelligent automation solutions.',
+                'description' => 'Explore a product walkthrough and preview the FlowIQ demo request form.',
                 'canonical' => $appUrl . '/book-demo',
                 'og_type' => 'website',
                 'site_name' => 'FlowIQ',
             ],
             'selectedProduct' => $selectedProduct,
-            'headline' => $selectedProduct
-                ? 'See how ' . $selectedProduct['name'] . ' can work for your business.'
-                : 'Explore FlowIQ automation tailored to your business.',
-            'subheadline' => $selectedProduct
-                ? $selectedProduct['short_description']
-                : 'Share your goals and discover how our intelligent automation products can simplify customer communication and everyday operations.',
-            'visual_image' => $visualImage,
-            'visual_alt' => $visualAlt,
-            'topics' => $productTopics,
             'products' => $this->getAllProducts(),
             'dial_codes' => [
                 '+91 (India)',

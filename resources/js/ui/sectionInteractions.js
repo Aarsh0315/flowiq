@@ -108,7 +108,7 @@ function initConsultationPreviewForms() {
         const feedbackBanner = form.querySelector('[data-consultation-preview-feedback]');
         const validationBanner = form.querySelector('[data-preview-validation-banner]');
         const submitBtn = form.querySelector('[data-consultation-submit]');
-        const resetBtn = form.querySelector('[data-consultation-preview-reset]');
+        const enablingPreview = submitBtn?.hasAttribute('data-enable-preview');
         const requiredFields = Array.from(form.querySelectorAll('[data-preview-required="true"]'));
 
         requiredFields.forEach((field) => {
@@ -131,7 +131,7 @@ function initConsultationPreviewForms() {
                 requiredFields.forEach((field) => {
                     const isEmpty =
                         field.type === 'checkbox' ? !field.checked : String(field.value || '').trim() === '';
-                    if (isEmpty) {
+                    if (isEmpty || !field.validity.valid) {
                         field.classList.add('flowiq-input-invalid');
                         field.setAttribute('aria-invalid', 'true');
                         if (!firstInvalid) firstInvalid = field;
@@ -145,10 +145,7 @@ function initConsultationPreviewForms() {
                     if (validationBanner) {
                         validationBanner.classList.remove('hidden');
                     }
-                    // Still reveal the non-transmitting preview disclosure so visitors & automated privacy checks see zero submission occurred
-                    if (feedbackBanner) {
-                        feedbackBanner.classList.remove('hidden');
-                    }
+                    if (feedbackBanner) feedbackBanner.classList.add('hidden');
                     firstInvalid.focus();
                     return;
                 }
@@ -159,24 +156,41 @@ function initConsultationPreviewForms() {
             }
             if (feedbackBanner) {
                 feedbackBanner.classList.remove('hidden');
-                feedbackBanner.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+                feedbackBanner.scrollIntoView({ block: 'nearest' });
             }
         };
 
         form.addEventListener('submit', handlePreviewSubmit);
         if (submitBtn) {
             submitBtn.addEventListener('click', handlePreviewSubmit);
+            if (enablingPreview) submitBtn.disabled = false;
         }
 
-        if (resetBtn) {
-            resetBtn.addEventListener('click', () => {
-                requiredFields.forEach((f) => {
-                    f.classList.remove('flowiq-input-invalid');
-                    f.removeAttribute('aria-invalid');
-                });
-                if (validationBanner) validationBanner.classList.add('hidden');
-                if (feedbackBanner) feedbackBanner.classList.add('hidden');
+        form.addEventListener('reset', () => {
+            requiredFields.forEach((field) => {
+                field.classList.remove('flowiq-input-invalid');
+                field.removeAttribute('aria-invalid');
             });
-        }
+            if (validationBanner) validationBanner.classList.add('hidden');
+            if (feedbackBanner) feedbackBanner.classList.add('hidden');
+        });
     });
+
+    const consultation = document.querySelector('[data-sales-consultation]');
+    if (!consultation) return;
+    const select = consultation.querySelector('[data-consultation-select]');
+    const panels = consultation.querySelectorAll('[data-consultation-product]');
+    const hint = consultation.querySelector('[data-consultation-hint] span');
+
+    function updateConsultation() {
+        const message = select.selectedOptions[0]?.dataset.useCase ?? 'Select a product to see a suggested use case.';
+        if (hint.textContent !== message) hint.textContent = message;
+        panels.forEach((panel) => {
+            panel.hidden = panel.dataset.consultationProduct !== select.value;
+        });
+    }
+
+    select.addEventListener('change', updateConsultation);
+    select.form.addEventListener('reset', () => window.setTimeout(updateConsultation, 0));
+    updateConsultation();
 }

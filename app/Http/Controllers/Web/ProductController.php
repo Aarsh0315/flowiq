@@ -52,6 +52,7 @@ class ProductController extends Controller
         $view = match ($slug) {
             'whatsapp-automation' => 'pages.products.whatsapp',
             'instagram-automation' => 'pages.products.instagram',
+            'ai-chatbots-and-assistants' => 'pages.products.chatbots',
             default => 'pages.products.show',
         };
 

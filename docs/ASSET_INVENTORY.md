@@ -119,3 +119,7 @@ Every product illustration carries an embedded **"Concept Preview"** or **"Produ
 ## Phase E2.2 Instagram Automation
 
 The fictional Studio Vale post, Arc lamp vector illustration, comment and private-reply mockups are original FlowIQ artwork and interface layouts. The Instagram, Gmail and Google Sheets marks reuse the locally bundled Simple Icons 13.21.0 assets under CC0 1.0 described above. The marks identify potential integrations and their respective owners.
+
+## Phase E2.3 AI Chatbots
+
+The fictional Fieldnote Home storefront, product silhouettes, and website chat are original FlowIQ layouts rendered in HTML and CSS. The sample policies and conversation outcomes are authored fictional content. The interface reuses the locally bundled Lucide icons and Inter font listed above.

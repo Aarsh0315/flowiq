@@ -1,3 +1,4 @@
+import { initChatbotDemo } from './ui/chatbotDemo';
 import { initInstagramDemo } from './ui/instagramDemo';
 import { initHomepageExperience } from './ui/homepageExperience';
 import { initThemeToggle } from './ui/themeToggle';
@@ -14,6 +15,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     initIcons();
     initHomepageExperience();
     initInstagramDemo();
+    initChatbotDemo();
 
     // Probe WebGL only on pages with a 3D canvas.
     const hasWebGLVisual = document.querySelector('[data-hero-stage], [data-product-hero-stage]');

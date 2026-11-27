@@ -15,7 +15,7 @@ class MilestoneDBatchD1Test extends TestCase
             ],
             'ai-chatbots-and-assistants' => [
                 'status' => 'In Development',
-                'svg' => '/images/products/ai-chatbots-and-assistants/hero-mockup.svg',
+                'preview' => 'data-bot-demo',
             ],
             'email-automation' => [
                 'status' => 'Concept Preview',
@@ -28,7 +28,14 @@ class MilestoneDBatchD1Test extends TestCase
             $response->assertStatus(200);
             $response->assertSee($expected['status'], false);
             $response->assertSee("/book-demo?product={$slug}", false);
-            $response->assertSee('FAQPage', false);
+            if (isset($expected['preview'])) {
+                $response->assertSee($expected['preview'], false);
+                $response->assertSee('Fictional simulation', false);
+                $response->assertSee('Sample returns policy', false);
+                $response->assertDontSee('FAQPage', false);
+            } else {
+                $response->assertSee('FAQPage', false);
+            }
             $response->assertDontSee('Laravel', false);
             $response->assertDontSee('MySQL', false);
             $response->assertDontSee('CRM Automation', false);

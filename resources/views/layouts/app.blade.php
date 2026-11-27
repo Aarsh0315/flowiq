@@ -100,10 +100,15 @@
         Skip to main content
     </a>
 
+    @php
+        $allNavProducts = $products ?? app(\App\Services\Content\ProductContentService::class)->getAllProducts();
+    @endphp
+
     {{-- Clean Sticky Navigation Bar --}}
     <x-layout.navbar
         :navigation="$navigation ?? []"
         :featured-products="$featuredProducts ?? []"
+        :all-products="$allNavProducts"
     />
 
     {{-- Main Page Content --}}
@@ -115,6 +120,7 @@
     <x-layout.footer
         :navigation="$navigation ?? []"
         :featured-products="$featuredProducts ?? []"
+        :all-products="$allNavProducts"
         :footer="$footer ?? []"
     />
 </body>

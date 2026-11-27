@@ -4,6 +4,7 @@ namespace App\Services\Content;
 
 use App\Services\Content\Products\BatchD1CommunicationData;
 use App\Services\Content\Products\BatchD2OperationsData;
+use App\Services\Content\Products\BatchD3AdvancedData;
 
 class ProductContentService
 {
@@ -199,7 +200,7 @@ class ProductContentService
                 'image' => '/images/products/ecommerce-automation.svg',
                 'image_alt' => 'Product concept illustration of FlowIQ E-commerce Automation showing order capture, real-time inventory synchronization, and automated shipment status alerts.',
                 'is_featured' => false,
-                'has_dedicated_page' => false,
+                'has_dedicated_page' => true,
                 'preview_highlights' => [
                     'Real-time stock synchronization across storefronts and warehouses',
                     'Automated order confirmation, dispatch & delivery notifications',
@@ -223,7 +224,7 @@ class ProductContentService
                 'image' => '/images/products/business-intelligence-and-reporting.svg',
                 'image_alt' => 'Product concept illustration of FlowIQ Business Intelligence and Reporting showing an executive KPI dashboard with multi-source data trends and scheduled summary reports.',
                 'is_featured' => false,
-                'has_dedicated_page' => false,
+                'has_dedicated_page' => true,
                 'preview_highlights' => [
                     'Scheduled data collection across CRM, accounting & operational DBs',
                     'Automated schema normalization, anomaly checks & KPI calculation',
@@ -247,7 +248,7 @@ class ProductContentService
                 'image' => '/images/products/custom-workflow-automation.svg',
                 'image_alt' => 'Product concept illustration of FlowIQ Custom Workflow Automation showing a multi-stage enterprise workflow connecting triggers, approval gates, and custom API integrations.',
                 'is_featured' => false,
-                'has_dedicated_page' => false,
+                'has_dedicated_page' => true,
                 'preview_highlights' => [
                     'Vendor-agnostic architecture combining custom code and workflow engines',
                     'Role-based approval checkpoints, audit logging & retry queues',
@@ -333,6 +334,10 @@ class ProductContentService
 
         if ($d2 = BatchD2OperationsData::getProductDetail($slug, $baseProduct, $allProducts, $appUrl)) {
             return $d2;
+        }
+
+        if ($d3 = BatchD3AdvancedData::getProductDetail($slug, $baseProduct, $allProducts, $appUrl)) {
+            return $d3;
         }
 
         return null;
@@ -671,10 +676,10 @@ class ProductContentService
         ];
 
         $productTopics = $selectedProduct ? [
-            'Live walkthrough of the ' . $selectedProduct['name'] . ' concept and roadmap',
-            'How ' . $selectedProduct['name'] . ' connects with your current software stack',
-            'Customizing conversation flows, business rules, and team handover gates',
-            'Scoping a tailored pilot or custom deployment for your organization',
+            'Guided walkthrough of ' . $selectedProduct['name'] . ': ' . ($selectedProduct['preview_highlights'][0] ?? 'core workflow simulation'),
+            'Exploring ' . strtolower($selectedProduct['preview_highlights'][1] ?? 'business logic and routing rules'),
+            'Architecture review for ' . implode(', ', array_slice($selectedProduct['target_integrations'] ?? ['your current software stack'], 0, 3)),
+            'Human-in-the-loop governance, security controls, and custom pilot scoping',
         ] : $defaultTopics;
 
         $publishedDetail = $selectedProduct && ! empty($selectedProduct['has_dedicated_page'])

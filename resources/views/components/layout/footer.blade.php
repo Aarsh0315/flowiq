@@ -1,8 +1,13 @@
 @props([
     'navigation' => [],
     'featuredProducts' => [],
+    'allProducts' => [],
     'footer' => [],
 ])
+
+@php
+    $footerProducts = ! empty($allProducts) ? $allProducts : $featuredProducts;
+@endphp
 
 <footer
     aria-labelledby="footer-heading"
@@ -32,13 +37,13 @@
                 </p>
             </div>
 
-            {{-- Col 2: Featured Products (3 Cols) --}}
-            <div class="md:col-span-3">
+            {{-- Col 2: Complete 10-Product Portfolio (5 Cols) --}}
+            <div class="md:col-span-5">
                 <h3 class="font-display text-xs font-bold uppercase tracking-wider text-[var(--text-primary)]">
-                    Products (In Development)
+                    Product Portfolio (In Development &amp; Preview)
                 </h3>
-                <ul class="mt-3 space-y-2 text-xs text-[var(--text-secondary)]">
-                    @foreach ($featuredProducts as $product)
+                <ul class="mt-3 grid grid-cols-1 gap-x-4 gap-y-2 text-xs text-[var(--text-secondary)] sm:grid-cols-2">
+                    @foreach ($footerProducts as $product)
                         @php
                             $footerProductHref = ! empty($product['has_dedicated_page'])
                                 ? route('products.show', $product['slug'])
@@ -50,43 +55,44 @@
                             </a>
                         </li>
                     @endforeach
-                    <li>
-                        <a href="{{ route('products.index') }}" class="font-semibold text-[var(--accent-primary)] hover:underline">
-                            View Full 10-Product Catalogue →
-                        </a>
-                    </li>
                 </ul>
+                <div class="mt-3">
+                    <a href="{{ route('products.index') }}" class="text-xs font-semibold text-[var(--accent-primary)] hover:underline">
+                        Explore Full 10-Product Catalogue →
+                    </a>
+                </div>
             </div>
 
-            {{-- Col 3: Company & Services (3 Cols) --}}
-            <div class="md:col-span-3">
-                <h3 class="font-display text-xs font-bold uppercase tracking-wider text-[var(--text-primary)]">
-                    Services &amp; Company
-                </h3>
-                <ul class="mt-3 space-y-2 text-xs text-[var(--text-secondary)]">
-                    <li><a href="{{ route('demo.show') }}" class="font-semibold text-[var(--accent-primary)] hover:underline">Book a Product Demo</a></li>
-                    <li><a href="{{ route('home') }}#services" class="hover:text-[var(--accent-primary)]">Custom Technology Services</a></li>
-                    <li><a href="{{ route('home') }}#technologies" class="hover:text-[var(--accent-primary)]">Technology Ecosystem</a></li>
-                    <li><a href="{{ route('home') }}#why-flowiq" class="hover:text-[var(--accent-primary)]">Why FlowIQ</a></li>
-                    <li><a href="{{ route('home') }}#about" class="hover:text-[var(--accent-primary)]">About Us</a></li>
-                    <li><a href="#consultation" class="hover:text-[var(--accent-primary)]">Let's Talk</a></li>
-                </ul>
-            </div>
+            {{-- Col 3: Company, Services & Legal (3 Cols) --}}
+            <div class="grid grid-cols-2 gap-6 md:col-span-3">
+                <div>
+                    <h3 class="font-display text-xs font-bold uppercase tracking-wider text-[var(--text-primary)]">
+                        Company
+                    </h3>
+                    <ul class="mt-3 space-y-2 text-xs text-[var(--text-secondary)]">
+                        <li><a href="{{ route('demo.show') }}" class="font-semibold text-[var(--accent-primary)] hover:underline">Book a Demo</a></li>
+                        <li><a href="{{ route('home') }}#services" class="hover:text-[var(--accent-primary)]">Services</a></li>
+                        <li><a href="{{ route('home') }}#technologies" class="hover:text-[var(--accent-primary)]">Technologies</a></li>
+                        <li><a href="{{ route('home') }}#why-flowiq" class="hover:text-[var(--accent-primary)]">Why FlowIQ</a></li>
+                        <li><a href="{{ route('home') }}#about" class="hover:text-[var(--accent-primary)]">About Us</a></li>
+                        <li><a href="#consultation" class="hover:text-[var(--accent-primary)]">Let's Talk</a></li>
+                    </ul>
+                </div>
 
-            {{-- Col 4: Legal & Licensing (2 Cols) --}}
-            <div class="md:col-span-2">
-                <h3 class="font-display text-xs font-bold uppercase tracking-wider text-[var(--text-primary)]">
-                    Legal &amp; Trust
-                </h3>
-                <ul class="mt-3 space-y-2 text-xs text-[var(--text-secondary)]">
-                    @foreach (($footer['legal_links'] ?? []) as $legal)
-                        <li>
-                            <a href="{{ $legal['href'] }}" class="transition-colors hover:text-[var(--accent-primary)]">
-                                {{ $legal['label'] }}
-                            </a>
-                        </li>
-                    @endforeach
-                </ul>
+                <div>
+                    <h3 class="font-display text-xs font-bold uppercase tracking-wider text-[var(--text-primary)]">
+                        Legal &amp; Trust
+                    </h3>
+                    <ul class="mt-3 space-y-2 text-xs text-[var(--text-secondary)]">
+                        @foreach (($footer['legal_links'] ?? []) as $legal)
+                            <li>
+                                <a href="{{ $legal['href'] }}" class="transition-colors hover:text-[var(--accent-primary)]">
+                                    {{ $legal['label'] }}
+                                </a>
+                            </li>
+                        @endforeach
+                    </ul>
+                </div>
             </div>
         </div>
 

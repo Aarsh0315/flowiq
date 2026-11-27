@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" fill="none">
+  <rect width="640" height="400" rx="22" fill="#F8FAFC"/>
+  <rect x="24" y="22" width="318" height="26" rx="13" fill="#EFF6FF" stroke="#BFDBFE"/>
+  <text x="40" y="39" font-family="Inter, system-ui, sans-serif" font-size="10.5" font-weight="600" fill="#1D4ED8">Concept Preview · Multi-Source Data Consolidation</text>
+
+  <rect x="32" y="68" width="576" height="304" rx="22" fill="#FFFFFF" stroke="#E2E8F0"/>
+  <text x="58" y="102" font-family="Space Grotesk, system-ui, sans-serif" font-size="16" font-weight="700" fill="#0F172A">Unify Sales, Finance &amp; Operations Without Manual CSV Exports</text>
+
+  <rect x="58" y="130" width="220" height="212" rx="16" fill="#F8FAFC" stroke="#CBD5E1"/>
+  <text x="76" y="158" font-family="Inter, system-ui, sans-serif" font-size="10" font-weight="700" fill="#2563EB">CONNECTED SOURCES</text>
+  <text x="76" y="186" font-family="Inter, system-ui, sans-serif" font-size="11.5" fill="#0F172A">• CRM Pipeline Database</text>
+  <text x="76" y="212" font-family="Inter, system-ui, sans-serif" font-size="11.5" fill="#0F172A">• Billing &amp; Accounting API</text>
+  <text x="76" y="238" font-family="Inter, system-ui, sans-serif" font-size="11.5" fill="#0F172A">• Order &amp; Support Logs</text>
+  <text x="76" y="264" font-family="Inter, system-ui, sans-serif" font-size="11.5" fill="#0F172A">• Branch Operations Sheets</text>
+
+  <path d="M284 236H326" stroke="#2563EB" stroke-width="2.5" stroke-dasharray="4 4"/>
+
+  <rect x="332" y="130" width="250" height="212" rx="16" fill="#0F172A"/>
+  <text x="350" y="158" font-family="Inter, system-ui, sans-serif" font-size="10" font-weight="700" fill="#6EE7B7">NORMALIZED REPORTING MODEL</text>
+  <text x="350" y="186" font-family="Inter, system-ui, sans-serif" font-size="11.5" fill="#E2E8F0">✓ Scheduled overnight or hourly sync</text>
+  <text x="350" y="212" font-family="Inter, system-ui, sans-serif" font-size="11.5" fill="#E2E8F0">✓ Consistent definitions across teams</text>
+  <text x="350" y="238" font-family="Inter, system-ui, sans-serif" font-size="11.5" fill="#E2E8F0">✓ Anomaly &amp; missing-data checks</text>
+  <rect x="350" y="268" width="214" height="46" rx="10" fill="#1E293B"/>
+  <text x="457" y="295" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="11" font-weight="600" fill="#93C5FD">Single Source of Truth</text>
+</svg>

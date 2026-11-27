@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" fill="none">
+  <rect width="640" height="400" rx="22" fill="#F8FAFC"/>
+  <rect x="24" y="22" width="302" height="26" rx="13" fill="#FFFFFF" stroke="#E2E8F0"/>
+  <text x="40" y="39" font-family="Inter, system-ui, sans-serif" font-size="10.5" font-weight="600" fill="#475569">Concept Preview · Fulfillment &amp; Buyer Updates</text>
+
+  <rect x="32" y="68" width="576" height="304" rx="22" fill="#FFFFFF" stroke="#E2E8F0"/>
+  <text x="58" y="102" font-family="Space Grotesk, system-ui, sans-serif" font-size="16" font-weight="700" fill="#0F172A">From Checkout to Doorstep With Zero Manual Status Chasing</text>
+
+  <!-- 4 Milestones -->
+  <rect x="58" y="138" width="120" height="106" rx="14" fill="#ECFDF5" stroke="#A7F3D0"/>
+  <text x="72" y="166" font-family="Inter, system-ui, sans-serif" font-size="10" font-weight="700" fill="#059669">01 · CONFIRMED</text>
+  <text x="72" y="190" font-family="Inter, system-ui, sans-serif" font-size="11.5" font-weight="700" fill="#0F172A">Order Validated</text>
+  <text x="72" y="212" font-family="Inter, system-ui, sans-serif" font-size="10" fill="#475569">Receipt sent</text>
+
+  <rect x="192" y="138" width="120" height="106" rx="14" fill="#ECFDF5" stroke="#A7F3D0"/>
+  <text x="206" y="166" font-family="Inter, system-ui, sans-serif" font-size="10" font-weight="700" fill="#059669">02 · PACKED</text>
+  <text x="206" y="190" font-family="Inter, system-ui, sans-serif" font-size="11.5" font-weight="700" fill="#0F172A">Hub Assigned</text>
+  <text x="206" y="212" font-family="Inter, system-ui, sans-serif" font-size="10" fill="#475569">Label printed</text>
+
+  <rect x="326" y="138" width="120" height="106" rx="14" fill="#F5F3FF" stroke="#C4B5FD"/>
+  <text x="340" y="166" font-family="Inter, system-ui, sans-serif" font-size="10" font-weight="700" fill="#6D28D9">03 · IN TRANSIT</text>
+  <text x="340" y="190" font-family="Inter, system-ui, sans-serif" font-size="11.5" font-weight="700" fill="#0F172A">Courier Sync</text>
+  <text x="340" y="212" font-family="Inter, system-ui, sans-serif" font-size="10" fill="#475569">Tracking pushed</text>
+
+  <rect x="460" y="138" width="122" height="106" rx="14" fill="#F8FAFC" stroke="#CBD5E1"/>
+  <text x="474" y="166" font-family="Inter, system-ui, sans-serif" font-size="10" font-weight="700" fill="#475569">04 · DELIVERED</text>
+  <text x="474" y="190" font-family="Inter, system-ui, sans-serif" font-size="11.5" font-weight="700" fill="#0F172A">POD Logged</text>
+  <text x="474" y="212" font-family="Inter, system-ui, sans-serif" font-size="10" fill="#64748B">Ledger closed</text>
+
+  <rect x="58" y="266" width="524" height="76" rx="14" fill="#0F172A"/>
+  <text x="80" y="296" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="600" fill="#FFFFFF">Proactive Buyer Updates Reduce Routine "Where Is My Order?" Tickets</text>
+  <text x="80" y="318" font-family="Inter, system-ui, sans-serif" font-size="10.5" fill="#94A3B8">Delivery exceptions automatically flag operations staff before buyers have to ask.</text>
+</svg>

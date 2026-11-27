@@ -1,10 +1,12 @@
 # FlowIQ Technologies — Visual Asset & Product Illustration Inventory
 
-All visual product illustrations and interface mockups in the FlowIQ repository are **100% original first-party vector artwork** engineered specifically for FlowIQ Technologies. No third-party stock photos or external image URLs are used.
+All **44 visual product illustrations and interface mockups** in the FlowIQ repository are **100% original first-party vector artwork** engineered specifically for FlowIQ Technologies. No third-party stock photos, scraped screenshots, or external image URLs are used.
 
 Every product illustration carries an embedded **"Product Concept Preview"** or **"Concept Preview · Fictional Simulation"** notice so conceptual interfaces are never misrepresented as screenshots of completed commercial software, and contains zero unsupported numerical performance claims.
 
-## 1. Portfolio Overview Illustrations (`public/images/products/`)
+---
+
+## 1. Portfolio Overview Illustrations (`public/images/products/` — 10 Assets)
 
 | Asset File Path | Product Name | Format & ViewBox | License & Attribution | Alt Text Summary |
 | :--- | :--- | :--- | :--- | :--- |
@@ -19,14 +21,67 @@ Every product illustration carries an embedded **"Product Concept Preview"** or 
 | `/public/images/products/business-intelligence-and-reporting.svg` | Business Intelligence and Reporting | SVG (`640x400`) | First-Party FlowIQ Original Artwork | Executive KPI dashboard with multi-source data trends and scheduled summary reports. |
 | `/public/images/products/custom-workflow-automation.svg` | Custom Workflow Automation | SVG (`640x400`) | First-Party FlowIQ Original Artwork | Multi-stage enterprise workflow connecting triggers, approval gates, and custom API integrations. |
 
-## 2. WhatsApp Automation Dedicated Product Assets (`public/images/products/whatsapp/`)
+---
 
-| Asset File Path | Visual Subject | Format & ViewBox | License & Attribution | Alt Text Summary |
-| :--- | :--- | :--- | :--- | :--- |
-| `/public/images/products/whatsapp/hero-smartphone-mockup.svg` | Hero Smartphone Conversation Mockup | SVG (`640x480`) | First-Party FlowIQ Original Artwork | Simulated WhatsApp business conversation capturing a 4-branch clinic enquiry and confirming a booking slot. |
-| `/public/images/products/whatsapp/lead-capture-preview.svg` | Automated Lead Capture & Qualification | SVG (`640x400`) | First-Party FlowIQ Original Artwork | Conversational lead intake transforming chat replies into a structured CRM lead profile. |
-| `/public/images/products/whatsapp/crm-integration-preview.svg` | CRM Integration & Activity Sync | SVG (`640x400`) | First-Party FlowIQ Original Artwork | Customer contact record and synced WhatsApp activity timeline inside a business CRM view. |
-| `/public/images/products/whatsapp/appointment-booking-preview.svg` | In-Chat Appointment Booking | SVG (`640x400`) | First-Party FlowIQ Original Artwork | Interactive time-slot selection in WhatsApp paired with business calendar reservation and reminders. |
-| `/public/images/products/whatsapp/order-tracking-preview.svg` | Order Tracking Conversation | SVG (`640x400`) | First-Party FlowIQ Original Artwork | Automated order lookup returning shipment milestones for simulated order `#ORD-7410`. |
-| `/public/images/products/whatsapp/support-interface-preview.svg` | Policy-Grounded Customer Support | SVG (`640x400`) | First-Party FlowIQ Original Artwork | 24/7 customer support response grounded in approved business renewal documentation. |
-| `/public/images/products/whatsapp/human-handover-preview.svg` | Human Agent Handover Visualization | SVG (`640x400`) | First-Party FlowIQ Original Artwork | Complex billing query escalating smoothly to a human specialist with full context attached and bot paused. |
+## 2. WhatsApp Automation Dedicated Assets (`public/images/products/whatsapp/` — 7 Assets)
+
+| Asset File Path | Visual Subject | Format & ViewBox | License & Attribution |
+| :--- | :--- | :--- | :--- |
+| `/public/images/products/whatsapp/hero-smartphone-mockup.svg` | Hero Smartphone Conversation Mockup | SVG (`640x480`) | First-Party FlowIQ Original Artwork |
+| `/public/images/products/whatsapp/lead-capture-preview.svg` | Automated Lead Capture & Qualification | SVG (`640x400`) | First-Party FlowIQ Original Artwork |
+| `/public/images/products/whatsapp/crm-integration-preview.svg` | CRM Integration & Activity Sync | SVG (`640x400`) | First-Party FlowIQ Original Artwork |
+| `/public/images/products/whatsapp/appointment-booking-preview.svg` | In-Chat Appointment Booking | SVG (`640x400`) | First-Party FlowIQ Original Artwork |
+| `/public/images/products/whatsapp/order-tracking-preview.svg` | Order Tracking Conversation | SVG (`640x400`) | First-Party FlowIQ Original Artwork |
+| `/public/images/products/whatsapp/support-interface-preview.svg` | Policy-Grounded Customer Support | SVG (`640x400`) | First-Party FlowIQ Original Artwork |
+| `/public/images/products/whatsapp/human-handover-preview.svg` | Human Agent Handover Visualization | SVG (`640x400`) | First-Party FlowIQ Original Artwork |
+
+---
+
+## 3. Milestone D Dedicated Product Showcase Assets (9 Products × 3 Assets = 27 Assets)
+
+### Batch D1 — Communication Products
+| Asset File Path | Product | Visual Subject | Format & ViewBox |
+| :--- | :--- | :--- | :--- |
+| `/public/images/products/ai-voice-agents/hero-mockup.svg` | AI Voice Agents | Simulated Voice Receptionist Console & Acoustic Waveform | SVG (`640x480`) |
+| `/public/images/products/ai-voice-agents/call-transcript-preview.svg` | AI Voice Agents | Structured Dialogue & Post-Call CRM Summary | SVG (`640x400`) |
+| `/public/images/products/ai-voice-agents/voice-routing-preview.svg` | AI Voice Agents | Specialist Escalation & Warm Transfer Context Brief | SVG (`640x400`) |
+| `/public/images/products/ai-chatbots-and-assistants/hero-mockup.svg` | AI Chatbots and Assistants | Grounded Knowledge Assistant with Document Citations | SVG (`640x480`) |
+| `/public/images/products/ai-chatbots-and-assistants/knowledge-grounding-preview.svg` | AI Chatbots and Assistants | Approved Source Retrieval & Guardrailed Synthesis | SVG (`640x400`) |
+| `/public/images/products/ai-chatbots-and-assistants/support-handover-preview.svg` | AI Chatbots and Assistants | Contextual Human Specialist Escalation | SVG (`640x400`) |
+| `/public/images/products/email-automation/hero-mockup.svg` | Email Automation | Smart Business Inbox Triage & Human-Approved Draft | SVG (`640x480`) |
+| `/public/images/products/email-automation/inbox-triage-preview.svg` | Email Automation | Shared Inbox Intent Classification | SVG (`640x400`) |
+| `/public/images/products/email-automation/draft-approval-preview.svg` | Email Automation | Approval Checkpoint & Reply-Aware Follow-Up Tracker | SVG (`640x400`) |
+
+### Batch D2 — Business Operations Products
+| Asset File Path | Product | Visual Subject | Format & ViewBox |
+| :--- | :--- | :--- | :--- |
+| `/public/images/products/crm-automation/hero-mockup.svg` | CRM Automation | Multi-Stage Sales Pipeline & Qualification Board | SVG (`640x480`) |
+| `/public/images/products/crm-automation/pipeline-sync-preview.svg` | CRM Automation | Multi-Channel Lead Normalization & Deduplication | SVG (`640x400`) |
+| `/public/images/products/crm-automation/followup-cadence-preview.svg` | CRM Automation | Idle-Deal Stagnation Alerts & Automated Tasks | SVG (`640x400`) |
+| `/public/images/products/document-ai/hero-mockup.svg` | Document AI | Sample Fictional Invoice Scanner & Structured Output | SVG (`640x480`) |
+| `/public/images/products/document-ai/extraction-validation-preview.svg` | Document AI | Deterministic Math & Schema Validation Gates | SVG (`640x400`) |
+| `/public/images/products/document-ai/review-queue-preview.svg` | Document AI | Human-in-the-Loop Exception Review Queue | SVG (`640x400`) |
+| `/public/images/products/appointment-automation/hero-mockup.svg` | Appointment Automation | Smart Booking Desk & Fictional Slot Availability | SVG (`640x480`) |
+| `/public/images/products/appointment-automation/calendar-slots-preview.svg` | Appointment Automation | Multi-Advisor Sync & Preparation Buffer Rules | SVG (`640x400`) |
+| `/public/images/products/appointment-automation/reminder-reschedule-preview.svg` | Appointment Automation | Automated Reminder Sequence & Self-Rescheduling | SVG (`640x400`) |
+
+### Batch D3 — Advanced Automation Products
+| Asset File Path | Product | Visual Subject | Format & ViewBox |
+| :--- | :--- | :--- | :--- |
+| `/public/images/products/ecommerce-automation/hero-mockup.svg` | E-commerce Automation | Order Validation, Multi-Channel Stock & Fulfilment Hub | SVG (`640x480`) |
+| `/public/images/products/ecommerce-automation/inventory-sync-preview.svg` | E-commerce Automation | Unified Stock Guardrails & Low-Stock Reorder Alerts | SVG (`640x400`) |
+| `/public/images/products/ecommerce-automation/fulfillment-alerts-preview.svg` | E-commerce Automation | Checkout-to-Doorstep Milestone Notifications | SVG (`640x400`) |
+| `/public/images/products/business-intelligence-and-reporting/hero-mockup.svg` | Business Intelligence and Reporting | Executive KPI Digest (Fictional Sample Dataset) | SVG (`640x480`) |
+| `/public/images/products/business-intelligence-and-reporting/data-consolidation-preview.svg` | Business Intelligence and Reporting | Multi-Source CRM, Billing & Ops Data Model | SVG (`640x400`) |
+| `/public/images/products/business-intelligence-and-reporting/scheduled-digest-preview.svg` | Business Intelligence and Reporting | Scheduled Weekly Leadership Briefing | SVG (`640x400`) |
+| `/public/images/products/custom-workflow-automation/hero-mockup.svg` | Custom Workflow Automation | Business-Facing Cross-Department Process Board | SVG (`640x480`) |
+| `/public/images/products/custom-workflow-automation/approval-gates-preview.svg` | Custom Workflow Automation | Role-Based Approval Checkpoints & Audit Trail | SVG (`640x400`) |
+| `/public/images/products/custom-workflow-automation/connected-apps-preview.svg` | Custom Workflow Automation | Harmonized HR, Finance & CRM Synchronization | SVG (`640x400`) |
+
+---
+
+## 4. Typography & Iconography Licensing
+
+- **Typography**: Self-hosted `Space Grotesk` and `Inter` variable `.woff2` fonts via official `@fontsource-variable` packages, licensed under **SIL Open Font License 1.1** (`/public/fonts/OFL-LICENSES.txt`).
+- **Iconography**: Official `lucide` ESM vector icons, licensed under the **ISC License**.
+- **3D Engine & Motion**: `three` (`MIT License`) and `gsap` (`GSAP Standard "No Charge" Web License`).

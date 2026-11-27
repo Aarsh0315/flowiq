@@ -1,7 +1,12 @@
 @props([
     'navigation' => [],
     'featuredProducts' => [],
+    'allProducts' => [],
 ])
+
+@php
+    $dropdownProducts = ! empty($allProducts) ? $allProducts : $featuredProducts;
+@endphp
 
 <header
     data-navbar
@@ -59,27 +64,27 @@
                     id="nav-products-dropdown"
                     role="region"
                     aria-label="FlowIQ Products Menu"
-                    class="hidden absolute left-1/2 top-full mt-2.5 w-[560px] -translate-x-1/2 rounded-2xl p-4 flowiq-dropdown"
+                    class="hidden absolute left-1/2 top-full mt-2.5 w-[620px] -translate-x-1/2 rounded-2xl p-4 flowiq-dropdown"
                 >
                     <div class="mb-3 flex items-center justify-between border-b border-[var(--border-subtle)] pb-2.5">
                         <div>
                             <p class="font-display text-xs font-bold uppercase tracking-wider text-[var(--accent-primary)]">
-                                Featured Product Portfolio
+                                Complete Product Portfolio (10)
                             </p>
                             <p class="text-xs text-[var(--text-secondary)]">
-                                Intelligent automation &amp; AI products currently in development
+                                Intelligent automation &amp; AI products in development and concept preview
                             </p>
                         </div>
                         <a
                             href="{{ route('products.index') }}"
                             class="text-xs font-semibold text-[var(--accent-primary)] hover:underline"
                         >
-                            View All (10) →
+                            Catalogue View →
                         </a>
                     </div>
 
-                    <div class="grid grid-cols-2 gap-1.5">
-                        @foreach ($featuredProducts as $product)
+                    <div class="grid grid-cols-2 gap-1">
+                        @foreach ($dropdownProducts as $product)
                             @php
                                 $productHref = ! empty($product['has_dedicated_page'])
                                     ? route('products.show', $product['slug'])
@@ -87,24 +92,17 @@
                             @endphp
                             <a
                                 href="{{ $productHref }}"
-                                class="group flex items-start gap-3 rounded-xl p-2.5 transition-colors hover:bg-[var(--bg-subtle)]"
+                                class="group flex items-start gap-2.5 rounded-xl p-2 transition-colors hover:bg-[var(--bg-subtle)]"
                             >
-                                <span class="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[var(--bg-badge)] text-[var(--accent-primary)]">
-                                    <i data-lucide="{{ $product['icon'] }}" class="h-4 w-4"></i>
+                                <span class="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-[var(--bg-badge)] text-[var(--accent-primary)]">
+                                    <i data-lucide="{{ $product['icon'] }}" class="h-3.5 w-3.5"></i>
                                 </span>
                                 <span class="min-w-0 flex-1">
-                                    <span class="flex items-center justify-between gap-1">
-                                        <span class="truncate text-xs font-bold text-[var(--text-primary)] group-hover:text-[var(--accent-primary)]">
-                                            {{ $product['name'] }}
-                                        </span>
-                                        @if (! empty($product['has_dedicated_page']))
-                                            <span class="shrink-0 rounded-full bg-[#10B981]/15 px-1.5 py-0.5 text-[9px] font-semibold text-[#059669] dark:text-[#34D399]">
-                                                Showcase
-                                            </span>
-                                        @endif
+                                    <span class="block truncate text-xs font-bold text-[var(--text-primary)] group-hover:text-[var(--accent-primary)]">
+                                        {{ $product['name'] }}
                                     </span>
-                                    <span class="mt-0.5 line-clamp-1 block text-[11px] text-[var(--text-secondary)]">
-                                        {{ $product['headline'] }}
+                                    <span class="line-clamp-1 block text-[11px] text-[var(--text-secondary)]">
+                                        {{ $product['status'] }}
                                     </span>
                                 </span>
                             </a>
@@ -113,7 +111,7 @@
 
                     <div class="mt-3 flex items-center justify-between border-t border-[var(--border-subtle)] pt-3">
                         <a
-                            href="{{ route('demo.show', ['product' => 'whatsapp-automation']) }}"
+                            href="{{ route('demo.show') }}"
                             class="text-xs font-semibold text-[#059669] hover:underline dark:text-[#34D399]"
                         >
                             Book a Product Demo →
@@ -217,20 +215,31 @@
                 >
                     Home
                 </a>
-                <a
-                    href="{{ route('products.index') }}"
-                    class="flex items-center justify-between rounded-xl px-3.5 py-2.5 text-base font-medium text-[var(--text-primary)] hover:bg-[var(--bg-subtle)]"
-                >
-                    <span>Products</span>
-                    <span class="rounded-full bg-[var(--bg-badge)] px-2.5 py-0.5 text-xs font-semibold text-[var(--accent-primary)]">10 Concepts</span>
-                </a>
-                <a
-                    href="{{ route('products.show', 'whatsapp-automation') }}"
-                    class="flex items-center justify-between rounded-xl px-3.5 py-2 text-sm font-medium text-[var(--text-secondary)] hover:bg-[var(--bg-subtle)] hover:text-[var(--text-primary)]"
-                >
-                    <span>↳ WhatsApp Automation</span>
-                    <span class="rounded-full bg-[#10B981]/15 px-2 py-0.5 text-[10px] font-semibold text-[#059669] dark:text-[#34D399]">Showcase</span>
-                </a>
+                <details class="group rounded-xl">
+                    <summary class="flex cursor-pointer list-none items-center justify-between rounded-xl px-3.5 py-2.5 text-base font-medium text-[var(--text-primary)] hover:bg-[var(--bg-subtle)]">
+                        <span>Products</span>
+                        <span class="inline-flex items-center gap-1.5">
+                            <span class="rounded-full bg-[var(--bg-badge)] px-2.5 py-0.5 text-xs font-semibold text-[var(--accent-primary)]">10 Pages</span>
+                            <i data-lucide="chevron-down" class="h-4 w-4 text-[var(--text-secondary)] transition-transform duration-200 group-open:rotate-180"></i>
+                        </span>
+                    </summary>
+                    <div class="mt-1 space-y-0.5 border-l-2 border-[var(--border-subtle)] pl-4 ml-4">
+                        <a
+                            href="{{ route('products.index') }}"
+                            class="block rounded-lg px-2.5 py-1.5 text-xs font-semibold text-[var(--accent-primary)] hover:bg-[var(--bg-subtle)]"
+                        >
+                            View Full Product Portfolio →
+                        </a>
+                        @foreach ($dropdownProducts as $product)
+                            <a
+                                href="{{ ! empty($product['has_dedicated_page']) ? route('products.show', $product['slug']) : (route('products.index') . '#product-' . $product['slug']) }}"
+                                class="block rounded-lg px-2.5 py-1.5 text-xs font-medium text-[var(--text-secondary)] hover:bg-[var(--bg-subtle)] hover:text-[var(--text-primary)]"
+                            >
+                                {{ $product['name'] }}
+                            </a>
+                        @endforeach
+                    </div>
+                </details>
                 <a
                     href="{{ route('demo.show') }}"
                     class="rounded-xl px-3.5 py-2.5 text-base font-medium text-[var(--text-primary)] hover:bg-[var(--bg-subtle)]"

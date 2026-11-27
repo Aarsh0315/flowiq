@@ -83,14 +83,27 @@
                         <div>
                             {{-- Product Illustration Frame --}}
                             <div class="relative overflow-hidden border-b border-[var(--border-subtle)] bg-[var(--bg-secondary)] p-4">
-                                <img
-                                    src="{{ $product['image'] }}"
-                                    alt="{{ $product['image_alt'] }}"
-                                    width="640"
-                                    height="400"
-                                    loading="lazy"
-                                    class="h-auto w-full rounded-2xl object-cover transition-transform duration-300 group-hover:scale-[1.015]"
-                                >
+                                @if (! empty($product['has_dedicated_page']))
+                                    <a href="{{ route('products.show', $product['slug']) }}" class="block focus:outline-none">
+                                        <img
+                                            src="{{ $product['image'] }}"
+                                            alt="{{ $product['image_alt'] }}"
+                                            width="640"
+                                            height="400"
+                                            loading="lazy"
+                                            class="h-auto w-full rounded-2xl object-cover transition-transform duration-300 group-hover:scale-[1.015]"
+                                        >
+                                    </a>
+                                @else
+                                    <img
+                                        src="{{ $product['image'] }}"
+                                        alt="{{ $product['image_alt'] }}"
+                                        width="640"
+                                        height="400"
+                                        loading="lazy"
+                                        class="h-auto w-full rounded-2xl object-cover transition-transform duration-300 group-hover:scale-[1.015]"
+                                    >
+                                @endif
                             </div>
 
                             {{-- Product Content --}}
@@ -107,7 +120,13 @@
                                 </div>
 
                                 <h2 class="mt-3 font-display text-2xl font-bold text-[var(--text-primary)]">
-                                    {{ $product['name'] }}
+                                    @if (! empty($product['has_dedicated_page']))
+                                        <a href="{{ route('products.show', $product['slug']) }}" class="transition-colors hover:text-[var(--accent-primary)]">
+                                            {{ $product['name'] }}
+                                        </a>
+                                    @else
+                                        {{ $product['name'] }}
+                                    @endif
                                 </h2>
 
                                 <p class="mt-1 font-display text-base font-semibold text-[var(--text-primary)]/85">

@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" fill="none">
+  <rect width="640" height="400" rx="22" fill="#F8FAFC"/>
+  <rect x="24" y="22" width="306" height="26" rx="13" fill="#F5F3FF" stroke="#DDD6FE"/>
+  <text x="40" y="39" font-family="Inter, system-ui, sans-serif" font-size="10.5" font-weight="600" fill="#6D28D9">Concept Preview · Real-Time Inventory Guardrails</text>
+
+  <rect x="32" y="68" width="576" height="304" rx="22" fill="#FFFFFF" stroke="#E2E8F0"/>
+  <text x="58" y="102" font-family="Space Grotesk, system-ui, sans-serif" font-size="16" font-weight="700" fill="#0F172A">Keep Storefronts, Warehouses &amp; Supplier Alerts Aligned</text>
+
+  <rect x="58" y="128" width="250" height="214" rx="16" fill="#F8FAFC" stroke="#CBD5E1"/>
+  <text x="76" y="156" font-family="Inter, system-ui, sans-serif" font-size="10" font-weight="700" fill="#7C3AED">STOCK SYNCHRONIZATION</text>
+  <text x="76" y="182" font-family="Inter, system-ui, sans-serif" font-size="11.5" fill="#0F172A">• Direct Web Storefront</text>
+  <text x="76" y="206" font-family="Inter, system-ui, sans-serif" font-size="11.5" fill="#0F172A">• B2B Wholesale Portal</text>
+  <text x="76" y="230" font-family="Inter, system-ui, sans-serif" font-size="11.5" fill="#0F172A">• Central Warehouse DB</text>
+  <text x="76" y="258" font-family="Inter, system-ui, sans-serif" font-size="11" font-weight="600" fill="#059669">Unified Available-to-Promise</text>
+
+  <rect x="332" y="128" width="250" height="214" rx="16" fill="#0F172A"/>
+  <text x="350" y="156" font-family="Inter, system-ui, sans-serif" font-size="10" font-weight="700" fill="#FCD34D">LOW-STOCK REORDER RULE</text>
+  <text x="350" y="184" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="600" fill="#FFFFFF">SKU-219 Below Safety Threshold</text>
+  <text x="350" y="210" font-family="Inter, system-ui, sans-serif" font-size="11" fill="#CBD5E1">Remaining: 12 units (Threshold: 15)</text>
+  <rect x="350" y="252" width="214" height="54" rx="10" fill="#1E293B"/>
+  <text x="366" y="274" font-family="Inter, system-ui, sans-serif" font-size="10.5" font-weight="600" fill="#6EE7B7">✓ Purchasing Team Alerted</text>
+  <text x="366" y="292" font-family="Inter, system-ui, sans-serif" font-size="10" fill="#94A3B8">Draft supplier PO prepared</text>
+</svg>

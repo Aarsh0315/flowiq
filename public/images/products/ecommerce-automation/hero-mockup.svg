@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" fill="none">
+  <defs>
+    <linearGradient id="ecBg" x1="0" y1="0" x2="640" y2="480" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F5F3FF"/>
+      <stop offset="60%" stop-color="#F8FAFC"/>
+      <stop offset="100%" stop-color="#EFF6FF"/>
+    </linearGradient>
+    <filter id="ecShadow" x="-8%" y="-8%" width="116%" height="120%">
+      <feDropShadow dx="0" dy="12" stdDeviation="16" flood-color="#0F172A" flood-opacity="0.08"/>
+    </filter>
+  </defs>
+
+  <rect width="640" height="480" rx="24" fill="url(#ecBg)"/>
+  <rect x="28" y="24" width="308" height="28" rx="14" fill="#FFFFFF" stroke="#E2E8F0"/>
+  <circle cx="44" cy="38" r="4.5" fill="#7C3AED"/>
+  <text x="56" y="42" font-family="Inter, system-ui, sans-serif" font-size="11" font-weight="600" fill="#334155">Concept Preview · Order &amp; Inventory Sync</text>
+
+  <g filter="url(#ecShadow)">
+    <rect x="52" y="68" width="536" height="370" rx="24" fill="#FFFFFF" stroke="#CBD5E1"/>
+    <rect x="52" y="68" width="536" height="58" rx="24" fill="#0F172A"/>
+    <rect x="52" y="102" width="536" height="24" fill="#0F172A"/>
+
+    <text x="80" y="102" font-family="Space Grotesk, system-ui, sans-serif" font-size="14" font-weight="700" fill="#FFFFFF">FlowIQ Commerce Operations Hub</text>
+    <rect x="424" y="84" width="138" height="26" rx="13" fill="#7C3AED" fill-opacity="0.25" stroke="#A78BFA" stroke-opacity="0.45"/>
+    <text x="493" y="101" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="10.5" font-weight="600" fill="#DDD6FE">Order #EC-8420</text>
+
+    <!-- Order Validation & Stock Split -->
+    <rect x="78" y="144" width="234" height="132" rx="16" fill="#F5F3FF" stroke="#DDD6FE"/>
+    <text x="96" y="168" font-family="Inter, system-ui, sans-serif" font-size="10" font-weight="700" fill="#6D28D9">STOREFRONT ORDER (FICTIONAL)</text>
+    <text x="96" y="192" font-family="Space Grotesk, system-ui, sans-serif" font-size="13" font-weight="700" fill="#0F172A">Buyer: Mira Deshpande</text>
+    <text x="96" y="214" font-family="Inter, system-ui, sans-serif" font-size="11" fill="#475569">• 2x Ergonomic Desk Lamp</text>
+    <text x="96" y="234" font-family="Inter, system-ui, sans-serif" font-size="11" fill="#475569">• Payment Verified · Paid</text>
+    <text x="96" y="256" font-family="Inter, system-ui, sans-serif" font-size="10.5" font-weight="600" fill="#059669">✓ Validated Immediately</text>
+
+    <rect x="328" y="144" width="234" height="132" rx="16" fill="#F8FAFC" stroke="#CBD5E1"/>
+    <text x="346" y="168" font-family="Inter, system-ui, sans-serif" font-size="10" font-weight="700" fill="#2563EB">MULTI-CHANNEL INVENTORY</text>
+    <text x="346" y="192" font-family="Space Grotesk, system-ui, sans-serif" font-size="13" font-weight="700" fill="#0F172A">SKU-409 Stock Adjusted</text>
+    <text x="346" y="214" font-family="Inter, system-ui, sans-serif" font-size="11" fill="#475569">• Online Store: 44 → 42 units</text>
+    <text x="346" y="234" font-family="Inter, system-ui, sans-serif" font-size="11" fill="#475569">• Marketplace: Synced (42)</text>
+    <text x="346" y="256" font-family="Inter, system-ui, sans-serif" font-size="10.5" font-weight="600" fill="#2563EB">✓ Overselling Prevented</text>
+
+    <!-- Fulfillment & Buyer Notification Bar -->
+    <rect x="78" y="294" width="484" height="120" rx="16" fill="#0F172A"/>
+    <text x="100" y="320" font-family="Inter, system-ui, sans-serif" font-size="10" font-weight="700" fill="#A78BFA">FULFILMENT &amp; PROACTIVE BUYER UPDATE</text>
+    <text x="100" y="346" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="600" fill="#FFFFFF">Pick-List Dispatched to West Hub · Courier AWB Generated</text>
+    <text x="100" y="370" font-family="Inter, system-ui, sans-serif" font-size="11" fill="#6EE7B7">✓ Customer notified automatically with dispatch &amp; tracking link</text>
+    <text x="100" y="392" font-family="Inter, system-ui, sans-serif" font-size="10.5" fill="#94A3B8">Accounting invoice draft queued in parallel.</text>
+  </g>
+</svg>

@@ -293,9 +293,10 @@ class AdminFoundationTest extends TestCase
 
         $this->get('/admin/leads')->assertOk()->assertSee('Create Lead')->assertSee('Kanban');
 
+        $this->get('/admin/products')->assertOk()->assertSee('Product Catalogue');
+
         // Remaining sidebar modules render their Coming Soon previews.
         $comingSoonModules = [
-            'products' => 'Products',
             'settings' => 'Website Settings',
             'activity-logs' => 'Activity Logs',
             'profile' => 'Admin Profile',

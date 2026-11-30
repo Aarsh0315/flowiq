@@ -283,4 +283,9 @@ class DemoRequest extends Model
     {
         return $this->hasOne(LeadSource::class, 'demo_request_id');
     }
+
+    public function product(): BelongsTo
+    {
+        return $this->belongsTo(Product::class, 'interested_product', 'slug');
+    }
 }

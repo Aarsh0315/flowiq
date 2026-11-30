@@ -6,6 +6,7 @@ use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\DemoRequestController;
 use App\Http\Controllers\Admin\LeadController;
 use App\Http\Controllers\Admin\LeadFollowUpController;
+use App\Http\Controllers\Admin\ProductController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -72,10 +73,17 @@ Route::middleware(['auth', 'admin'])->group(function (): void {
             ->whereNumber(['lead', 'followUp'])->name('follow-ups.update');
     });
 
+    Route::prefix('products')->name('products.')->group(function (): void {
+        Route::get('/', [ProductController::class, 'index'])->name('index');
+        Route::get('/{product}', [ProductController::class, 'show'])->name('show');
+        Route::get('/{product}/edit', [ProductController::class, 'edit'])->name('edit');
+        Route::patch('/{product}', [ProductController::class, 'update'])->name('update');
+        Route::patch('/{product}/publication', [ProductController::class, 'publication'])->name('publication');
+    });
+
     // Unfinished Sidebar Modules (Coming Soon)
     Route::get('/{module}', [DashboardController::class, 'module'])
         ->whereIn('module', [
-            'products',
             'settings',
             'activity-logs',
             'profile',

@@ -18,7 +18,8 @@ class LandingPageContentService
         return [
             'seo' => $this->getSeoMetadata(),
             'navigation' => $this->getNavigation(),
-            'featuredProducts' => $this->productService->getPortfolioProducts(),
+            'featuredProducts' => array_values(array_filter($this->productService->getPortfolioProducts(),
+                fn (array $product): bool => $product['is_featured'])),
             'products' => $publicProducts,
             'workflows' => HomepageExperience::WORKFLOWS,
             'applications' => HomepageExperience::APPLICATIONS,

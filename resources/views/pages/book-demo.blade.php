@@ -68,6 +68,9 @@
                     </div>
                 @endif
 
+                @if (! $products)
+                    <p class="sales-feedback" id="flowiq-book-demo-form">Demo requests are currently unavailable. <a href="{{ route('contact.index') }}">Contact our team</a> to discuss your needs.</p>
+                @else
                 <form
                     id="flowiq-book-demo-form"
                     method="POST"
@@ -308,6 +311,7 @@
                         </button>
                     </div>
                 </form>
+                @endif
             </div>
         </div>
     </section>

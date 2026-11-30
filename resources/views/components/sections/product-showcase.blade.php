@@ -7,9 +7,10 @@
                 <p class="marketing-kicker">The product suite</p>
                 <h2 id="showcase-heading">Every channel.<br>One clearer next step.</h2>
             </div>
-            <p class="marketing-lede">Five products in development for the places your customers already reach you.</p>
+            <p class="marketing-lede">Explore products for the places your customers already reach you.</p>
         </div>
 
+        @if ($products)
         <div class="marketing-showcase marketing-charcoal" data-tab-group>
             <div role="tablist" aria-label="FlowIQ products" class="marketing-tabs showcase-tabs">
                 @foreach ($products as $product)
@@ -36,5 +37,8 @@
                 </div>
             @endforeach
         </div>
+        @else
+            <a class="marketing-button marketing-button--pink" href="{{ route('products.index') }}">Browse Products</a>
+        @endif
     </div>
 </section>

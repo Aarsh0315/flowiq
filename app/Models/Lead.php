@@ -98,4 +98,9 @@ class Lead extends Model
         return $this->estimated_value_minor === null ? null
             : $this->currency.' '.self::formatMinor($this->estimated_value_minor);
     }
+
+    public function product(): BelongsTo
+    {
+        return $this->belongsTo(Product::class, 'interested_product', 'slug');
+    }
 }

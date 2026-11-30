@@ -7,7 +7,7 @@
             <div class="product-hero-copy catalogue-intro-copy">
                 <p class="marketing-kicker"><span class="marketing-status-dot" aria-hidden="true"></span> FlowIQ product suite</p>
                 <h1 id="catalogue-heading">Explore FlowIQ products.</h1>
-                <p class="marketing-lede">Five automation concepts for the conversations and enquiries your team handles every day.</p>
+                <p class="marketing-lede">Explore automation products for the conversations and enquiries your team handles every day.</p>
                 <div class="product-actions">
                     <a href="#product-catalogue" class="marketing-button marketing-button--pink">Explore Products</a>
                     <a href="{{ route('demo.show') }}" class="marketing-button marketing-button--outline">Book a Demo</a>
@@ -17,7 +17,7 @@
     </section>
 
     <section id="product-catalogue" class="marketing-wrap catalogue-grid" aria-label="FlowIQ products">
-        @foreach ($products as $product)
+        @forelse ($products as $product)
             <article class="catalogue-card" id="product-{{ $product['slug'] }}">
                 <div class="catalogue-preview marketing-charcoal marketing-dots">
                     <x-products.portfolio-preview :product="$product" />
@@ -36,7 +36,9 @@
                     @endif
                 </div>
             </article>
-        @endforeach
+        @empty
+            <p class="marketing-lede">No products are currently listed. <a href="{{ route('contact.index') }}">Contact us</a> to discuss your needs.</p>
+        @endforelse
     </section>
 
     <section class="catalogue-use-cases" aria-labelledby="catalogue-use-cases-heading">

@@ -26,7 +26,7 @@ class MilestoneCProductShowcaseTest extends TestCase
         $ig->assertStatus(200);
         $ig->assertSee('Turn engagement into opportunities.', false);
         $ig->assertSee('Intelligent Instagram automation designed to simplify customer interactions, capture enquiries and support meaningful conversations.', false);
-        $ig->assertSee('Concept Preview', false);
+        $ig->assertSee('Planned', false);
         $ig->assertSee('/images/ecosystem/instagram.svg', false);
         $ig->assertSee('Comment-to-DM automation', false);
         $ig->assertSee('Fictional simulation', false);

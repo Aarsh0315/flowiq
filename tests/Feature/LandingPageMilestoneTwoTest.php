@@ -42,7 +42,7 @@ class LandingPageMilestoneTwoTest extends TestCase
         }
 
         $response->assertSee('In Development', false);
-        $response->assertSee('Concept Preview', false);
+        $response->assertSee('Planned', false);
     }
 
     public function test_dark_theme_public_mockups_and_preserved_internal_illustrations_exist_on_disk(): void

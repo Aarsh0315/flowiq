@@ -137,9 +137,9 @@ class AdminDashboardService
                 'key' => 'products',
                 'label' => 'Products',
                 'icon' => 'boxes',
-                'route' => 'admin.modules.show',
-                'params' => ['module' => 'products'],
-                'coming_soon' => true,
+                'route' => 'admin.products.index',
+                'params' => [],
+                'coming_soon' => false,
                 'badge_count' => 0,
             ],
             [
@@ -242,7 +242,9 @@ class AdminDashboardService
                 ->all();
         }
 
-        $publicProducts = $this->productService->getAllProducts();
+        $publicSlugs = $this->productService->getPublicSlugs();
+        $interestProducts = array_values(array_filter($this->productService->getInternalProducts(),
+            fn (array $product) => in_array($product['slug'], $publicSlugs, true) || isset($countsByProduct[$product['slug']])));
         $productInterestItems = array_map(function (array $product) use ($countsByProduct, $totalDemoRequests): array {
             $slug = $product['slug'];
             $count = (int) ($countsByProduct[$slug] ?? 0);
@@ -257,7 +259,7 @@ class AdminDashboardService
                 'count' => $count,
                 'percentage' => $percentage,
             ];
-        }, $publicProducts);
+        }, $interestProducts);
 
         return [
             'leadSummary' => $leadSummary,
@@ -475,17 +477,6 @@ class AdminDashboardService
     public function getModulePlaceholder(string $module): ?array
     {
         $modules = [
-            'products' => [
-                'key' => 'products',
-                'title' => 'Products',
-                'icon' => 'boxes',
-                'summary' => 'Visibility, status, and metadata management for FlowIQ’s product portfolio.',
-                'planned_capabilities' => [
-                    'Toggle public visibility and development status badges',
-                    'Manage product headlines, descriptions, and SEO metadata',
-                    'Inspect per-product demo interest counts',
-                ],
-            ],
             'settings' => [
                 'key' => 'settings',
                 'title' => 'Website Settings',

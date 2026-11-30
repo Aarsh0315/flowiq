@@ -39,7 +39,7 @@
     data-product-demo-mode="{{ $demoUi }}"
     class="scroll-mt-24 border-y border-[var(--border-subtle)] bg-[var(--bg-secondary)] py-20 sm:py-24 lg:py-28"
 >
-    <script type="application/json" data-product-demo-config>{!! json_encode($scenarios, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) !!}</script>
+    <script type="application/json" data-product-demo-config>{!! json_encode($scenarios, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG) !!}</script>
 
     <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {{-- Header & Simulation Disclosure --}}

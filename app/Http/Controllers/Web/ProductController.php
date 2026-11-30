@@ -25,7 +25,7 @@ class ProductController extends Controller
     {
         $seo = [
             'title' => 'Products — FlowIQ | Intelligent Customer & Inbox Automation',
-            'description' => 'Explore the five intelligent automation products FlowIQ is developing across WhatsApp, Instagram, AI Chatbots, Email Automation, and AI Voice Agents.',
+            'description' => 'Explore FlowIQ products for customer communication and everyday business automation.',
             'canonical' => rtrim((string) config('app.url', 'https://flowiq.test'), '/') . '/products',
             'og_type' => 'website',
             'site_name' => 'FlowIQ',

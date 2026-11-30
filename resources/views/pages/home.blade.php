@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
 @section('content')
-    <x-sections.workflow-hero :products="array_values(array_filter($featuredProducts, fn ($product) => isset($workflows[$product['slug']])))" :workflows="$workflows" />
+    <x-sections.workflow-hero :products="array_values(array_filter($products, fn ($product) => isset($workflows[$product['slug']])))" :workflows="$workflows" />
 
     <section class="marketing-intro">
         <div class="marketing-wrap marketing-intro-grid">
@@ -93,16 +93,19 @@
         </div>
     </section>
 
-    <x-sections.customer-use-case-strip :products="$featuredProducts" :workflows="$workflows" />
+    @if ($products)
+        <x-sections.customer-use-case-strip :products="$products" :workflows="$workflows" />
+    @endif
 
     <section class="marketing-workflow-cta marketing-dots" aria-labelledby="marketing-workflow-cta-heading">
         <div class="marketing-wrap">
             <p class="marketing-kicker">Plan your first workflow</p>
             <h2 id="marketing-workflow-cta-heading">What would you automate first?</h2>
             <p class="marketing-lede">Choose a product to see how a sample customer request could move from enquiry to follow-up.</p>
+            @if ($products)
             <div class="marketing-workflow-examples" data-tab-group>
                 <div class="marketing-tabs" role="tablist" aria-label="Automation examples">
-                    @foreach (array_slice($featuredProducts, 0, 5) as $product)
+                    @foreach (array_slice($products, 0, 5) as $product)
                         @php($example = $workflows[$product['slug']] ?? null)
                         <button type="button" role="tab" id="first-tab-{{ $product['slug'] }}" aria-controls="first-panel-{{ $product['slug'] }}"
                             aria-selected="{{ $loop->first ? 'true' : 'false' }}" tabindex="{{ $loop->first ? '0' : '-1' }}">
@@ -110,7 +113,7 @@
                         </button>
                     @endforeach
                 </div>
-                @foreach (array_slice($featuredProducts, 0, 5) as $product)
+                @foreach (array_slice($products, 0, 5) as $product)
                     @php($example = $workflows[$product['slug']] ?? null)
                     <div class="marketing-workflow-cta-grid" role="tabpanel" id="first-panel-{{ $product['slug'] }}"
                         aria-labelledby="first-tab-{{ $product['slug'] }}" @if (! $loop->first) hidden @endif>
@@ -129,6 +132,7 @@
                     </div>
                 @endforeach
             </div>
+            @endif
         </div>
     </section>
 @endsection

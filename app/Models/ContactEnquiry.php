@@ -172,4 +172,9 @@ class ContactEnquiry extends Model
     {
         return $this->hasOne(LeadSource::class, 'contact_enquiry_id');
     }
+
+    public function product(): BelongsTo
+    {
+        return $this->belongsTo(Product::class, 'related_product', 'slug');
+    }
 }

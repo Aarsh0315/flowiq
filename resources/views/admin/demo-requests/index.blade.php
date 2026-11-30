@@ -133,10 +133,8 @@
                         <label for="demo_filter_product" class="sr-only">Filter by product</label>
                         <select id="demo_filter_product" name="product" class="admin-input text-xs">
                             <option value="">All products</option>
-                            @foreach (config('products.public_slugs', []) as $slug)
-                                @if (isset($productMap[$slug]))
-                                    <option value="{{ $slug }}" @selected($filters['product'] === $slug)>{{ $productMap[$slug] }}</option>
-                                @endif
+                            @foreach ($productMap as $slug => $name)
+                                <option value="{{ $slug }}" @selected($filters['product'] === $slug)>{{ $name }}</option>
                             @endforeach
                         </select>
                     </div>

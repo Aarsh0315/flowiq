@@ -394,7 +394,7 @@ class DemoRequestController extends Controller
         $rawRead = is_string($request->query('read')) ? trim($request->query('read')) : '';
         $read = in_array($rawRead, ['unread', 'read'], true) ? $rawRead : '';
 
-        $validSlugs = config('products.public_slugs', []);
+        $validSlugs = array_keys($this->productNameMap());
         $rawProduct = is_string($request->query('product')) ? trim($request->query('product')) : '';
         $product = in_array($rawProduct, $validSlugs, true) ? $rawProduct : '';
 

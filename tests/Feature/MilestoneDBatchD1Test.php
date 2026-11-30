@@ -32,7 +32,7 @@ class MilestoneDBatchD1Test extends TestCase
     {
         $matrix = [
             'ai-voice-agents' => [
-                'status' => 'Concept Preview',
+                'status' => 'Planned',
                 'voice_preview' => 'data-voice-demo',
             ],
             'ai-chatbots-and-assistants' => [
@@ -40,7 +40,7 @@ class MilestoneDBatchD1Test extends TestCase
                 'preview' => 'data-bot-demo',
             ],
             'email-automation' => [
-                'status' => 'Concept Preview',
+                'status' => 'Planned',
                 'email_preview' => 'data-em-demo',
             ],
         ];

@@ -2,6 +2,7 @@
 
 namespace App\Services\Content;
 
+use App\Models\Product;
 use App\Services\Content\Products\BatchD1CommunicationData;
 use App\Services\Content\Products\ChatbotAutomationData;
 use App\Services\Content\Products\EmailAutomationData;
@@ -13,17 +14,17 @@ use App\Services\Content\Products\VoiceAutomationData;
 class ProductContentService
 {
     /**
-     * Returns the centrally configured list of publicly visible product slugs.
+     * Return the database-managed public product slugs.
      */
     public function getPublicSlugs(): array
     {
-        return config('products.public_slugs', []);
+        return array_column($this->getAllProducts(), 'slug');
     }
 
     /**
-     * Complete internal product catalogue (all 11 configurations preserved for future phases).
+     * Original catalogue and presentation defaults used by the importer.
      */
-    public function getInternalProducts(): array
+    public function getConfiguredProducts(): array
     {
         return [
             [
@@ -146,7 +147,7 @@ class ProductContentService
                 ],
                 'target_integrations' => ['Business Telephony', 'Calendar Systems', 'CRM Activity Logs'],
             ],
-            // Preserved internal product configurations (hidden from public website via config/products.php)
+            // Preserved internal product configurations (initially hidden by the catalogue importer)
             [
                 'number' => '06',
                 'slug' => 'crm-automation',
@@ -270,43 +271,55 @@ class ProductContentService
         ];
     }
 
-    /**
-     * Returns ONLY the publicly enabled products in the exact order defined in `config/products.php`.
-     */
-    public function getAllProducts(): array
+    public function getInternalProducts(): array
     {
-        $publicSlugs = $this->getPublicSlugs();
-        $bySlug = [];
-        foreach ($this->getInternalProducts() as $product) {
-            $bySlug[$product['slug']] = $product;
-        }
-
-        $ordered = [];
-        foreach ($publicSlugs as $idx => $slug) {
-            if (isset($bySlug[$slug])) {
-                $item = $bySlug[$slug];
-                $item['number'] = str_pad((string) ($idx + 1), 2, '0', STR_PAD_LEFT);
-                $ordered[] = $item;
-            }
-        }
-
-        return $ordered;
+        return $this->catalogue(false);
     }
 
-    /**
-     * Public product summaries with the data used by their catalogue previews.
-     */
+    public function getAllProducts(): array
+    {
+        return $this->catalogue(true);
+    }
+
+    private function catalogue(bool $publicOnly): array
+    {
+        $configured = array_column($this->getConfiguredProducts(), null, 'slug');
+        $products = Product::query()->when($publicOnly, fn ($query) => $query->where('is_visible', true))
+            ->inDisplayOrder()->get();
+
+        $catalogue = [];
+        foreach ($products as $product) {
+            $base = $configured[$product->slug] ?? null;
+            if ($publicOnly && empty($base['has_dedicated_page'])) {
+                continue;
+            }
+
+            $catalogue[] = array_replace($base ?? [], [
+                'number' => str_pad((string) (count($catalogue) + 1), 2, '0', STR_PAD_LEFT),
+                'slug' => $product->slug,
+                'name' => $product->name,
+                'short_description' => $product->short_description,
+                'detailed_description' => $product->detailed_description,
+                'status' => Product::STATUSES[$product->development_status],
+                'is_featured' => $product->is_featured,
+                'seo_title' => $product->seo_title,
+                'meta_description' => $product->meta_description,
+            ]);
+        }
+
+        return $catalogue;
+    }
+
     public function getPortfolioProducts(): array
     {
-        return array_map(
-            fn (array $product) => $this->getPublishedProductDetail($product['slug']) ?? $product,
-            $this->getAllProducts()
-        );
+        $products = $this->getAllProducts();
+
+        return array_map(fn (array $product) => $this->publishedDetail($product, $products) ?? $product, $products);
     }
 
     public function getFeaturedProducts(): array
     {
-        return $this->getAllProducts();
+        return array_values(array_filter($this->getAllProducts(), fn (array $product): bool => $product['is_featured']));
     }
 
     public function getProductBySlug(?string $slug, bool $publicOnly = true): ?array
@@ -344,17 +357,24 @@ class ProductContentService
      */
     public function getPublishedProductDetail(string $slug): ?array
     {
-        if (! in_array($slug, $this->getPublicSlugs(), true)) {
-            return null;
-        }
+        $public = $this->getAllProducts();
+        $product = array_column($public, null, 'slug')[$slug] ?? null;
 
-        $baseProduct = $this->getProductBySlug($slug, true);
-        if (! $baseProduct || empty($baseProduct['has_dedicated_page'])) {
-            return null;
-        }
+        return $product ? $this->publishedDetail($product, $public) : null;
+    }
 
+    public function hasConfiguredPage(string $slug): bool
+    {
+        return ! empty(array_column($this->getConfiguredProducts(), null, 'slug')[$slug]['has_dedicated_page']);
+    }
+
+    /**
+     * Compose the original presentation content for import and public rendering.
+     */
+    public function buildConfiguredDetail(array $baseProduct, array $publicProducts): ?array
+    {
+        $slug = $baseProduct['slug'];
         $appUrl = rtrim((string) config('app.url', 'https://flowiq.test'), '/');
-        $publicProducts = $this->getAllProducts();
 
         $detail = null;
         if ($slug === 'whatsapp-automation') {
@@ -375,15 +395,29 @@ class ProductContentService
             $detail = $d3;
         }
 
+        return $detail;
+    }
+
+    private function publishedDetail(array $product, array $publicProducts): ?array
+    {
+        $detail = $this->buildConfiguredDetail($product, $publicProducts);
         if (! $detail) {
             return null;
         }
 
-        // Sanitize related_products & integrations so hidden products or internal website build tech never leak publicly
-        $detail['related_products'] = array_values(array_filter(
-            $detail['related_products'] ?? [],
-            fn (array $p): bool => in_array($p['slug'], $this->getPublicSlugs(), true) && $p['slug'] !== $slug
-        ));
+        $detail['hero']['description'] = $product['detailed_description'];
+        $detail['hero']['eyebrow'] = $product['name'] . ' · ' . $product['status'];
+        $detail['seo']['title'] = $product['seo_title'];
+        $detail['seo']['description'] = $product['meta_description'];
+
+        $visible = array_column($publicProducts, null, 'slug');
+        $related = [];
+        foreach ($detail['related_products'] ?? [] as $item) {
+            if ($item['slug'] !== $product['slug'] && isset($visible[$item['slug']])) {
+                $related[] = $visible[$item['slug']];
+            }
+        }
+        $detail['related_products'] = $related;
 
         $forbiddenInternalTech = ['laravel', 'php', 'mysql', 'python', 'docker', 'playwright', 'tailwind', 'vite', 'three.js', 'gsap', 'n8n', 'make', 'zapier'];
         if (! empty($detail['integrations'])) {

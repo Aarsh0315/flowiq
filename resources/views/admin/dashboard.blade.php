@@ -211,7 +211,7 @@
             {{-- Product Interest Chart (Live from Demo Requests) --}}
             <x-admin.card
                 title="Product Interest"
-                subtitle="Demo request distribution across FlowIQ’s five products"
+                subtitle="Demo request distribution across FlowIQ products"
                 class="lg:col-span-5"
             >
                 <x-slot:headerActions>

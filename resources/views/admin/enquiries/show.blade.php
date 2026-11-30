@@ -19,6 +19,8 @@
             </a>
 
             <div class="flex flex-wrap items-center gap-2">
+                <x-admin.lead-source-action :submission="$enquiry" type="enquiry" />
+
                 <form method="POST" action="{{ route('admin.enquiries.toggle-read', $enquiry->id) }}">
                     @csrf
                     @method('PATCH')

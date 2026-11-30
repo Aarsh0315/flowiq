@@ -6,6 +6,7 @@ use Database\Factories\DemoRequestFactory;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Str;
@@ -276,5 +277,10 @@ class DemoRequest extends Model
     public function notesAuthor(): BelongsTo
     {
         return $this->belongsTo(User::class, 'notes_updated_by');
+    }
+
+    public function leadSource(): HasOne
+    {
+        return $this->hasOne(LeadSource::class, 'demo_request_id');
     }
 }

@@ -25,6 +25,7 @@ import {
     Inbox,
     Layers,
     LayoutDashboard,
+    Link,
     Lock,
     LogOut,
     Mail,
@@ -76,6 +77,7 @@ const ADMIN_ICONS = {
     Inbox,
     Layers,
     LayoutDashboard,
+    Link,
     Lock,
     LogOut,
     Mail,
@@ -441,8 +443,26 @@ function initActionMenusAndConfirmDialog() {
     });
 }
 
+function initLeadStageForms() {
+    document.querySelectorAll('[data-lead-stage-form]').forEach((form) => {
+        const stage = form.querySelector('[data-lead-stage-select]');
+        const reason = form.querySelector('[data-lead-lost-reason]');
+        const field = reason.querySelector('textarea');
+
+        function updateReason() {
+            const lost = stage.value === 'lost';
+            reason.hidden = !lost;
+            field.required = lost;
+        }
+
+        stage.addEventListener('change', updateReason);
+        updateReason();
+    });
+}
+
 document.addEventListener('DOMContentLoaded', () => {
     initAdminIcons();
+    initLeadStageForms();
     initAdminThemeToggle();
     initSidebarControls();
     initPasswordVisibilityToggles();

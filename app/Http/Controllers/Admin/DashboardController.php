@@ -24,7 +24,7 @@ class DashboardController extends Controller
             [
                 'pageTitle' => 'Dashboard — FlowIQ Admin',
                 'pageHeading' => 'Dashboard',
-                'pageSubheading' => 'Overview of enquiries, product demo requests, and lead activity.',
+                'pageSubheading' => 'Overview of enquiries, demo requests, leads, and follow-ups.',
             ]
         ));
     }

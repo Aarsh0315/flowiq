@@ -64,7 +64,7 @@ class ContactEnquiryController extends Controller
     {
         /** @var ContactEnquiry $enquiry */
         $enquiry = ContactEnquiry::withTrashed()
-            ->with('notesAuthor')
+            ->with(['notesAuthor', 'leadSource.lead'])
             ->findOrFail($id);
 
         if ($enquiry->isUnread() && ! $request->session()->pull('keep_unread_once', false)) {

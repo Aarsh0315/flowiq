@@ -12,7 +12,8 @@ use Illuminate\Support\Facades\Schema;
 class AdminDashboardService
 {
     public function __construct(
-        protected ProductContentService $productService
+        protected ProductContentService $productService,
+        protected LeadMetrics $leadMetrics
     ) {}
 
     /**
@@ -127,9 +128,9 @@ class AdminDashboardService
                 'key' => 'leads',
                 'label' => 'Leads',
                 'icon' => 'users',
-                'route' => 'admin.modules.show',
-                'params' => ['module' => 'leads'],
-                'coming_soon' => true,
+                'route' => 'admin.leads.index',
+                'params' => [],
+                'coming_soon' => false,
                 'badge_count' => 0,
             ],
             [
@@ -178,6 +179,7 @@ class AdminDashboardService
      */
     public function getDashboardData(): array
     {
+        $leadSummary = $this->leadMetrics->summary();
         $hasEnquiries = Schema::hasTable('contact_enquiries');
         $hasDemos = Schema::hasTable('demo_requests');
         $productMap = $this->productNameMap();
@@ -258,6 +260,7 @@ class AdminDashboardService
         }, $publicProducts);
 
         return [
+            'leadSummary' => $leadSummary,
             'productMap' => $productMap,
             'enquirySummary' => [
                 'total' => $totalEnquiries,
@@ -289,20 +292,46 @@ class AdminDashboardService
                     'footnote' => $newDemoRequests . ' new · ' . $upcomingScheduledDemos . ' upcoming scheduled',
                 ],
                 [
-                    'key' => 'new_leads',
-                    'label' => 'New Leads',
-                    'value' => 0,
-                    'icon' => 'user-plus',
-                    'badge' => '0 active',
-                    'footnote' => 'Awaiting inbound qualification pipeline',
+                    'label' => 'Total Leads',
+                    'value' => $leadSummary['total'],
+                    'icon' => 'users',
+                    'badge' => 'CRM',
+                    'footnote' => 'All stages in the lead workspace',
                 ],
                 [
-                    'key' => 'converted_leads',
+                    'label' => 'New Leads',
+                    'value' => $leadSummary['new'],
+                    'icon' => 'user-plus',
+                    'badge' => 'New',
+                    'footnote' => 'Awaiting first contact',
+                ],
+                [
+                    'label' => 'Active Leads',
+                    'value' => $leadSummary['active'],
+                    'icon' => 'activity',
+                    'badge' => 'Open',
+                    'footnote' => 'New through Negotiation',
+                ],
+                [
                     'label' => 'Converted Leads',
-                    'value' => 0,
+                    'value' => $leadSummary['converted'],
                     'icon' => 'user-check',
-                    'badge' => '0%',
-                    'footnote' => 'No converted lead records yet',
+                    'badge' => 'Inbound',
+                    'footnote' => 'Leads linked to an enquiry or demo request',
+                ],
+                [
+                    'label' => 'Upcoming Follow-ups',
+                    'value' => $leadSummary['followUps']['upcoming'],
+                    'icon' => 'calendar',
+                    'badge' => 'Pending',
+                    'footnote' => 'Scheduled reminders for administrators',
+                ],
+                [
+                    'label' => 'Overdue Follow-ups',
+                    'value' => $leadSummary['followUps']['overdue'],
+                    'icon' => 'clock',
+                    'badge' => 'Pending',
+                    'footnote' => 'Past-due reminders for administrators',
                 ],
             ],
             'enquiryActivity' => [
@@ -446,17 +475,6 @@ class AdminDashboardService
     public function getModulePlaceholder(string $module): ?array
     {
         $modules = [
-            'leads' => [
-                'key' => 'leads',
-                'title' => 'Leads',
-                'icon' => 'users',
-                'summary' => 'Unified commercial lead pipeline combining qualified enquiries and product demo prospects.',
-                'planned_capabilities' => [
-                    'Lead stage tracking from New to Qualified and Converted',
-                    'Owner assignment and follow-up reminders',
-                    'Source attribution across FlowIQ products',
-                ],
-            ],
             'products' => [
                 'key' => 'products',
                 'title' => 'Products',

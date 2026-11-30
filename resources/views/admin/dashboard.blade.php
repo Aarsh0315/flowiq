@@ -19,6 +19,7 @@
             </div>
 
             <div class="flex flex-wrap items-center gap-2 self-start sm:self-center">
+                <a href="{{ route('admin.leads.follow-ups.index') }}" class="rounded-xl px-3.5 py-2 text-xs font-semibold admin-btn-secondary">Follow-ups</a>
                 <a
                     href="{{ route('admin.demo-requests.index') }}"
                     class="inline-flex items-center gap-1.5 rounded-xl px-3.5 py-2 text-xs font-semibold admin-btn-primary"
@@ -29,7 +30,7 @@
             </div>
         </div>
 
-        {{-- 1. KPI Summary Grid (Live Total Enquiries & Total Demo Requests; New Leads & Converted Leads preserved) --}}
+        {{-- KPI Summary --}}
         <section aria-label="Key metrics" class="admin-kpi-grid">
             @foreach ($metrics as $metric)
                 <x-admin.stat-card
@@ -41,6 +42,8 @@
                 />
             @endforeach
         </section>
+
+        <x-admin.lead-pipeline-summary :summary="$leadSummary" />
 
         {{-- 2. Analytics Charts Row (Live Enquiry Activity & Live Product Interest Chart) --}}
         <div class="grid grid-cols-1 gap-6 lg:grid-cols-12">

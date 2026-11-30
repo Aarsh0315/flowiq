@@ -291,9 +291,10 @@ class AdminFoundationTest extends TestCase
             ->assertSee('Active Queue')
             ->assertSee('Export CSV');
 
+        $this->get('/admin/leads')->assertOk()->assertSee('Create Lead')->assertSee('Kanban');
+
         // Remaining sidebar modules render their Coming Soon previews.
         $comingSoonModules = [
-            'leads' => 'Leads',
             'products' => 'Products',
             'settings' => 'Website Settings',
             'activity-logs' => 'Activity Logs',

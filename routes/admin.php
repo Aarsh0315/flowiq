@@ -4,6 +4,8 @@ use App\Http\Controllers\Admin\AuthController;
 use App\Http\Controllers\Admin\ContactEnquiryController;
 use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\DemoRequestController;
+use App\Http\Controllers\Admin\LeadController;
+use App\Http\Controllers\Admin\LeadFollowUpController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -49,10 +51,30 @@ Route::middleware(['auth', 'admin'])->group(function (): void {
         Route::patch('/{id}/restore', [DemoRequestController::class, 'restore'])->whereNumber('id')->name('restore');
     });
 
+    Route::prefix('leads')->name('leads.')->group(function (): void {
+        Route::get('/', [LeadController::class, 'index'])->name('index');
+        Route::get('/create', [LeadController::class, 'create'])->name('create');
+        Route::post('/', [LeadController::class, 'store'])->name('store');
+        Route::get('/export', [LeadController::class, 'export'])->name('export');
+        Route::get('/follow-ups', [LeadFollowUpController::class, 'index'])->name('follow-ups.index');
+        Route::get('/convert/{type}/{id}', [LeadController::class, 'preflight'])
+            ->whereIn('type', ['enquiry', 'demo'])->whereNumber('id')->name('preflight');
+        Route::post('/convert/{type}/{id}', [LeadController::class, 'convert'])
+            ->whereIn('type', ['enquiry', 'demo'])->whereNumber('id')->name('convert');
+        Route::get('/{id}', [LeadController::class, 'show'])->whereNumber('id')->name('show');
+        Route::get('/{lead}/edit', [LeadController::class, 'edit'])->whereNumber('lead')->name('edit');
+        Route::patch('/{lead}', [LeadController::class, 'update'])->whereNumber('lead')->name('update');
+        Route::patch('/{lead}/status', [LeadController::class, 'status'])->whereNumber('lead')->name('status');
+        Route::delete('/{lead}', [LeadController::class, 'archive'])->whereNumber('lead')->name('archive');
+        Route::patch('/{id}/restore', [LeadController::class, 'restore'])->whereNumber('id')->name('restore');
+        Route::post('/{lead}/follow-ups', [LeadFollowUpController::class, 'store'])->whereNumber('lead')->name('follow-ups.store');
+        Route::patch('/{lead}/follow-ups/{followUp}', [LeadFollowUpController::class, 'update'])
+            ->whereNumber(['lead', 'followUp'])->name('follow-ups.update');
+    });
+
     // Unfinished Sidebar Modules (Coming Soon)
     Route::get('/{module}', [DashboardController::class, 'module'])
         ->whereIn('module', [
-            'leads',
             'products',
             'settings',
             'activity-logs',

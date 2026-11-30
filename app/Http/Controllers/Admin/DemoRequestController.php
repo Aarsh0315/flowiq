@@ -67,7 +67,7 @@ class DemoRequestController extends Controller
     {
         /** @var DemoRequest $demoRequest */
         $demoRequest = DemoRequest::withTrashed()
-            ->with('notesAuthor')
+            ->with(['notesAuthor', 'leadSource.lead'])
             ->findOrFail($id);
 
         if ($request->session()->get('keep_demo_unread_once') === $id) {

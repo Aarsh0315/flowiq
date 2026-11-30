@@ -4,6 +4,6 @@
     <div class="marketing-wrap">
         <h2 id="product-final-heading">{{ $heading }}</h2>
         <p class="marketing-lede">{{ $slot }}</p>
-        <a href="{{ route('demo.show', ['product' => $product['slug']]) }}" class="marketing-button marketing-button--pink">Book a Demo</a>
+        <a href="{{ route('demo.show', ['product' => $product['slug']]) }}" class="marketing-button marketing-button--pink">{{ $website['cta_text'] }}</a>
     </div>
 </section>

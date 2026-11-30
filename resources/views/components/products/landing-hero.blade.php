@@ -14,7 +14,7 @@
                 <h1 id="product-heading">{{ $product['hero']['headline'] }}</h1>
                 <p class="marketing-lede">{{ $product['hero']['description'] }}</p>
                 <div class="product-actions">
-                    <a href="{{ route('demo.show', ['product' => $product['slug']]) }}" class="marketing-button marketing-button--pink">Book a Demo</a>
+                    <a href="{{ route('demo.show', ['product' => $product['slug']]) }}" class="marketing-button marketing-button--pink">{{ $website['cta_text'] }}</a>
                     <a href="#interactive-demo" class="marketing-button marketing-button--outline">Explore Interactive Preview</a>
                 </div>
             </div>

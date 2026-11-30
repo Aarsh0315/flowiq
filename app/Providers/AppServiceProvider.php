@@ -2,10 +2,19 @@
 
 namespace App\Providers;
 
+use App\Models\ContactEnquiry;
+use App\Models\DemoRequest;
+use App\Models\Lead;
+use App\Models\LeadFollowUp;
+use App\Models\LeadSource;
+use App\Models\Product;
+use App\Observers\AdminMutationObserver;
+use App\Services\Settings\WebsiteSettings;
 use Illuminate\Cache\RateLimiting\Limit;
 use Illuminate\Foundation\Vite;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\RateLimiter;
+use Illuminate\Support\Facades\View;
 use Illuminate\Support\ServiceProvider;
 
 class AppServiceProvider extends ServiceProvider
@@ -15,7 +24,7 @@ class AppServiceProvider extends ServiceProvider
      */
     public function register(): void
     {
-        //
+        $this->app->scoped(WebsiteSettings::class);
     }
 
     /**
@@ -23,6 +32,16 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(Vite $vite): void
     {
+        foreach ([ContactEnquiry::class, DemoRequest::class, Lead::class, LeadFollowUp::class, LeadSource::class, Product::class] as $model) {
+            $model::observe(AdminMutationObserver::class);
+        }
+
+        View::composer([
+            'layouts.app', 'components.layout.navbar', 'components.layout.footer',
+            'components.sections.workflow-hero', 'components.products.landing-hero', 'components.products.landing-cta',
+            'pages.home', 'pages.about', 'pages.contact', 'pages.products.index',
+        ], fn ($view) => $view->with('website', app(WebsiteSettings::class)->publicValues()));
+
         if ($this->app->environment('production')) {
             $vite->useHotFile(storage_path('framework/vite.hot'));
         }

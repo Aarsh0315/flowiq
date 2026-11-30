@@ -11,7 +11,7 @@
         $localSlot = $demoRequest->scheduledInLocalTimezone();
         $defaultDate = $oldText('scheduled_date', $localSlot ? $localSlot->format('Y-m-d') : '');
         $defaultTime = $oldText('scheduled_time', $localSlot ? $localSlot->format('H:i') : '');
-        $defaultTz = $oldText('scheduled_timezone', $demoRequest->scheduled_timezone) ?: 'Asia/Kolkata';
+        $defaultTz = $oldText('scheduled_timezone', $demoRequest->scheduled_timezone) ?: $businessTimezone;
     @endphp
 
     <div class="space-y-6">

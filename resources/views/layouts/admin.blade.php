@@ -55,6 +55,7 @@
                 :admin-user="$adminUser ?? auth()->user()"
                 :unread-count="$unreadTotalCount ?? ($unreadEnquiriesCount ?? 0)"
                 :unread-notifications="$unreadNotifications ?? collect()"
+                :notification-preferences="$notificationPreferences ?? []"
             />
 
             <main id="admin-main-content" class="flex-1 px-3 py-5 sm:px-6 sm:py-6 lg:px-8 lg:py-8">

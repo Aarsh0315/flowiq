@@ -3,12 +3,13 @@
 <section class="marketing-hero marketing-dots" aria-labelledby="hero-primary-heading">
     <div class="marketing-wrap">
         <div class="marketing-hero-copy">
-            <p class="marketing-kicker"><span class="marketing-status-dot"></span> Intelligence in motion</p>
-            <h1 id="hero-primary-heading">Connect everything.<br><em>Automate what matters.</em></h1>
-            <p class="marketing-lede">Intelligent automation designed to simplify customer communication and connect everyday business operations.</p>
+            <p class="marketing-kicker"><span class="marketing-status-dot"></span> {{ $website['brand_tagline'] }}</p>
+            @php([$headline, $emphasis] = array_pad(explode("\n", $website['homepage_headline'], 2), 2, null))
+            <h1 id="hero-primary-heading" class="break-words">{{ trim($headline) }}@if ($emphasis)<br><em>{{ trim($emphasis) }}</em>@endif</h1>
+            <p class="marketing-lede">{{ $website['homepage_description'] }}</p>
             <div class="marketing-actions">
                 <a href="#products" class="marketing-button marketing-button--pink">Explore Products</a>
-                <a href="{{ route('demo.show') }}" class="marketing-button marketing-button--outline">Book a Demo</a>
+                <a href="{{ route('demo.show') }}" class="marketing-button marketing-button--outline">{{ $website['cta_text'] }}</a>
             </div>
         </div>
 

@@ -4,8 +4,10 @@ namespace App\Services\Admin;
 
 use App\Models\ContactEnquiry;
 use App\Models\DemoRequest;
+use App\Models\LeadFollowUp;
 use App\Models\User;
 use App\Services\Content\ProductContentService;
+use App\Services\Settings\WebsiteSettings;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Schema;
 
@@ -13,7 +15,8 @@ class AdminDashboardService
 {
     public function __construct(
         protected ProductContentService $productService,
-        protected LeadMetrics $leadMetrics
+        protected LeadMetrics $leadMetrics,
+        protected WebsiteSettings $settings
     ) {}
 
     /**
@@ -23,8 +26,9 @@ class AdminDashboardService
      */
     public function getSharedAdminContext(?User $user, string $activeNav = 'dashboard'): array
     {
-        $hasEnquiries = Schema::hasTable('contact_enquiries');
-        $hasDemos = Schema::hasTable('demo_requests');
+        $preferences = $this->settings->values();
+        $hasEnquiries = $preferences['notify_enquiries'] && Schema::hasTable('contact_enquiries');
+        $hasDemos = $preferences['notify_demos'] && Schema::hasTable('demo_requests');
 
         $unreadEnquiriesCount = $hasEnquiries
             ? ContactEnquiry::query()->whereNull('read_at')->count()
@@ -73,6 +77,33 @@ class AdminDashboardService
             $notificationItems = $notificationItems->concat($demoAlerts);
         }
 
+        $now = now();
+        foreach ([
+            'overdue' => ['notify_overdue', 'Overdue follow-ups'],
+            'upcoming' => ['notify_upcoming', 'Follow-ups due in the next 24 hours'],
+        ] as $scope => [$preference, $title]) {
+            if (! $preferences[$preference]) {
+                continue;
+            }
+
+            $pending = LeadFollowUp::query()->where('status', 'pending')
+                ->whereHas('lead', fn ($query) => $query->whereNull('deleted_at'));
+            $count = $scope === 'overdue'
+                ? $pending->where('due_at', '<', $now)->count()
+                : $pending->whereBetween('due_at', [$now, $now->copy()->addDay()])->count();
+
+            if ($count) {
+                $unreadTotalCount += $count;
+                $notificationItems->push([
+                    'type_label' => 'Follow-up',
+                    'title' => $title,
+                    'subtitle' => $count.' pending',
+                    'href' => route('admin.leads.follow-ups.index', ['scope' => $scope]),
+                    'submitted_at' => $now,
+                ]);
+            }
+        }
+
         $unreadNotifications = $notificationItems
             ->sortByDesc(fn (array $entry) => $entry['submitted_at']?->getTimestamp() ?? 0)
             ->take(6)
@@ -85,6 +116,7 @@ class AdminDashboardService
             'unreadDemoCount' => $unreadDemoCount,
             'unreadTotalCount' => $unreadTotalCount,
             'unreadNotifications' => $unreadNotifications,
+            'notificationPreferences' => array_intersect_key($preferences, config('website.notifications')),
             'adminUser' => $user,
         ];
     }
@@ -146,27 +178,27 @@ class AdminDashboardService
                 'key' => 'settings',
                 'label' => 'Website Settings',
                 'icon' => 'settings',
-                'route' => 'admin.modules.show',
-                'params' => ['module' => 'settings'],
-                'coming_soon' => true,
+                'route' => 'admin.settings.index',
+                'params' => [],
+                'coming_soon' => false,
                 'badge_count' => 0,
             ],
             [
                 'key' => 'activity-logs',
                 'label' => 'Activity Logs',
                 'icon' => 'activity',
-                'route' => 'admin.modules.show',
-                'params' => ['module' => 'activity-logs'],
-                'coming_soon' => true,
+                'route' => 'admin.activity-logs.index',
+                'params' => [],
+                'coming_soon' => false,
                 'badge_count' => 0,
             ],
             [
                 'key' => 'profile',
                 'label' => 'Admin Profile',
                 'icon' => 'user',
-                'route' => 'admin.modules.show',
-                'params' => ['module' => 'profile'],
-                'coming_soon' => true,
+                'route' => 'admin.profile.index',
+                'params' => [],
+                'coming_soon' => false,
                 'badge_count' => 0,
             ],
         ];
@@ -467,52 +499,6 @@ class AdminDashboardService
             'points' => $points,
             'polyline' => implode(' ', $polyCoords),
         ];
-    }
-
-    /**
-     * Metadata for unfinished sidebar modules marked as Coming Soon.
-     *
-     * @return array<string, mixed>|null
-     */
-    public function getModulePlaceholder(string $module): ?array
-    {
-        $modules = [
-            'settings' => [
-                'key' => 'settings',
-                'title' => 'Website Settings',
-                'icon' => 'settings',
-                'summary' => 'Global configuration controls for FlowIQ brand metadata, indexing safeguards, and notifications.',
-                'planned_capabilities' => [
-                    'Sitewide SEO defaults and search-indexing controls',
-                    'Enquiry notification recipient preferences',
-                    'Maintenance and public preview banners',
-                ],
-            ],
-            'activity-logs' => [
-                'key' => 'activity-logs',
-                'title' => 'Activity Logs',
-                'icon' => 'activity',
-                'summary' => 'Immutable audit trail of administrator authentication events and configuration updates.',
-                'planned_capabilities' => [
-                    'Sign-in, sign-out, and failed authentication audit entries',
-                    'Record-level change history across leads and settings',
-                    'Filterable timestamp, IP address, and actor inspection',
-                ],
-            ],
-            'profile' => [
-                'key' => 'profile',
-                'title' => 'Admin Profile',
-                'icon' => 'user',
-                'summary' => 'Personal administrator account details, password rotation, and session security controls.',
-                'planned_capabilities' => [
-                    'Update administrator display name and email address',
-                    'Secure current-password-verified password rotation',
-                    'Active browser session review and revocation',
-                ],
-            ],
-        ];
-
-        return $modules[$module] ?? null;
     }
 
     /**

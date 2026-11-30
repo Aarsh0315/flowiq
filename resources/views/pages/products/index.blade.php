@@ -10,7 +10,7 @@
                 <p class="marketing-lede">Explore automation products for the conversations and enquiries your team handles every day.</p>
                 <div class="product-actions">
                     <a href="#product-catalogue" class="marketing-button marketing-button--pink">Explore Products</a>
-                    <a href="{{ route('demo.show') }}" class="marketing-button marketing-button--outline">Book a Demo</a>
+                    <a href="{{ route('demo.show') }}" class="marketing-button marketing-button--outline">{{ $website['cta_text'] }}</a>
                 </div>
             </div>
         </div>
@@ -48,7 +48,7 @@
                     <p class="marketing-kicker">Where it could help</p>
                     <h2 id="catalogue-use-cases-heading">Start with a task your team repeats.</h2>
                 </div>
-                <a href="{{ route('demo.show') }}" class="marketing-button marketing-button--outline">Book a Demo</a>
+                <a href="{{ route('demo.show') }}" class="marketing-button marketing-button--outline">{{ $website['cta_text'] }}</a>
             </div>
             <div class="catalogue-examples">
                 <article>

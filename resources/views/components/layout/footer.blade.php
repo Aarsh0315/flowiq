@@ -1,11 +1,19 @@
 @props(['allProducts' => [], 'footer' => []])
 
-<footer class="marketing-footer marketing-charcoal" aria-label="FlowIQ footer">
+<footer class="marketing-footer marketing-charcoal" aria-label="{{ $website['business_name'] }} footer">
     <div class="marketing-wrap">
         <div class="marketing-footer-links">
             <div>
-                <x-layout.brand />
-                <p>Intelligence in Motion</p>
+                <x-layout.brand :name="$website['business_name']" />
+                <p class="break-words">{{ $website['footer_description'] }}</p>
+                @php($socials = array_filter(array_intersect_key($website, config('website.social'))))
+                @if ($socials)
+                    <ul class="mt-2 flex flex-wrap gap-x-3 gap-y-1" aria-label="Social media">
+                        @foreach ($socials as $key => $href)
+                            <li><a href="{{ $href }}" rel="noopener noreferrer">{{ config('website.social.'.$key.'.0') }}</a></li>
+                        @endforeach
+                    </ul>
+                @endif
             </div>
             <div>
                 <h2>Products</h2>
@@ -21,7 +29,7 @@
                     <li><a href="{{ route('home') }}#solutions">Solutions</a></li>
                     <li><a href="{{ route('about.index') }}">About</a></li>
                     <li><a href="{{ route('contact.index') }}">Contact</a></li>
-                    <li><a href="{{ route('demo.show') }}">Book a Demo</a></li>
+                    <li><a href="{{ route('demo.show') }}">{{ $website['cta_text'] }}</a></li>
                 </ul>
             </div>
             <div>
@@ -52,7 +60,7 @@
             </svg>
         </div>
         <div class="marketing-footer-note">
-            <span>&copy; {{ date('Y') }} FlowIQ</span>
+            <span>&copy; {{ date('Y') }} {{ $website['business_name'] }}</span>
             <span>Product previews use fictional data.</span>
         </div>
     </div>

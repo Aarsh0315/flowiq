@@ -12,12 +12,12 @@
 
                 <div class="product-hero-grid">
                     <div class="product-hero-copy">
-                        <p class="marketing-kicker"><span class="marketing-status-dot" aria-hidden="true"></span> About FlowIQ</p>
+                        <p class="marketing-kicker"><span class="marketing-status-dot" aria-hidden="true"></span> About {{ $website['business_name'] }}</p>
                         <h1 id="about-page-heading">Automation that fits the way you work.</h1>
-                        <p class="marketing-lede">FlowIQ is developing AI and automation products that help businesses answer customer questions, capture enquiries, and keep follow-ups organized.</p>
+                        <p class="marketing-lede">{{ $website['about_text'] }}</p>
                         <div class="product-actions">
                             <a href="{{ route('products.index') }}" class="marketing-button marketing-button--pink">Explore Products</a>
-                            <a href="{{ route('demo.show') }}" class="marketing-button marketing-button--outline">Book a Demo</a>
+                            <a href="{{ route('demo.show') }}" class="marketing-button marketing-button--outline">{{ $website['cta_text'] }}</a>
                         </div>
                     </div>
 
@@ -74,7 +74,7 @@
             <div class="marketing-wrap">
                 <h2 id="about-final-heading">Where could automation help your team?</h2>
                 <p class="marketing-lede">Start with a customer question or a task your team handles repeatedly.</p>
-                <a href="{{ route('demo.show') }}" class="marketing-button marketing-button--pink">Book a Demo</a>
+                <a href="{{ route('demo.show') }}" class="marketing-button marketing-button--pink">{{ $website['cta_text'] }}</a>
             </div>
         </section>
     </div>

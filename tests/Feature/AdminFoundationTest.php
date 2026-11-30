@@ -247,7 +247,6 @@ class AdminFoundationTest extends TestCase
             'Activity Logs',
             'Admin Profile',
             'Logout',
-            'Coming Soon',
         ];
         foreach ($sidebarItems as $label) {
             $dashboard->assertSee($label, false);
@@ -295,19 +294,9 @@ class AdminFoundationTest extends TestCase
 
         $this->get('/admin/products')->assertOk()->assertSee('Product Catalogue');
 
-        // Remaining sidebar modules render their Coming Soon previews.
-        $comingSoonModules = [
-            'settings' => 'Website Settings',
-            'activity-logs' => 'Activity Logs',
-            'profile' => 'Admin Profile',
-        ];
-
-        foreach ($comingSoonModules as $slug => $title) {
-            $modResp = $this->actingAs($admin)->get("/admin/{$slug}");
-            $modResp->assertStatus(200);
-            $modResp->assertSee($title, false);
-            $modResp->assertSee('Coming Soon', false);
-        }
+        $this->get('/admin/settings')->assertOk()->assertSee('General Settings');
+        $this->get('/admin/activity-logs')->assertOk()->assertSee('Activity Logs');
+        $this->get('/admin/profile')->assertOk()->assertSee('Admin Profile');
 
         $this->actingAs($admin)->get('/admin/unknown-module')->assertStatus(404);
     }

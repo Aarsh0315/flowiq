@@ -4,6 +4,7 @@
     'adminUser' => null,
     'unreadCount' => 0,
     'unreadNotifications' => collect(),
+    'notificationPreferences' => [],
 ])
 
 <header class="sticky top-0 z-30 border-b border-[var(--admin-line)] bg-[var(--admin-surface)]/90 backdrop-blur-md">
@@ -62,7 +63,7 @@
                 <button
                     type="button"
                     data-notifications-toggle
-                    aria-label="Notifications ({{ (int) $unreadCount }} unread)"
+                    aria-label="Notifications ({{ (int) $unreadCount }} alerts)"
                     aria-expanded="false"
                     class="relative inline-flex h-9 w-9 items-center justify-center rounded-xl admin-btn-secondary"
                 >
@@ -86,7 +87,7 @@
                     <div class="flex items-center justify-between border-b border-[var(--admin-line)] pb-2.5">
                         <span class="font-display text-xs font-bold text-[var(--admin-ink)]">Notifications</span>
                         <x-admin.badge :variant="(int) $unreadCount > 0 ? 'pink' : 'neutral'">
-                            {{ (int) $unreadCount }} unread
+                            {{ (int) $unreadCount }} alerts
                         </x-admin.badge>
                     </div>
 
@@ -111,19 +112,21 @@
                                 </a>
                             @endforeach
                         </div>
-                        <div class="mt-2.5 flex items-center justify-between border-t border-[var(--admin-line)] pt-2.5 text-[11px]">
-                            <a href="{{ route('admin.enquiries.index', ['read' => 'unread']) }}" class="font-semibold text-[var(--admin-pink-ink)] hover:underline">
-                                Unread Enquiries
-                            </a>
-                            <a href="{{ route('admin.demo-requests.index', ['read' => 'unread']) }}" class="font-semibold text-[var(--admin-pink-ink)] hover:underline">
-                                Unread Demos
-                            </a>
-                        </div>
+                        @if (($notificationPreferences['notify_enquiries'] ?? false) || ($notificationPreferences['notify_demos'] ?? false))
+                            <div class="mt-2.5 flex flex-wrap items-center justify-between gap-2 border-t border-[var(--admin-line)] pt-2.5 text-[11px]">
+                                @if ($notificationPreferences['notify_enquiries'])
+                                    <a href="{{ route('admin.enquiries.index', ['read' => 'unread']) }}" class="font-semibold text-[var(--admin-pink-ink)] hover:underline">Unread Enquiries</a>
+                                @endif
+                                @if ($notificationPreferences['notify_demos'])
+                                    <a href="{{ route('admin.demo-requests.index', ['read' => 'unread']) }}" class="font-semibold text-[var(--admin-pink-ink)] hover:underline">Unread Demos</a>
+                                @endif
+                            </div>
+                        @endif
                     @else
                         <x-admin.empty-state
                             icon="bell"
-                            title="No unread alerts"
-                            description="New enquiries and demo requests will appear here as soon as they arrive."
+                            title="No alerts"
+                            description="Enabled enquiry, demo, and follow-up alerts appear here."
                             :compact="true"
                         />
                     @endif
@@ -133,7 +136,7 @@
             {{-- Signed-In Administrator Identity --}}
             @if ($adminUser)
                 <a
-                    href="{{ route('admin.modules.show', ['module' => 'profile']) }}"
+                    href="{{ route('admin.profile.index') }}"
                     class="inline-flex items-center gap-2 rounded-xl border border-[var(--admin-line)] bg-[var(--admin-subtle)] px-2 py-1.5 sm:px-2.5 transition-colors hover:border-[var(--admin-pink-border)]"
                     title="{{ $adminUser->name }} · {{ $adminUser->roleLabel() }}"
                 >

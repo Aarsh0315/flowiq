@@ -11,6 +11,7 @@ use App\Services\Admin\AdminDashboardService;
 use App\Services\Admin\LeadMetrics;
 use App\Services\Admin\LeadWorkflow;
 use App\Services\Content\ProductContentService;
+use App\Services\Settings\WebsiteSettings;
 use App\Support\CsvSanitizer;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\Request;
@@ -50,7 +51,7 @@ class LeadController extends Controller
         $phone = $request->old('phone');
 
         return view('admin.leads.form', $this->context($request, 'Create Lead') + [
-            'lead' => new Lead(['priority' => 'normal']),
+            'lead' => new Lead(['priority' => 'normal', 'currency' => app(WebsiteSettings::class)->values()['lead_currency']]),
             'administrators' => $this->administrators(),
             'matches' => Lead::matchingCustomer(is_string($email) ? $email : null, is_string($phone) ? $phone : null)->limit(10)->get(),
         ]);

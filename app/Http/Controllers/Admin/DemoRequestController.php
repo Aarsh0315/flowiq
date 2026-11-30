@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Models\DemoRequest;
 use App\Services\Admin\AdminDashboardService;
 use App\Services\Content\ProductContentService;
+use App\Services\Settings\WebsiteSettings;
 use App\Support\CsvSanitizer;
 use Illuminate\Contracts\View\View;
 use Illuminate\Database\Eloquent\Builder;
@@ -86,6 +87,7 @@ class DemoRequestController extends Controller
                 'demoRequest' => $demoRequest,
                 'statuses' => DemoRequest::STATUS_LABELS,
                 'timezones' => DemoRequest::COMMON_TIMEZONES,
+                'businessTimezone' => app(WebsiteSettings::class)->values()['business_timezone'],
                 'productMap' => $this->productNameMap(),
             ]
         ));

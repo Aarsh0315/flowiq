@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Admin\ActivityLogController;
 use App\Http\Controllers\Admin\AuthController;
 use App\Http\Controllers\Admin\ContactEnquiryController;
 use App\Http\Controllers\Admin\DashboardController;
@@ -7,6 +8,9 @@ use App\Http\Controllers\Admin\DemoRequestController;
 use App\Http\Controllers\Admin\LeadController;
 use App\Http\Controllers\Admin\LeadFollowUpController;
 use App\Http\Controllers\Admin\ProductController;
+use App\Http\Controllers\Admin\ProfileController;
+use App\Http\Controllers\Admin\WebsiteSettingsController;
+use App\Services\Settings\WebsiteSettings;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -81,14 +85,17 @@ Route::middleware(['auth', 'admin'])->group(function (): void {
         Route::patch('/{product}/publication', [ProductController::class, 'publication'])->name('publication');
     });
 
-    // Unfinished Sidebar Modules (Coming Soon)
-    Route::get('/{module}', [DashboardController::class, 'module'])
-        ->whereIn('module', [
-            'settings',
-            'activity-logs',
-            'profile',
-        ])
-        ->name('modules.show');
+    Route::get('/settings', [WebsiteSettingsController::class, 'index'])->name('settings.index');
+    Route::patch('/settings/{section}', [WebsiteSettingsController::class, 'update'])
+        ->whereIn('section', array_keys(WebsiteSettings::SECTIONS))->name('settings.update');
+
+    Route::get('/activity-logs', [ActivityLogController::class, 'index'])->name('activity-logs.index');
+    Route::get('/activity-logs/{activityLog}', [ActivityLogController::class, 'show'])
+        ->whereNumber('activityLog')->name('activity-logs.show');
+
+    Route::get('/profile', [ProfileController::class, 'index'])->name('profile.index');
+    Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
+    Route::patch('/profile/password', [ProfileController::class, 'password'])->name('profile.password');
 
     Route::post('/logout', [AuthController::class, 'destroy'])->name('logout');
 });

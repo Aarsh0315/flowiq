@@ -28,24 +28,4 @@ class DashboardController extends Controller
             ]
         ));
     }
-
-    /**
-     * Render a structured Coming Soon preview for unfinished sidebar modules.
-     */
-    public function module(Request $request, string $module): View
-    {
-        $moduleData = $this->dashboardService->getModulePlaceholder($module);
-
-        abort_if($moduleData === null, 404);
-
-        return view('admin.module-coming-soon', array_merge(
-            $this->dashboardService->getSharedAdminContext($request->user(), $moduleData['key']),
-            [
-                'pageTitle' => $moduleData['title'] . ' (Coming Soon) — FlowIQ Admin',
-                'pageHeading' => $moduleData['title'],
-                'pageSubheading' => $moduleData['summary'],
-                'module' => $moduleData,
-            ]
-        ));
-    }
 }

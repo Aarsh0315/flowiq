@@ -2,7 +2,7 @@
 
 <header class="marketing-header">
     <div data-navbar class="marketing-nav">
-        <x-layout.brand />
+        <x-layout.brand :name="$website['business_name']" />
 
         <nav class="hidden items-center md:flex" aria-label="Primary navigation">
             <a class="marketing-nav-link" href="{{ route('home') }}" @if (request()->routeIs('home')) aria-current="page" @endif>Home</a>
@@ -30,7 +30,7 @@
                 <i data-lucide="moon" class="theme-moon"></i>
                 <i data-lucide="sun" class="theme-sun"></i>
             </button>
-            <a href="{{ route('demo.show') }}" class="marketing-button marketing-button--small hidden sm:inline-flex">Book a Demo</a>
+            <a href="{{ route('demo.show') }}" class="marketing-button marketing-button--small hidden sm:inline-flex">{{ $website['cta_text'] }}</a>
             <button type="button" class="marketing-icon-button md:hidden" data-mobile-menu-toggle aria-expanded="false"
                 aria-controls="mobile-navigation-drawer" aria-label="Toggle navigation">
                 <span data-menu-icon="open"><i data-lucide="menu"></i></span>
@@ -51,7 +51,7 @@
                 <a href="{{ route('home') }}#solutions">Solutions</a>
                 <a href="{{ route('about.index') }}">About</a>
                 <a href="{{ route('contact.index') }}">Contact</a>
-                <a href="{{ route('demo.show') }}">Book a Demo</a>
+                <a href="{{ route('demo.show') }}">{{ $website['cta_text'] }}</a>
             </nav>
         </div>
     </div>

@@ -5,23 +5,28 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
 
-    <title>{{ $seo['title'] ?? 'FlowIQ — Intelligence in Motion' }}</title>
-    <meta name="description" content="{{ $seo['description'] ?? 'Discover intelligent automation solutions designed to simplify customer communication and everyday business operations.' }}">
+    <title>{{ $seo['title'] ?? $website['seo_title'] }}</title>
+    <meta name="description" content="{{ $seo['description'] ?? $website['seo_description'] }}">
     <meta name="robots" content="{{ config('app.allow_indexing', false) ? 'index, follow' : 'noindex, nofollow' }}">
     <link rel="icon" type="image/svg+xml" href="/favicon.svg">
     <link rel="canonical" href="{{ $seo['canonical'] ?? url()->current() }}">
 
     {{-- Open Graph Metadata --}}
     <meta property="og:type" content="{{ $seo['og_type'] ?? 'website' }}">
-    <meta property="og:site_name" content="{{ $seo['site_name'] ?? 'FlowIQ' }}">
-    <meta property="og:title" content="{{ $seo['title'] ?? 'FlowIQ — Intelligence in Motion' }}">
-    <meta property="og:description" content="{{ $seo['description'] ?? '' }}">
+    <meta property="og:site_name" content="{{ $website['business_name'] }}">
+    <meta property="og:title" content="{{ $seo['title'] ?? $website['seo_title'] }}">
+    <meta property="og:description" content="{{ $seo['description'] ?? $website['seo_description'] }}">
     <meta property="og:url" content="{{ $seo['canonical'] ?? url()->current() }}">
 
     {{-- Twitter Card Metadata --}}
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="{{ $seo['title'] ?? 'FlowIQ — Intelligence in Motion' }}">
-    <meta name="twitter:description" content="{{ $seo['description'] ?? '' }}">
+    <meta name="twitter:title" content="{{ $seo['title'] ?? $website['seo_title'] }}">
+    <meta name="twitter:description" content="{{ $seo['description'] ?? $website['seo_description'] }}">
+
+    @if ($shareImage = ($seo['image'] ?? $website['social_image']))
+        <meta property="og:image" content="{{ $shareImage }}">
+        <meta name="twitter:image" content="{{ $shareImage }}">
+    @endif
 
     {{-- Structured Data (JSON-LD) --}}
     @php
@@ -40,14 +45,14 @@
         $graph = [
             [
                 '@type' => 'Organization',
-                'name' => 'FlowIQ',
+                'name' => $website['business_name'],
                 'url' => config('app.url', 'https://flowiq.test'),
-                'slogan' => 'Intelligence in Motion',
-                'description' => $seo['description'] ?? '',
+                'slogan' => $website['brand_tagline'],
+                'description' => $website['company_description'],
             ],
             [
                 '@type' => 'WebSite',
-                'name' => 'FlowIQ',
+                'name' => $website['business_name'],
                 'url' => config('app.url', 'https://flowiq.test'),
             ],
         ];

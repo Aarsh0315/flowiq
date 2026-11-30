@@ -11,7 +11,7 @@ class LandingPageMilestoneOneTest extends TestCase
         $response = $this->get('/');
 
         $response->assertStatus(200);
-        $response->assertSee('Intelligence in motion', false);
+        $response->assertSee('Intelligence in Motion', false);
         $response->assertSee('Connect everything.', false);
         $response->assertSee('Automate what matters.', false);
         $response->assertSee(

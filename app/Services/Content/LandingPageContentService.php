@@ -2,10 +2,13 @@
 
 namespace App\Services\Content;
 
+use App\Services\Settings\WebsiteSettings;
+
 class LandingPageContentService
 {
     public function __construct(
-        protected ProductContentService $productService
+        protected ProductContentService $productService,
+        protected WebsiteSettings $settings
     ) {}
 
     /**
@@ -33,8 +36,8 @@ class LandingPageContentService
     public function getSeoMetadata(): array
     {
         return [
-            'title' => 'FlowIQ — Intelligence in Motion | Automate What Matters',
-            'description' => 'Discover intelligent automation solutions designed to simplify customer communication and everyday business operations.',
+            'title' => $this->settings->values()['seo_title'],
+            'description' => $this->settings->values()['seo_description'],
             'canonical' => rtrim((string) config('app.url', 'https://flowiq.test'), '/'),
             'og_type' => 'website',
             'site_name' => 'FlowIQ',

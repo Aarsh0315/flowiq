@@ -4,12 +4,20 @@ namespace App\Http\Requests\Admin;
 
 use App\Models\Lead;
 use App\Services\Content\ProductContentService;
+use App\Services\Settings\WebsiteSettings;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Support\Str;
 use Illuminate\Validation\Rule;
 
 class SaveLeadRequest extends FormRequest
 {
+    protected function prepareForValidation(): void
+    {
+        if ($this->routeIs('admin.leads.store') && $this->filled('estimated_value') && $this->input('currency') === null) {
+            $this->merge(['currency' => app(WebsiteSettings::class)->values()['lead_currency']]);
+        }
+    }
+
     public function rules(): array
     {
         $products = array_column(app(ProductContentService::class)->getInternalProducts(), 'slug');

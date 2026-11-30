@@ -403,7 +403,7 @@ function initActionMenusAndConfirmDialog() {
 
             const formId = trigger.getAttribute('data-confirm-form');
             const targetForm = formId ? document.getElementById(formId) : null;
-            if (!targetForm) return;
+            if (!targetForm || !targetForm.reportValidity()) return;
 
             pendingForm = targetForm;
             lastTrigger = trigger;

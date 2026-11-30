@@ -8,11 +8,41 @@
                 <div class="product-hero-copy">
                     <p class="marketing-kicker"><span class="marketing-status-dot"></span> Business enquiries</p>
                     <h1 id="contact-heading">Tell us how you work.</h1>
-                    <p class="marketing-lede">Start with the kind of customer request or everyday task you’d like to make easier.</p>
+                    <p class="marketing-lede">{{ $website['contact_intro'] }}</p>
+                    @php
+                        $contact = array_filter([
+                            'Email' => $website['business_email'],
+                            'Phone' => $website['phone_number'],
+                            'WhatsApp' => $website['whatsapp_number'],
+                            'Address' => $website['business_address'],
+                            'Business hours' => $website['business_hours'],
+                        ]);
+                    @endphp
+                    @if ($contact)
+                        <div class="sales-expectations">
+                            <h2>Contact information</h2>
+                            <dl class="grid gap-2 text-sm">
+                                @foreach ($contact as $label => $value)
+                                    @php
+                                        $href = match ($label) {
+                                            'Email' => 'mailto:'.str_replace('%40', '@', rawurlencode($value)),
+                                            'Phone' => 'tel:'.preg_replace('/[^+0-9]/', '', $value),
+                                            'WhatsApp' => 'https://wa.me/'.ltrim($value, '+'),
+                                            default => null,
+                                        };
+                                    @endphp
+                                    <div class="break-words">
+                                        <dt class="font-semibold">{{ $label }}</dt>
+                                        <dd class="whitespace-pre-line">@if ($href)<a class="underline" href="{{ $href }}">{{ $value }}</a>@else{{ $value }}@endif</dd>
+                                    </div>
+                                @endforeach
+                            </dl>
+                        </div>
+                    @endif
                     <div class="sales-expectations">
                         <h2>Exploring a specific product?</h2>
-                        <p>Choose one of the five products to see suggested topics and use cases for a walkthrough.</p>
-                        <a href="{{ route('demo.show') }}" class="marketing-button marketing-button--outline">Book a Demo</a>
+                        <p>Choose a product to see suggested topics and use cases for a walkthrough.</p>
+                        <a href="{{ route('demo.show') }}" class="marketing-button marketing-button--outline">{{ $website['cta_text'] }}</a>
                     </div>
                 </div>
 

@@ -124,7 +124,7 @@
                             @else
                                 <p>{{ $product['short_description'] }}</p>
                             @endif
-                            <a href="{{ route('demo.show', ['product' => $product['slug']]) }}" class="marketing-button marketing-button--pink">Book a Demo</a>
+                            <a href="{{ route('demo.show', ['product' => $product['slug']]) }}" class="marketing-button marketing-button--pink">{{ $website['cta_text'] }}</a>
                         </div>
                         @if ($example)
                             <x-sections.flow-diagram :steps="$example['steps']" :icon="$product['icon']" />

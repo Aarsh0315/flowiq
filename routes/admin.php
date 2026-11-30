@@ -3,6 +3,7 @@
 use App\Http\Controllers\Admin\AuthController;
 use App\Http\Controllers\Admin\ContactEnquiryController;
 use App\Http\Controllers\Admin\DashboardController;
+use App\Http\Controllers\Admin\DemoRequestController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -35,10 +36,22 @@ Route::middleware(['auth', 'admin'])->group(function (): void {
         Route::patch('/{id}/restore', [ContactEnquiryController::class, 'restore'])->whereNumber('id')->name('restore');
     });
 
+    // Phase F3: Demo Requests Management
+    Route::prefix('demo-requests')->name('demo-requests.')->group(function (): void {
+        Route::get('/', [DemoRequestController::class, 'index'])->name('index');
+        Route::get('/export', [DemoRequestController::class, 'export'])->name('export');
+        Route::get('/{id}', [DemoRequestController::class, 'show'])->whereNumber('id')->name('show');
+        Route::patch('/{id}/status', [DemoRequestController::class, 'updateStatus'])->whereNumber('id')->name('update-status');
+        Route::patch('/{id}/schedule', [DemoRequestController::class, 'updateSchedule'])->whereNumber('id')->name('update-schedule');
+        Route::patch('/{id}/notes', [DemoRequestController::class, 'updateNotes'])->whereNumber('id')->name('update-notes');
+        Route::patch('/{id}/read', [DemoRequestController::class, 'toggleRead'])->whereNumber('id')->name('toggle-read');
+        Route::delete('/{id}', [DemoRequestController::class, 'archive'])->whereNumber('id')->name('archive');
+        Route::patch('/{id}/restore', [DemoRequestController::class, 'restore'])->whereNumber('id')->name('restore');
+    });
+
     // Unfinished Sidebar Modules (Coming Soon)
     Route::get('/{module}', [DashboardController::class, 'module'])
         ->whereIn('module', [
-            'demo-requests',
             'leads',
             'products',
             'settings',

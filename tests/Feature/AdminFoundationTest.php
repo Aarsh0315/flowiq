@@ -286,9 +286,13 @@ class AdminFoundationTest extends TestCase
         $enquiriesResp->assertSee('Active Inbox', false);
         $enquiriesResp->assertSee('Export CSV', false);
 
-        // Remaining 6 unfinished sidebar modules render Coming Soon previews cleanly
+        $this->get('/admin/demo-requests')
+            ->assertOk()
+            ->assertSee('Active Queue')
+            ->assertSee('Export CSV');
+
+        // Remaining sidebar modules render their Coming Soon previews.
         $comingSoonModules = [
-            'demo-requests' => 'Demo Requests',
             'leads' => 'Leads',
             'products' => 'Products',
             'settings' => 'Website Settings',

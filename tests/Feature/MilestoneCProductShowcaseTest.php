@@ -84,36 +84,16 @@ class MilestoneCProductShowcaseTest extends TestCase
         $invalidResponse->assertDontSee('<script>alert(1)</script>', false);
     }
 
-    public function test_book_demo_preview_form_cannot_transmit_data_even_without_javascript(): void
+    public function test_book_demo_form_can_submit_without_javascript(): void
     {
-        $response = $this->get('/book-demo?product=whatsapp-automation');
-        $html = $response->getContent();
-
-        $this->assertMatchesRegularExpression(
-            '/<form[^>]*id="flowiq-book-demo-preview-form"[^>]*>(.*?)<\/form>/s',
-            $html
-        );
-
-        preg_match(
-            '/<form[^>]*id="flowiq-book-demo-preview-form"[^>]*>(.*?)<\/form>/s',
-            $html,
-            $matches
-        );
-
-        $formInnerHtml = $matches[1] ?? '';
-        $this->assertNotEmpty($formInnerHtml);
-
-        $this->assertDoesNotMatchRegularExpression(
-            '/<(input|select|textarea)\b[^>]*\bname\s*=/i',
-            $formInnerHtml,
-            'Book a Demo preview form must not carry HTML name attributes.'
-        );
-
-        $this->assertDoesNotMatchRegularExpression(
-            '/<button\b[^>]*\btype\s*=\s*["\']submit["\']/i',
-            $formInnerHtml,
-            'Book a Demo preview form must not contain a native type=submit button.'
-        );
+        $this->get('/book-demo?product=whatsapp-automation')
+            ->assertOk()
+            ->assertSee('id="flowiq-book-demo-form"', false)
+            ->assertSee('method="POST"', false)
+            ->assertSee('action="' . route('demo.store') . '"', false)
+            ->assertSee('name="_token"', false)
+            ->assertSee('name="business_email"', false)
+            ->assertSee('type="submit"', false);
     }
 
     public function test_all_in_page_anchors_resolve_on_product_page_and_book_demo_page(): void

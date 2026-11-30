@@ -46,5 +46,25 @@ class AppServiceProvider extends ServiceProvider
                         ->withHeaders($headers);
                 });
         });
+
+        RateLimiter::for('demo-submissions', function (Request $request): Limit {
+            return Limit::perMinute(5)
+                ->by((string) $request->ip())
+                ->response(function (Request $req, array $headers) {
+                    if ($req->expectsJson()) {
+                        return response()->json([
+                            'message' => 'Too many demo requests. Please wait a minute before trying again.',
+                        ], 429, $headers);
+                    }
+
+                    return redirect()
+                        ->to(route('demo.show') . '#flowiq-book-demo-form')
+                        ->withInput(array_filter($req->except(['website_url', '_token']), 'is_scalar'))
+                        ->withErrors([
+                            'rate_limit' => 'Too many demo requests from your network. Please wait a minute before trying again.',
+                        ])
+                        ->withHeaders($headers);
+                });
+        });
     }
 }

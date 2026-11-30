@@ -3,6 +3,7 @@
 namespace App\Services\Admin;
 
 use App\Models\ContactEnquiry;
+use App\Models\DemoRequest;
 use App\Models\User;
 use App\Services\Content\ProductContentService;
 use Illuminate\Support\Carbon;
@@ -21,24 +22,67 @@ class AdminDashboardService
      */
     public function getSharedAdminContext(?User $user, string $activeNav = 'dashboard'): array
     {
-        $hasTable = Schema::hasTable('contact_enquiries');
+        $hasEnquiries = Schema::hasTable('contact_enquiries');
+        $hasDemos = Schema::hasTable('demo_requests');
 
-        $unreadCount = $hasTable
+        $unreadEnquiriesCount = $hasEnquiries
             ? ContactEnquiry::query()->whereNull('read_at')->count()
             : 0;
 
-        $unreadNotifications = $hasTable
-            ? ContactEnquiry::query()
+        $unreadDemoCount = $hasDemos
+            ? DemoRequest::query()->whereNull('read_at')->count()
+            : 0;
+
+        $unreadTotalCount = $unreadEnquiriesCount + $unreadDemoCount;
+        $productMap = $this->productNameMap();
+
+        $notificationItems = collect();
+
+        if ($hasEnquiries) {
+            $enquiryAlerts = ContactEnquiry::query()
                 ->whereNull('read_at')
                 ->orderByDesc('submitted_at')
                 ->limit(5)
                 ->get()
-            : collect();
+                ->map(fn (ContactEnquiry $item): array => [
+                    'type' => 'enquiry',
+                    'type_label' => 'Enquiry',
+                    'title' => $item->full_name . ' (' . $item->company_name . ')',
+                    'subtitle' => $item->enquiry_type,
+                    'href' => route('admin.enquiries.show', $item->id),
+                    'submitted_at' => $item->submitted_at,
+                ]);
+            $notificationItems = $notificationItems->concat($enquiryAlerts);
+        }
+
+        if ($hasDemos) {
+            $demoAlerts = DemoRequest::query()
+                ->whereNull('read_at')
+                ->orderByDesc('submitted_at')
+                ->limit(5)
+                ->get()
+                ->map(fn (DemoRequest $item): array => [
+                    'type' => 'demo',
+                    'type_label' => 'Demo Request',
+                    'title' => $item->fullName() . ' (' . $item->company_name . ')',
+                    'subtitle' => $productMap[$item->interested_product] ?? $item->interested_product,
+                    'href' => route('admin.demo-requests.show', $item->id),
+                    'submitted_at' => $item->submitted_at,
+                ]);
+            $notificationItems = $notificationItems->concat($demoAlerts);
+        }
+
+        $unreadNotifications = $notificationItems
+            ->sortByDesc(fn (array $entry) => $entry['submitted_at']?->getTimestamp() ?? 0)
+            ->take(6)
+            ->values();
 
         return [
             'activeNav' => $activeNav,
-            'sidebarItems' => $this->getSidebarNavigation($unreadCount),
-            'unreadEnquiriesCount' => $unreadCount,
+            'sidebarItems' => $this->getSidebarNavigation($unreadEnquiriesCount, $unreadDemoCount),
+            'unreadEnquiriesCount' => $unreadEnquiriesCount,
+            'unreadDemoCount' => $unreadDemoCount,
+            'unreadTotalCount' => $unreadTotalCount,
             'unreadNotifications' => $unreadNotifications,
             'adminUser' => $user,
         ];
@@ -49,7 +93,7 @@ class AdminDashboardService
      *
      * @return array<int, array<string, mixed>>
      */
-    public function getSidebarNavigation(int $unreadEnquiriesCount = 0): array
+    public function getSidebarNavigation(int $unreadEnquiriesCount = 0, int $unreadDemoCount = 0): array
     {
         return [
             [
@@ -74,10 +118,10 @@ class AdminDashboardService
                 'key' => 'demo-requests',
                 'label' => 'Demo Requests',
                 'icon' => 'calendar',
-                'route' => 'admin.modules.show',
-                'params' => ['module' => 'demo-requests'],
-                'coming_soon' => true,
-                'badge_count' => 0,
+                'route' => 'admin.demo-requests.index',
+                'params' => [],
+                'coming_soon' => false,
+                'badge_count' => $unreadDemoCount,
             ],
             [
                 'key' => 'leads',
@@ -128,26 +172,29 @@ class AdminDashboardService
     }
 
     /**
-     * Dashboard data integrating live Contact Enquiries while preserving unrelated zero-state modules.
+     * Dashboard data integrating live Contact Enquiries and Demo Requests.
      *
      * @return array<string, mixed>
      */
     public function getDashboardData(): array
     {
-        $hasTable = Schema::hasTable('contact_enquiries');
+        $hasEnquiries = Schema::hasTable('contact_enquiries');
+        $hasDemos = Schema::hasTable('demo_requests');
+        $productMap = $this->productNameMap();
 
-        $totalEnquiries = $hasTable ? ContactEnquiry::query()->count() : 0;
-        $newEnquiries = $hasTable
+        // Contact Enquiries counts
+        $totalEnquiries = $hasEnquiries ? ContactEnquiry::query()->count() : 0;
+        $newEnquiries = $hasEnquiries
             ? ContactEnquiry::query()->where('status', ContactEnquiry::STATUS_NEW)->count()
             : 0;
-        $unreadEnquiries = $hasTable
+        $unreadEnquiries = $hasEnquiries
             ? ContactEnquiry::query()->whereNull('read_at')->count()
             : 0;
-        $todayEnquiries = $hasTable
+        $todayEnquiries = $hasEnquiries
             ? ContactEnquiry::query()->where('submitted_at', '>=', now()->startOfDay())->count()
             : 0;
 
-        $recentEnquiries = $hasTable
+        $recentEnquiries = $hasEnquiries
             ? ContactEnquiry::query()
                 ->orderByDesc('submitted_at')
                 ->orderByDesc('id')
@@ -155,24 +202,74 @@ class AdminDashboardService
                 ->get()
             : collect();
 
-        $series7d = $this->buildEnquirySeries(7, $hasTable);
-        $series30d = $this->buildEnquirySeries(30, $hasTable);
+        // Demo Requests counts
+        $totalDemoRequests = $hasDemos ? DemoRequest::query()->count() : 0;
+        $newDemoRequests = $hasDemos
+            ? DemoRequest::query()->where('status', DemoRequest::STATUS_NEW)->count()
+            : 0;
+        $unreadDemoRequests = $hasDemos
+            ? DemoRequest::query()->whereNull('read_at')->count()
+            : 0;
+        $upcomingScheduledDemos = $hasDemos
+            ? DemoRequest::query()
+                ->where('status', DemoRequest::STATUS_SCHEDULED)
+                ->whereNotNull('scheduled_at')
+                ->where('scheduled_at', '>=', now())
+                ->count()
+            : 0;
+
+        $recentDemoRequests = $hasDemos
+            ? DemoRequest::query()
+                ->orderByDesc('submitted_at')
+                ->orderByDesc('id')
+                ->limit(5)
+                ->get()
+            : collect();
+
+        // Enquiry Activity 7D / 30D + Demo counts
+        $series7d = $this->buildEnquirySeries(7, $hasEnquiries, $hasDemos);
+        $series30d = $this->buildEnquirySeries(30, $hasEnquiries, $hasDemos);
+
+        // Live Product Interest distribution from Demo Requests
+        $countsByProduct = [];
+        if ($hasDemos && $totalDemoRequests > 0) {
+            $countsByProduct = DemoRequest::query()
+                ->selectRaw('interested_product, COUNT(*) as aggregate')
+                ->groupBy('interested_product')
+                ->pluck('aggregate', 'interested_product')
+                ->all();
+        }
 
         $publicProducts = $this->productService->getAllProducts();
-        $productInterest = array_map(fn (array $product) => [
-            'name' => $product['name'],
-            'slug' => $product['slug'],
-            'status' => $product['status'],
-            'count' => 0,
-            'percentage' => 0,
-        ], $publicProducts);
+        $productInterestItems = array_map(function (array $product) use ($countsByProduct, $totalDemoRequests): array {
+            $slug = $product['slug'];
+            $count = (int) ($countsByProduct[$slug] ?? 0);
+            $percentage = $totalDemoRequests > 0
+                ? (int) round(($count / $totalDemoRequests) * 100)
+                : 0;
+
+            return [
+                'name' => $product['name'],
+                'slug' => $slug,
+                'status' => $product['status'],
+                'count' => $count,
+                'percentage' => $percentage,
+            ];
+        }, $publicProducts);
 
         return [
+            'productMap' => $productMap,
             'enquirySummary' => [
                 'total' => $totalEnquiries,
                 'new' => $newEnquiries,
                 'unread' => $unreadEnquiries,
                 'today' => $todayEnquiries,
+            ],
+            'demoSummary' => [
+                'total' => $totalDemoRequests,
+                'new' => $newDemoRequests,
+                'unread' => $unreadDemoRequests,
+                'upcoming_scheduled' => $upcomingScheduledDemos,
             ],
             'metrics' => [
                 [
@@ -186,10 +283,10 @@ class AdminDashboardService
                 [
                     'key' => 'total_demo_requests',
                     'label' => 'Total Demo Requests',
-                    'value' => 0,
+                    'value' => $totalDemoRequests,
                     'icon' => 'calendar',
-                    'badge' => '0 scheduled',
-                    'footnote' => 'Book a Demo form not yet connected',
+                    'badge' => $upcomingScheduledDemos . ' scheduled',
+                    'footnote' => $newDemoRequests . ' new · ' . $upcomingScheduledDemos . ' upcoming scheduled',
                 ],
                 [
                     'key' => 'new_leads',
@@ -211,6 +308,8 @@ class AdminDashboardService
             'enquiryActivity' => [
                 'total_7d' => $series7d['total'],
                 'total_30d' => $series30d['total'],
+                'demos_7d' => $series7d['demos_total'],
+                'demos_30d' => $series30d['demos_total'],
                 'max_y_7d' => $series7d['max_y'],
                 'max_y_30d' => $series30d['max_y'],
                 'ticks_7d' => $series7d['ticks'],
@@ -221,12 +320,19 @@ class AdminDashboardService
                 'polyline_30d' => $series30d['polyline'],
             ],
             'productInterest' => [
-                'total' => 0,
-                'items' => $productInterest,
+                'total' => $totalDemoRequests,
+                'items' => $productInterestItems,
             ],
             'recentEnquiries' => $recentEnquiries,
-            'recentDemoRequests' => [],
+            'recentDemoRequests' => $recentDemoRequests,
             'quickActions' => [
+                [
+                    'title' => 'Manage Demo Requests',
+                    'description' => 'Review and schedule incoming product walkthrough requests.',
+                    'icon' => 'calendar',
+                    'href' => route('admin.demo-requests.index'),
+                    'external' => false,
+                ],
                 [
                     'title' => 'Manage Contact Enquiries',
                     'description' => 'Triage, annotate, and export incoming business enquiries.',
@@ -235,24 +341,17 @@ class AdminDashboardService
                     'external' => false,
                 ],
                 [
-                    'title' => 'Open Public Contact Page',
-                    'description' => 'Inspect the live Contact submission form in a new tab.',
+                    'title' => 'Open Public Book a Demo',
+                    'description' => 'Inspect the live Book a Demo form in a new tab.',
                     'icon' => 'external-link',
-                    'href' => route('contact.index'),
-                    'external' => true,
-                ],
-                [
-                    'title' => 'Preview Book a Demo',
-                    'description' => 'Review the public product walkthrough request page.',
-                    'icon' => 'calendar',
                     'href' => route('demo.show'),
                     'external' => true,
                 ],
                 [
-                    'title' => 'Review Product Suite',
-                    'description' => 'Browse the five publicly enabled FlowIQ product pages.',
-                    'icon' => 'boxes',
-                    'href' => route('products.index'),
+                    'title' => 'Open Public Contact Page',
+                    'description' => 'Inspect the live Contact submission form in a new tab.',
+                    'icon' => 'external-link',
+                    'href' => route('contact.index'),
                     'external' => true,
                 ],
             ],
@@ -262,14 +361,14 @@ class AdminDashboardService
     /**
      * Build SVG coordinate series for the Enquiry Activity chart over N days.
      *
-     * @return array{total: int, max_y: int, ticks: list<int>, points: list<array<string, mixed>>, polyline: string}
+     * @return array{total: int, demos_total: int, max_y: int, ticks: list<int>, points: list<array<string, mixed>>, polyline: string}
      */
-    protected function buildEnquirySeries(int $daysCount, bool $hasTable): array
+    protected function buildEnquirySeries(int $daysCount, bool $hasEnquiries, bool $hasDemos): array
     {
         $startDate = now()->subDays($daysCount - 1)->startOfDay();
 
         $countsByDay = [];
-        if ($hasTable) {
+        if ($hasEnquiries) {
             $timestamps = ContactEnquiry::query()
                 ->where('submitted_at', '>=', $startDate)
                 ->pluck('submitted_at');
@@ -279,6 +378,10 @@ class AdminDashboardService
                 $countsByDay[$key] = ($countsByDay[$key] ?? 0) + 1;
             }
         }
+
+        $demosTotal = $hasDemos
+            ? DemoRequest::query()->where('submitted_at', '>=', $startDate)->count()
+            : 0;
 
         $rawDays = [];
         $total = 0;
@@ -327,6 +430,7 @@ class AdminDashboardService
 
         return [
             'total' => $total,
+            'demos_total' => $demosTotal,
             'max_y' => $maxY,
             'ticks' => $ticks,
             'points' => $points,
@@ -342,17 +446,6 @@ class AdminDashboardService
     public function getModulePlaceholder(string $module): ?array
     {
         $modules = [
-            'demo-requests' => [
-                'key' => 'demo-requests',
-                'title' => 'Demo Requests',
-                'icon' => 'calendar',
-                'summary' => 'Dedicated queue for scheduling and tracking product walkthrough requests.',
-                'planned_capabilities' => [
-                    'Product-tagged demo submissions from /book-demo',
-                    'Walkthrough status progression (Pending, Scheduled, Completed)',
-                    'Country, preferred language, and business requirement review',
-                ],
-            ],
             'leads' => [
                 'key' => 'leads',
                 'title' => 'Leads',
@@ -411,5 +504,18 @@ class AdminDashboardService
         ];
 
         return $modules[$module] ?? null;
+    }
+
+    /**
+     * @return array<string, string>
+     */
+    protected function productNameMap(): array
+    {
+        $map = [];
+        foreach ($this->productService->getInternalProducts() as $prod) {
+            $map[$prod['slug']] = $prod['name'];
+        }
+
+        return $map;
     }
 }

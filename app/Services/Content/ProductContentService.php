@@ -558,6 +558,7 @@ class ProductContentService
                 'English & Hindi',
                 'Other Preferred Language',
             ],
+            'contact_methods' => \App\Models\DemoRequest::CONTACT_METHODS,
         ];
     }
 }

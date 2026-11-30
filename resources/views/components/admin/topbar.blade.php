@@ -94,33 +94,36 @@
                         <div class="mt-2.5 divide-y divide-[var(--admin-line)] max-h-64 overflow-y-auto">
                             @foreach ($unreadNotifications as $notif)
                                 <a
-                                    href="{{ route('admin.enquiries.show', $notif->id) }}"
+                                    href="{{ $notif['href'] }}"
                                     class="block py-2.5 transition-colors hover:opacity-85"
                                 >
                                     <div class="flex items-center justify-between gap-2">
                                         <span class="truncate text-xs font-bold text-[var(--admin-ink)]">
-                                            {{ $notif->full_name }}
+                                            {{ $notif['title'] }}
                                         </span>
                                         <span class="shrink-0 font-mono text-[10px] text-[var(--admin-muted)]">
-                                            {{ $notif->submitted_at?->diffForHumans(short: true) }}
+                                            {{ $notif['submitted_at']?->diffForHumans(short: true) }}
                                         </span>
                                     </div>
                                     <p class="mt-0.5 truncate text-[11px] text-[var(--admin-muted)]">
-                                        {{ $notif->company_name }} · {{ $notif->enquiry_type }}
+                                        <span class="font-semibold text-[var(--admin-pink-ink)]">{{ $notif['type_label'] }}</span> · {{ $notif['subtitle'] }}
                                     </p>
                                 </a>
                             @endforeach
                         </div>
-                        <div class="mt-2.5 border-t border-[var(--admin-line)] pt-2.5 text-right">
-                            <a href="{{ route('admin.enquiries.index', ['read' => 'unread']) }}" class="text-xs font-semibold text-[var(--admin-pink-ink)] hover:underline">
-                                View unread enquiries →
+                        <div class="mt-2.5 flex items-center justify-between border-t border-[var(--admin-line)] pt-2.5 text-[11px]">
+                            <a href="{{ route('admin.enquiries.index', ['read' => 'unread']) }}" class="font-semibold text-[var(--admin-pink-ink)] hover:underline">
+                                Unread Enquiries
+                            </a>
+                            <a href="{{ route('admin.demo-requests.index', ['read' => 'unread']) }}" class="font-semibold text-[var(--admin-pink-ink)] hover:underline">
+                                Unread Demos
                             </a>
                         </div>
                     @else
                         <x-admin.empty-state
                             icon="bell"
                             title="No unread alerts"
-                            description="New contact enquiries will appear here as soon as they arrive."
+                            description="New enquiries and demo requests will appear here as soon as they arrive."
                             :compact="true"
                         />
                     @endif

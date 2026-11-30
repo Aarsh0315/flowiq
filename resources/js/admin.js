@@ -278,6 +278,7 @@ function initDashboardInteractions() {
     const periodButtons = document.querySelectorAll('[data-chart-period]');
     const periodCaption = document.querySelector('[data-chart-period-label]');
     const legendCount = document.querySelector('[data-chart-legend-count]');
+    const legendDemoCount = document.querySelector('[data-chart-legend-demos]');
     const chartPanels = document.querySelectorAll('[data-chart-panel]');
 
     if (periodButtons.length > 0) {
@@ -285,6 +286,7 @@ function initDashboardInteractions() {
             btn.addEventListener('click', () => {
                 const selected = btn.getAttribute('data-chart-period') || '7d';
                 const total = btn.getAttribute('data-period-total') || '0';
+                const demosTotal = btn.getAttribute('data-period-demos') || '0';
 
                 periodButtons.forEach((peer) => {
                     const active = peer === btn;
@@ -308,6 +310,10 @@ function initDashboardInteractions() {
 
                 if (legendCount) {
                     legendCount.textContent = `Enquiries (${total})`;
+                }
+
+                if (legendDemoCount) {
+                    legendDemoCount.textContent = `Demo Requests (${demosTotal})`;
                 }
             });
         });

@@ -14,15 +14,14 @@ export function initSectionInteractions() {
 }
 
 function initLiveContactForm() {
-    const form = document.querySelector('[data-live-contact-form]');
-    if (!form) return;
-
-    const submitBtn = form.querySelector('[data-contact-submit]');
-    form.addEventListener('submit', () => {
-        if (submitBtn && !submitBtn.disabled) {
-            submitBtn.disabled = true;
-            submitBtn.textContent = 'Sending...';
-        }
+    document.querySelectorAll('[data-live-contact-form]').forEach((form) => {
+        const submitBtn = form.querySelector('[data-contact-submit]');
+        form.addEventListener('submit', () => {
+            if (submitBtn && !submitBtn.disabled) {
+                submitBtn.disabled = true;
+                submitBtn.textContent = 'Sending...';
+            }
+        });
     });
 }
 

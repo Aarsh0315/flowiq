@@ -3,9 +3,12 @@
 namespace App\Http\Controllers\Web;
 
 use App\Http\Controllers\Controller;
+use App\Http\Requests\Web\StoreDemoRequest;
+use App\Models\DemoRequest;
 use App\Services\Content\LandingPageContentService;
 use App\Services\Content\ProductContentService;
 use Illuminate\Contracts\View\View;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 
 class ProductController extends Controller
@@ -81,5 +84,43 @@ class ProductController extends Controller
             'featuredProducts' => $this->productService->getFeaturedProducts(),
             'footer' => $this->landingService->getFooterData(),
         ]));
+    }
+
+    /**
+     * Store a validated public Book a Demo request.
+     */
+    public function storeDemo(StoreDemoRequest $request): RedirectResponse
+    {
+        $validated = $request->validated();
+
+        $demoRequest = DemoRequest::create([
+            'first_name' => $validated['first_name'],
+            'last_name' => $validated['last_name'],
+            'business_email' => $validated['business_email'],
+            'company_name' => $validated['company_name'],
+            'interested_product' => $validated['interested_product'],
+            'business_requirements' => $validated['business_requirements'],
+            'preferred_contact_method' => $validated['preferred_contact_method'] ?? 'email',
+            'country_code' => ! empty($validated['phone_number']) ? ($validated['country_code'] ?? null) : null,
+            'phone_number' => $validated['phone_number'] ?? null,
+            'country' => $validated['country'] ?? null,
+            'preferred_language' => $validated['preferred_language'] ?? null,
+            'privacy_consent' => true,
+            'status' => DemoRequest::STATUS_NEW,
+            'submission_hash' => $request->submissionHash(),
+            'ip_address' => $request->ip(),
+            'user_agent' => mb_substr((string) $request->userAgent(), 0, 512),
+            'submitted_at' => now(),
+        ]);
+
+        $product = $this->productService->getProductBySlug($demoRequest->interested_product, true);
+
+        return redirect()
+            ->to(route('demo.show', ['product' => $demoRequest->interested_product]) . '#flowiq-book-demo-form')
+            ->with('demo_submitted', [
+                'reference' => $demoRequest->reference,
+                'first_name' => $demoRequest->first_name,
+                'product_name' => $product['name'] ?? $demoRequest->interested_product,
+            ]);
     }
 }

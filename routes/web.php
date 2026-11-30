@@ -18,6 +18,9 @@ Route::post('/contact', [CompanyController::class, 'storeContact'])
     ->middleware('throttle:contact-submissions')
     ->name('contact.store');
 Route::get('/book-demo', [ProductController::class, 'bookDemo'])->name('demo.show');
+Route::post('/book-demo', [ProductController::class, 'storeDemo'])
+    ->middleware('throttle:demo-submissions')
+    ->name('demo.store');
 
 Route::get('/legal/{slug}', [CompanyController::class, 'legal'])
     ->where('slug', '[a-z0-9-]+')

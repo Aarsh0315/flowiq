@@ -1,6 +1,26 @@
 @extends('layouts.app')
 
 @section('content')
+    @php
+        $activeProductSlug = old('interested_product', $selectedProduct['slug'] ?? '');
+        $activeProduct = null;
+        foreach ($products as $item) {
+            if ($item['slug'] === $activeProductSlug) {
+                $activeProduct = $item;
+                break;
+            }
+        }
+        $openOptional = old('preferred_contact_method')
+            || old('phone_number')
+            || old('country')
+            || old('preferred_language')
+            || $errors->has('preferred_contact_method')
+            || $errors->has('phone_number')
+            || $errors->has('country_code')
+            || $errors->has('country')
+            || $errors->has('preferred_language');
+    @endphp
+
     <section id="consultation" class="sales-section" aria-labelledby="book-demo-heading" data-sales-consultation>
         <div class="marketing-wrap sales-layout">
             <div class="sales-copy">
@@ -19,45 +39,276 @@
                 </div>
             </div>
 
-            <x-forms.preview-panel title="Book a Demo" id="flowiq-book-demo-preview-form" description="Live demo booking is not yet available. You can explore this form using fictional details.">
-                <p class="sales-required-note"><span aria-hidden="true">*</span> Required for preview</p>
-                <div class="sales-field-row sales-field-row--identity">
-                    <x-forms.preview-field id="demo_first_name" field="first_name" label="First name" autocomplete="given-name" placeholder="Avery" required />
-                    <x-forms.preview-field id="demo_last_name" field="last_name" label="Last name" autocomplete="family-name" placeholder="Morgan" required />
+            <div class="sales-panel">
+                <div class="sales-panel-heading">
+                    <h2 id="flowiq-book-demo-form-title">Book a Demo</h2>
+                    <p>Request a tailored product walkthrough. Submitting a request does not confirm an appointment — our team will review your requirements and follow up to coordinate a time.</p>
                 </div>
-                <div class="sales-field-row">
-                    <x-forms.preview-field id="demo_business_email" field="business_email" label="Business email" type="email" autocomplete="email" placeholder="avery@example.com" required />
-                    <x-forms.preview-field id="demo_company_name" field="company_name" label="Company name" autocomplete="organization" placeholder="Example Company" required />
-                </div>
-                <x-forms.preview-field id="demo_interested_product" field="interested_product" label="Product of interest" type="select" data-consultation-select aria-describedby="demo-product-hint" required>
-                    <option value="">Choose a product</option>
-                    @foreach ($products as $product)
-                        <option value="{{ $product['slug'] }}" @selected(($selectedProduct['slug'] ?? null) === $product['slug']) data-use-case="{{ implode(' · ', array_slice($product['preview_highlights'], 0, 2)) }}">{{ $product['name'] }}</option>
-                    @endforeach
-                </x-forms.preview-field>
-                <p id="demo-product-hint" data-consultation-hint role="status" class="sales-product-hint">
-                    <strong>Walkthrough topics</strong> <span>{{ $selectedProduct ? implode(' · ', array_slice($selectedProduct['preview_highlights'], 0, 2)) : 'Select a product to see what you could explore.' }}</span>
-                </p>
-                <x-forms.preview-field id="demo_business_requirements" field="business_requirements" label="What would you like to automate?" type="textarea" placeholder="For example, route booking enquiries to the right team." required />
-                <details class="sales-optional-details">
-                    <summary>Optional contact preferences <i data-lucide="chevron-down"></i></summary>
-                    <div class="sales-field-row">
-                        <x-forms.preview-field id="demo_country_code" field="country_code" label="Dialing code" type="select" autocomplete="tel-country-code">
-                            @foreach ($dial_codes as $code)<option value="{{ $code }}">{{ $code }}</option>@endforeach
-                        </x-forms.preview-field>
-                        <x-forms.preview-field id="demo_phone_number" field="phone_number" label="Phone number" type="tel" autocomplete="tel-national" placeholder="555 0100" />
-                        <x-forms.preview-field id="demo_country" field="country" label="Country" type="select" autocomplete="country-name">
-                            <option value="">Choose a country</option>
-                            @foreach ($countries as $country)<option value="{{ $country }}">{{ $country }}</option>@endforeach
-                        </x-forms.preview-field>
-                        <x-forms.preview-field id="demo_preferred_language" field="preferred_language" label="Preferred language" type="select">
-                            <option value="">Choose a language</option>
-                            @foreach ($languages as $language)<option value="{{ $language }}">{{ $language }}</option>@endforeach
-                        </x-forms.preview-field>
+
+                @if (session('demo_submitted'))
+                    @php $submitted = session('demo_submitted'); @endphp
+                    <div role="status" aria-live="polite" class="sales-feedback" style="margin-top: 14px;">
+                        <strong style="display: block; font-weight: 640;">
+                            Thank you, {{ $submitted['first_name'] ?? 'there' }} — your {{ $submitted['product_name'] ?? 'product' }} demo request has been received.
+                        </strong>
+                        <span style="display: block; margin-top: 4px;">
+                            Reference <code>{{ $submitted['reference'] ?? '' }}</code> has been logged. Submitting a request does not confirm an appointment — our team will review availability and contact you to schedule your walkthrough.
+                        </span>
                     </div>
-                </details>
-                <x-forms.preview-actions prefix="demo" action="Preview demo request" />
-            </x-forms.preview-panel>
+                @endif
+
+                @if ($errors->any())
+                    <div role="alert" class="sales-feedback sales-feedback--error" style="margin-top: 14px;">
+                        <strong style="display: block; font-weight: 640;">Please review your demo request:</strong>
+                        <ul style="margin-top: 4px; padding-left: 18px; list-style: disc;">
+                            @foreach ($errors->all() as $error)
+                                <li>{{ $error }}</li>
+                            @endforeach
+                        </ul>
+                    </div>
+                @endif
+
+                <form
+                    id="flowiq-book-demo-form"
+                    method="POST"
+                    action="{{ route('demo.store') }}"
+                    aria-labelledby="flowiq-book-demo-form-title"
+                    data-live-contact-form
+                    style="scroll-margin-top: 210px;"
+                    novalidate
+                >
+                    @csrf
+
+                    {{-- Honeypot spam protection trap --}}
+                    <div class="sr-only" aria-hidden="true">
+                        <label for="demo_website_url">Website</label>
+                        <input
+                            type="text"
+                            id="demo_website_url"
+                            name="website_url"
+                            value=""
+                            tabindex="-1"
+                            autocomplete="off"
+                        >
+                    </div>
+
+                    <p class="sales-required-note"><span aria-hidden="true">*</span> Required fields</p>
+
+                    <div class="sales-field-row sales-field-row--identity">
+                        <div class="sales-field">
+                            <label for="demo_first_name">First name <span aria-hidden="true">*</span></label>
+                            <input
+                                type="text"
+                                id="demo_first_name"
+                                name="first_name"
+                                value="{{ old('first_name') }}"
+                                autocomplete="given-name"
+                                placeholder="Avery"
+                                required
+                                aria-required="true"
+                                @if ($errors->has('first_name')) aria-invalid="true" @endif
+                                class="sales-input"
+                            >
+                        </div>
+
+                        <div class="sales-field">
+                            <label for="demo_last_name">Last name <span aria-hidden="true">*</span></label>
+                            <input
+                                type="text"
+                                id="demo_last_name"
+                                name="last_name"
+                                value="{{ old('last_name') }}"
+                                autocomplete="family-name"
+                                placeholder="Morgan"
+                                required
+                                aria-required="true"
+                                @if ($errors->has('last_name')) aria-invalid="true" @endif
+                                class="sales-input"
+                            >
+                        </div>
+                    </div>
+
+                    <div class="sales-field-row">
+                        <div class="sales-field">
+                            <label for="demo_business_email">Business email <span aria-hidden="true">*</span></label>
+                            <input
+                                type="email"
+                                id="demo_business_email"
+                                name="business_email"
+                                value="{{ old('business_email') }}"
+                                autocomplete="email"
+                                placeholder="avery@example.com"
+                                required
+                                aria-required="true"
+                                @if ($errors->has('business_email')) aria-invalid="true" @endif
+                                class="sales-input"
+                            >
+                        </div>
+
+                        <div class="sales-field">
+                            <label for="demo_company_name">Company name <span aria-hidden="true">*</span></label>
+                            <input
+                                type="text"
+                                id="demo_company_name"
+                                name="company_name"
+                                value="{{ old('company_name') }}"
+                                autocomplete="organization"
+                                placeholder="Example Company"
+                                required
+                                aria-required="true"
+                                @if ($errors->has('company_name')) aria-invalid="true" @endif
+                                class="sales-input"
+                            >
+                        </div>
+                    </div>
+
+                    <div class="sales-field">
+                        <label for="demo_interested_product">Product of interest <span aria-hidden="true">*</span></label>
+                        <select
+                            id="demo_interested_product"
+                            name="interested_product"
+                            data-consultation-select
+                            aria-describedby="demo-product-hint"
+                            required
+                            aria-required="true"
+                            @if ($errors->has('interested_product')) aria-invalid="true" @endif
+                            class="sales-input"
+                        >
+                            <option value="">Choose a product</option>
+                            @foreach ($products as $product)
+                                <option
+                                    value="{{ $product['slug'] }}"
+                                    @selected($activeProductSlug === $product['slug'])
+                                    data-use-case="{{ implode(' · ', array_slice($product['preview_highlights'], 0, 2)) }}"
+                                >{{ $product['name'] }}</option>
+                            @endforeach
+                        </select>
+                    </div>
+
+                    <p id="demo-product-hint" data-consultation-hint role="status" class="sales-product-hint">
+                        <strong>Walkthrough topics</strong>
+                        <span>{{ $activeProduct ? implode(' · ', array_slice($activeProduct['preview_highlights'], 0, 2)) : 'Select a product to see what you could explore.' }}</span>
+                    </p>
+
+                    <div class="sales-field">
+                        <label for="demo_business_requirements">What would you like to automate? <span aria-hidden="true">*</span></label>
+                        <textarea
+                            id="demo_business_requirements"
+                            name="business_requirements"
+                            rows="3"
+                            placeholder="For example, route booking enquiries to the right team."
+                            required
+                            aria-required="true"
+                            @if ($errors->has('business_requirements')) aria-invalid="true" @endif
+                            class="sales-input"
+                        >{{ old('business_requirements') }}</textarea>
+                    </div>
+
+                    <details class="sales-optional-details" @if ($openOptional) open @endif>
+                        <summary>Optional contact preferences <i data-lucide="chevron-down"></i></summary>
+                        <div class="sales-field-row">
+                            <div class="sales-field">
+                                <label for="demo_preferred_contact_method">Preferred contact method</label>
+                                <select
+                                    id="demo_preferred_contact_method"
+                                    name="preferred_contact_method"
+                                    @if ($errors->has('preferred_contact_method')) aria-invalid="true" @endif
+                                    class="sales-input"
+                                >
+                                    @foreach (($contact_methods ?? ['email' => 'Business Email']) as $methodKey => $methodLabel)
+                                        <option value="{{ $methodKey }}" @selected(old('preferred_contact_method', 'email') === $methodKey)>{{ $methodLabel }}</option>
+                                    @endforeach
+                                </select>
+                            </div>
+
+                            <div class="sales-field">
+                                <label for="demo_preferred_language">Preferred language</label>
+                                <select
+                                    id="demo_preferred_language"
+                                    name="preferred_language"
+                                    @if ($errors->has('preferred_language')) aria-invalid="true" @endif
+                                    class="sales-input"
+                                >
+                                    <option value="">Choose a language</option>
+                                    @foreach ($languages as $language)
+                                        <option value="{{ $language }}" @selected(old('preferred_language') === $language)>{{ $language }}</option>
+                                    @endforeach
+                                </select>
+                            </div>
+
+                            <div class="sales-field">
+                                <label for="demo_country_code">Dialing code</label>
+                                <select
+                                    id="demo_country_code"
+                                    name="country_code"
+                                    autocomplete="tel-country-code"
+                                    @if ($errors->has('country_code')) aria-invalid="true" @endif
+                                    class="sales-input"
+                                >
+                                    @foreach ($dial_codes as $code)
+                                        <option value="{{ $code }}" @selected(old('country_code') === $code)>{{ $code }}</option>
+                                    @endforeach
+                                </select>
+                            </div>
+
+                            <div class="sales-field">
+                                <label for="demo_phone_number">Phone number</label>
+                                <input
+                                    type="tel"
+                                    id="demo_phone_number"
+                                    name="phone_number"
+                                    value="{{ old('phone_number') }}"
+                                    autocomplete="tel-national"
+                                    placeholder="555 0100"
+                                    @if ($errors->has('phone_number')) aria-invalid="true" @endif
+                                    class="sales-input"
+                                >
+                            </div>
+
+                            <div class="sales-field">
+                                <label for="demo_country">Country</label>
+                                <select
+                                    id="demo_country"
+                                    name="country"
+                                    autocomplete="country-name"
+                                    @if ($errors->has('country')) aria-invalid="true" @endif
+                                    class="sales-input"
+                                >
+                                    <option value="">Choose a country</option>
+                                    @foreach ($countries as $country)
+                                        <option value="{{ $country }}" @selected(old('country') === $country)>{{ $country }}</option>
+                                    @endforeach
+                                </select>
+                            </div>
+                        </div>
+                    </details>
+
+                    <div class="sales-consent">
+                        <input
+                            type="checkbox"
+                            id="demo_privacy_consent"
+                            name="privacy_consent"
+                            value="1"
+                            @checked(old('privacy_consent'))
+                            required
+                            aria-required="true"
+                            @if ($errors->has('privacy_consent')) aria-invalid="true" @endif
+                        >
+                        <label for="demo_privacy_consent">
+                            I agree to share these details so FlowIQ can review my demo request (submitting does not confirm an appointment). <span aria-hidden="true">*</span>
+                        </label>
+                    </div>
+
+                    <div class="sales-form-actions">
+                        <button type="submit" data-contact-submit class="marketing-button marketing-button--pink">
+                            Request a demo
+                        </button>
+                        <button type="reset" class="marketing-button marketing-button--outline">
+                            Clear fields
+                        </button>
+                    </div>
+                </form>
+            </div>
         </div>
     </section>
 @endsection

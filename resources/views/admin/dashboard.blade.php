@@ -13,21 +13,23 @@
                         Welcome back, {{ $adminUser?->name ?? 'Administrator' }}
                     </p>
                     <p class="mt-0.5 text-xs text-[var(--admin-muted)]">
-                        Contact Enquiries is live: {{ $enquirySummary['total'] ?? 0 }} total ({{ $enquirySummary['new'] ?? 0 }} new, {{ $enquirySummary['unread'] ?? 0 }} unread). Demo Requests and Lead pipelines remain scheduled for upcoming phases.
+                        Contact Enquiries is live: {{ $enquirySummary['total'] ?? 0 }} total ({{ $enquirySummary['new'] ?? 0 }} new, {{ $enquirySummary['unread'] ?? 0 }} unread) · Demo Requests: {{ $demoSummary['total'] ?? 0 }} total ({{ $demoSummary['new'] ?? 0 }} new, {{ $demoSummary['upcoming_scheduled'] ?? 0 }} upcoming).
                     </p>
                 </div>
             </div>
 
-            <a
-                href="{{ route('admin.enquiries.index') }}"
-                class="inline-flex items-center gap-1.5 self-start rounded-xl px-3.5 py-2 text-xs font-semibold sm:self-center admin-btn-primary"
-            >
-                <span>Open Enquiries</span>
-                <i data-lucide="arrow-right" class="h-3.5 w-3.5"></i>
-            </a>
+            <div class="flex flex-wrap items-center gap-2 self-start sm:self-center">
+                <a
+                    href="{{ route('admin.demo-requests.index') }}"
+                    class="inline-flex items-center gap-1.5 rounded-xl px-3.5 py-2 text-xs font-semibold admin-btn-primary"
+                >
+                    <span>Demo Requests</span>
+                    <i data-lucide="arrow-right" class="h-3.5 w-3.5"></i>
+                </a>
+            </div>
         </div>
 
-        {{-- 1. KPI Summary Grid (Total Enquiries connected to DB; Demo Requests, New Leads, Converted Leads preserved) --}}
+        {{-- 1. KPI Summary Grid (Live Total Enquiries & Total Demo Requests; New Leads & Converted Leads preserved) --}}
         <section aria-label="Key metrics" class="admin-kpi-grid">
             @foreach ($metrics as $metric)
                 <x-admin.stat-card
@@ -40,12 +42,12 @@
             @endforeach
         </section>
 
-        {{-- 2. Analytics Charts Row (Live Enquiry Activity Chart & Preserved Product Interest Chart) --}}
+        {{-- 2. Analytics Charts Row (Live Enquiry Activity & Live Product Interest Chart) --}}
         <div class="grid grid-cols-1 gap-6 lg:grid-cols-12">
             {{-- Enquiry Activity Chart --}}
             <x-admin.card
                 title="Enquiry Activity"
-                subtitle="Daily contact enquiries received"
+                subtitle="Daily contact enquiries and demo requests"
                 class="lg:col-span-7"
             >
                 <x-slot:headerActions>
@@ -54,6 +56,7 @@
                             type="button"
                             data-chart-period="7d"
                             data-period-total="{{ $enquiryActivity['total_7d'] }}"
+                            data-period-demos="{{ $enquiryActivity['demos_7d'] ?? 0 }}"
                             aria-pressed="true"
                             class="rounded-lg bg-[var(--admin-ink)] px-2.5 py-1 text-[var(--admin-bg)] transition-colors"
                         >
@@ -63,6 +66,7 @@
                             type="button"
                             data-chart-period="30d"
                             data-period-total="{{ $enquiryActivity['total_30d'] }}"
+                            data-period-demos="{{ $enquiryActivity['demos_30d'] ?? 0 }}"
                             aria-pressed="false"
                             class="rounded-lg px-2.5 py-1 text-[var(--admin-muted)] transition-colors"
                         >
@@ -78,13 +82,10 @@
                         </span>
                         <span class="inline-flex items-center gap-3">
                             <span class="inline-flex items-center gap-1.5">
-                                <span class="h-2.5 w-2.5 rounded-full" style="background-color: var(--admin-ink);"></span>
+                                <span class="h-2.5 w-2.5 rounded-full bg-[#FFB5C5]"></span>
                                 <span data-chart-legend-count>Enquiries ({{ $enquiryActivity['total_7d'] }})</span>
                             </span>
-                            <span class="inline-flex items-center gap-1.5">
-                                <span class="h-2.5 w-2.5 rounded-full bg-[#FFB5C5]"></span>
-                                <span>Demo Requests (0)</span>
-                            </span>
+                            <span data-chart-legend-demos>Demo Requests ({{ $enquiryActivity['demos_7d'] ?? 0 }})</span>
                         </span>
                     </div>
 
@@ -204,14 +205,14 @@
                 </div>
             </x-admin.card>
 
-            {{-- Product Interest Chart (Preserved) --}}
+            {{-- Product Interest Chart (Live from Demo Requests) --}}
             <x-admin.card
                 title="Product Interest"
-                subtitle="Distribution across FlowIQ’s five public products"
+                subtitle="Demo request distribution across FlowIQ’s five products"
                 class="lg:col-span-5"
             >
                 <x-slot:headerActions>
-                    <x-admin.badge variant="pink">0 total</x-admin.badge>
+                    <x-admin.badge variant="pink">{{ $productInterest['total'] }} total</x-admin.badge>
                 </x-slot:headerActions>
 
                 <div class="space-y-4">
@@ -225,7 +226,7 @@
                             </div>
                             <div class="mt-1.5 h-2 w-full overflow-hidden rounded-full bg-[var(--admin-subtle)]">
                                 <div
-                                    class="h-full rounded-full bg-[#FFB5C5]"
+                                    class="h-full rounded-full bg-[#FFB5C5] transition-all duration-300"
                                     style="width: {{ max(0, min(100, (int) $product['percentage'])) }}%;"
                                 ></div>
                             </div>
@@ -233,13 +234,17 @@
                     @endforeach
 
                     <p class="border-t border-[var(--admin-line)] pt-3 text-xs text-[var(--admin-muted)]">
-                        Zero product demo selections recorded. Interest shares calculate automatically once Book a Demo is connected.
+                        @if (($productInterest['total'] ?? 0) > 0)
+                            Calculated from {{ $productInterest['total'] }} active {{ $productInterest['total'] === 1 ? 'demo request' : 'demo requests' }}.
+                        @else
+                            Zero product demo selections recorded yet. Interest shares calculate automatically from incoming requests.
+                        @endif
                     </p>
                 </div>
             </x-admin.card>
         </div>
 
-        {{-- 3. Recent Enquiries (Live) & Recent Demo Requests (Preserved) --}}
+        {{-- 3. Recent Enquiries (Live) & Recent Demo Requests (Live) --}}
         <div class="grid grid-cols-1 gap-6 lg:grid-cols-2">
             {{-- Recent Enquiries --}}
             <x-admin.card
@@ -307,7 +312,7 @@
                 </div>
             </x-admin.card>
 
-            {{-- Recent Demo Requests (Preserved) --}}
+            {{-- Recent Demo Requests --}}
             <x-admin.card
                 title="Recent Demo Requests"
                 subtitle="Latest walkthrough requests from Book a Demo"
@@ -315,10 +320,10 @@
             >
                 <x-slot:headerActions>
                     <a
-                        href="{{ route('admin.modules.show', ['module' => 'demo-requests']) }}"
+                        href="{{ route('admin.demo-requests.index') }}"
                         class="inline-flex items-center gap-1 text-xs font-semibold text-[var(--admin-pink-ink)] hover:underline"
                     >
-                        <span>Module</span>
+                        <span>View All ({{ $demoSummary['total'] ?? 0 }})</span>
                         <i data-lucide="arrow-right" class="h-3.5 w-3.5"></i>
                     </a>
                 </x-slot:headerActions>
@@ -332,33 +337,68 @@
                                 <th scope="col" class="px-5 py-3 font-semibold">Stage</th>
                             </tr>
                         </thead>
-                        <tbody>
-                            <tr>
-                                <td colspan="3">
-                                    <x-admin.empty-state
-                                        icon="calendar"
-                                        title="No demo requests yet"
-                                        description="Book a Demo form submissions are not connected yet. Scheduled product walkthrough requests will appear here automatically."
-                                    />
-                                </td>
-                            </tr>
+                        <tbody class="divide-y divide-[var(--admin-line)]">
+                            @forelse ($recentDemoRequests as $demo)
+                                @php
+                                    $prodName = $productMap[$demo->interested_product] ?? $demo->interested_product;
+                                    $localSlot = $demo->scheduledInLocalTimezone();
+                                @endphp
+                                <tr class="transition-colors hover:bg-[var(--admin-subtle)]/45">
+                                    <td class="px-5 py-3.5">
+                                        <a href="{{ route('admin.demo-requests.show', $demo->id) }}" class="group block">
+                                            <span class="flex items-center gap-2">
+                                                @if ($demo->isUnread())
+                                                    <span class="h-2 w-2 shrink-0 rounded-full bg-[#FFB5C5]" title="Unread"></span>
+                                                @endif
+                                                <span class="{{ $demo->isUnread() ? 'font-bold' : 'font-semibold' }} text-[var(--admin-ink)] group-hover:text-[var(--admin-pink-ink)]">
+                                                    {{ $demo->fullName() }}
+                                                </span>
+                                            </span>
+                                            <span class="mt-0.5 block text-[11px] text-[var(--admin-muted)]">
+                                                {{ $demo->company_name }} · {{ $demo->submitted_at?->diffForHumans(short: true) }}
+                                            </span>
+                                        </a>
+                                    </td>
+                                    <td class="px-5 py-3.5 text-[var(--admin-muted)]">
+                                        <span class="block font-medium text-[var(--admin-ink)] line-clamp-1 max-w-[180px]">{{ $prodName }}</span>
+                                        @if ($localSlot)
+                                            <span class="block text-[10px] text-[var(--admin-muted)]">
+                                                {{ $localSlot->format('M j, H:i') }} ({{ $demo->scheduled_timezone ?? 'UTC' }})
+                                            </span>
+                                        @endif
+                                    </td>
+                                    <td class="px-5 py-3.5">
+                                        <x-admin.enquiry-status-badge :status="$demo->status" />
+                                    </td>
+                                </tr>
+                            @empty
+                                <tr>
+                                    <td colspan="3">
+                                        <x-admin.empty-state
+                                            icon="calendar"
+                                            title="No demo requests yet"
+                                            description="New walkthrough submissions from the public Book a Demo page will appear here immediately."
+                                        />
+                                    </td>
+                                </tr>
+                            @endforelse
                         </tbody>
                     </table>
                 </div>
             </x-admin.card>
         </div>
 
-        {{-- 4. Notifications (Live Unread Count & Alerts) & Quick Actions --}}
+        {{-- 4. Notifications (Combined Unread Alerts) & Quick Actions --}}
         <div class="grid grid-cols-1 gap-6 lg:grid-cols-12">
             {{-- Notifications --}}
             <x-admin.card
                 title="Notifications"
-                subtitle="Unread enquiry alerts and system status"
+                subtitle="Unread enquiry and demo request alerts"
                 class="lg:col-span-5"
             >
                 <x-slot:headerActions>
-                    <x-admin.badge :variant="($unreadEnquiriesCount ?? 0) > 0 ? 'pink' : 'neutral'">
-                        {{ $unreadEnquiriesCount ?? 0 }} unread
+                    <x-admin.badge :variant="($unreadTotalCount ?? 0) > 0 ? 'pink' : 'neutral'">
+                        {{ $unreadTotalCount ?? 0 }} unread
                     </x-admin.badge>
                 </x-slot:headerActions>
 
@@ -366,20 +406,20 @@
                     <div class="divide-y divide-[var(--admin-line)]">
                         @foreach ($unreadNotifications as $item)
                             <a
-                                href="{{ route('admin.enquiries.show', $item->id) }}"
+                                href="{{ $item['href'] }}"
                                 class="flex items-start justify-between gap-3 py-3 first:pt-0 last:pb-0 transition-colors hover:opacity-85"
                             >
                                 <div class="min-w-0">
                                     <p class="flex items-center gap-2 text-xs font-bold text-[var(--admin-ink)]">
                                         <span class="h-2 w-2 shrink-0 rounded-full bg-[#FFB5C5]"></span>
-                                        <span class="truncate">{{ $item->full_name }} ({{ $item->company_name }})</span>
+                                        <span class="truncate">{{ $item['title'] }}</span>
                                     </p>
                                     <p class="mt-0.5 truncate pl-4 text-[11px] text-[var(--admin-muted)]">
-                                        {{ $item->enquiry_type }}
+                                        <span class="font-semibold text-[var(--admin-pink-ink)]">{{ $item['type_label'] }}</span> · {{ $item['subtitle'] }}
                                     </p>
                                 </div>
                                 <span class="shrink-0 font-mono text-[10px] text-[var(--admin-muted)]">
-                                    {{ $item->submitted_at?->diffForHumans(short: true) }}
+                                    {{ $item['submitted_at']?->diffForHumans(short: true) }}
                                 </span>
                             </a>
                         @endforeach
@@ -388,7 +428,7 @@
                     <x-admin.empty-state
                         icon="bell"
                         title="You’re all caught up"
-                        description="There are zero unread enquiry notifications right now."
+                        description="There are zero unread enquiry or demo request notifications right now."
                         :compact="true"
                     />
                 @endif

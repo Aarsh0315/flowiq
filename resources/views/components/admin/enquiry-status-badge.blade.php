@@ -14,6 +14,11 @@
             'classes' => 'border-[var(--admin-line-strong)] bg-[var(--admin-ink)] text-[var(--admin-bg)]',
             'dot' => 'bg-[#FFB5C5]',
         ],
+        'scheduled' => [
+            'label' => 'Scheduled',
+            'classes' => 'border-[var(--admin-line-strong)] bg-[var(--admin-ink)] text-[var(--admin-bg)]',
+            'dot' => 'bg-[#FFB5C5]',
+        ],
         'contacted' => [
             'label' => 'Contacted',
             'classes' => 'border-[var(--admin-line-strong)] bg-[var(--admin-surface)] text-[var(--admin-ink)]',
@@ -24,8 +29,18 @@
             'classes' => 'border-emerald-500/35 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300',
             'dot' => 'bg-emerald-500',
         ],
+        'completed' => [
+            'label' => 'Completed',
+            'classes' => 'border-emerald-500/35 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300',
+            'dot' => 'bg-emerald-500',
+        ],
         'closed' => [
             'label' => 'Closed',
+            'classes' => 'border-[var(--admin-line)] bg-[var(--admin-subtle)] text-[var(--admin-muted)]',
+            'dot' => 'bg-[var(--admin-faint)]',
+        ],
+        'cancelled' => [
+            'label' => 'Cancelled',
             'classes' => 'border-[var(--admin-line)] bg-[var(--admin-subtle)] text-[var(--admin-muted)]',
             'dot' => 'bg-[var(--admin-faint)]',
         ],

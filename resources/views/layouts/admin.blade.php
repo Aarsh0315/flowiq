@@ -53,7 +53,7 @@
                 :heading="$pageHeading ?? 'Dashboard'"
                 :subheading="$pageSubheading ?? ''"
                 :admin-user="$adminUser ?? auth()->user()"
-                :unread-count="$unreadEnquiriesCount ?? 0"
+                :unread-count="$unreadTotalCount ?? ($unreadEnquiriesCount ?? 0)"
                 :unread-notifications="$unreadNotifications ?? collect()"
             />
 

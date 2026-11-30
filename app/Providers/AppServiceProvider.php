@@ -10,6 +10,7 @@ use App\Models\LeadSource;
 use App\Models\Product;
 use App\Observers\AdminMutationObserver;
 use App\Services\Settings\WebsiteSettings;
+use App\Services\Content\ProductContentService;
 use Illuminate\Cache\RateLimiting\Limit;
 use Illuminate\Foundation\Vite;
 use Illuminate\Http\Request;
@@ -25,6 +26,7 @@ class AppServiceProvider extends ServiceProvider
     public function register(): void
     {
         $this->app->scoped(WebsiteSettings::class);
+        $this->app->scoped(ProductContentService::class);
     }
 
     /**
@@ -58,7 +60,7 @@ class AppServiceProvider extends ServiceProvider
 
                     return redirect()
                         ->to(route('contact.index') . '#flowiq-contact-form')
-                        ->withInput($req->except('website_url'))
+                        ->withInput($this->publicOldInput($req, ['full_name', 'business_email', 'company_name', 'enquiry_type', 'related_product', 'message', 'privacy_consent']))
                         ->withErrors([
                             'rate_limit' => 'Too many submissions from your network. Please wait a minute before trying again.',
                         ])
@@ -78,7 +80,8 @@ class AppServiceProvider extends ServiceProvider
 
                     return redirect()
                         ->to(route('demo.show') . '#flowiq-book-demo-form')
-                        ->withInput(array_filter($req->except(['website_url', '_token']), 'is_scalar'))
+                        ->withInput($this->publicOldInput($req, ['first_name', 'last_name', 'business_email', 'company_name', 'interested_product',
+                            'business_requirements', 'preferred_contact_method', 'country_code', 'phone_number', 'country', 'preferred_language', 'privacy_consent']))
                         ->withErrors([
                             'rate_limit' => 'Too many demo requests from your network. Please wait a minute before trying again.',
                         ])
@@ -86,4 +89,12 @@ class AppServiceProvider extends ServiceProvider
                 });
         });
     }
+    private function publicOldInput(Request $request, array $fields): array
+    {
+        return array_map(
+            fn ($value) => is_string($value) ? mb_substr($value, 0, 4000) : $value,
+            array_filter($request->only($fields), 'is_scalar')
+        );
+    }
+
 }

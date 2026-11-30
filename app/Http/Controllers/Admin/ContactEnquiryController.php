@@ -221,7 +221,7 @@ class ContactEnquiryController extends Controller
                 'Submitted At (UTC)',
                 'Read At (UTC)',
                 'Archived At (UTC)',
-            ]);
+            ], escape: '');
 
             $query->chunk(200, function ($rows) use ($handle, $productMap): void {
                 /** @var ContactEnquiry $row */
@@ -244,7 +244,7 @@ class ContactEnquiryController extends Controller
                         $row->submitted_at?->utc()->format('Y-m-d H:i:s') ?? '',
                         $row->read_at?->utc()->format('Y-m-d H:i:s') ?? '',
                         $row->deleted_at?->utc()->format('Y-m-d H:i:s') ?? '',
-                    ]);
+                    ], escape: '');
                 }
             });
 

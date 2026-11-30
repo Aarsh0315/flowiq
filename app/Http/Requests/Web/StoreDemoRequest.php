@@ -7,6 +7,7 @@ use App\Services\Content\ProductContentService;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Support\Str;
 use Illuminate\Validation\Rule;
+use Illuminate\Validation\ValidationException;
 use Illuminate\Validation\Validator;
 
 class StoreDemoRequest extends FormRequest
@@ -126,21 +127,18 @@ class StoreDemoRequest extends FormRequest
                     return;
                 }
 
-                // Duplicate submission guard within 15-minute window
-                $hash = $this->submissionHash();
-                $duplicateExists = DemoRequest::withTrashed()
-                    ->where('submission_hash', $hash)
-                    ->where('submitted_at', '>=', now()->subMinutes(self::DUPLICATE_WINDOW_MINUTES))
-                    ->exists();
-
-                if ($duplicateExists) {
-                    $validator->errors()->add(
-                        'duplicate',
-                        'We have already received this exact demo request recently. Our team will review it and follow up.'
-                    );
-                }
             },
         ];
+    }
+
+    public function ensureNotDuplicate(): void
+    {
+        if (DemoRequest::withTrashed()
+            ->where('submission_hash', $this->submissionHash())
+            ->where('submitted_at', '>=', now()->subMinutes(self::DUPLICATE_WINDOW_MINUTES))
+            ->exists()) {
+            throw ValidationException::withMessages(['duplicate' => 'We have already received this exact demo request recently. Our team will review it and follow up.']);
+        }
     }
 
     public function submissionHash(): string

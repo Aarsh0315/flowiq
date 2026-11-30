@@ -2,6 +2,8 @@
 
 namespace App\Models;
 
+use App\Services\Content\ProductContentService;
+
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
@@ -23,6 +25,12 @@ class Product extends Model
         'name', 'short_description', 'detailed_description', 'development_status', 'is_visible',
         'is_featured', 'display_order', 'seo_title', 'meta_description',
     ];
+
+    protected static function booted(): void
+    {
+        static::saved(fn () => app(ProductContentService::class)->forgetCatalogue());
+        static::deleted(fn () => app(ProductContentService::class)->forgetCatalogue());
+    }
 
     protected function casts(): array
     {

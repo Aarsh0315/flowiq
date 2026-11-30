@@ -178,22 +178,31 @@ function initSidebarControls() {
         });
     });
 
+    const sidebar = document.querySelector('.admin-sidebar');
+    const workspace = document.querySelector('.admin-main-wrapper');
+    const desktop = window.matchMedia('(min-width: 1024px)');
+    let lastMobileTrigger = null;
+
     const closeMobileSidebar = () => {
         delete root.dataset.mobileSidebarOpen;
         document.body.style.overflow = '';
-        if (backdrop) {
-            backdrop.classList.add('hidden');
-        }
+        backdrop?.classList.add('hidden');
         mobileOpenButtons.forEach((btn) => btn.setAttribute('aria-expanded', 'false'));
+        if (workspace) workspace.inert = false;
+        if (sidebar) sidebar.inert = !desktop.matches;
+        if (!desktop.matches) lastMobileTrigger?.focus();
+        lastMobileTrigger = null;
     };
 
-    const openMobileSidebar = () => {
+    const openMobileSidebar = (trigger) => {
+        lastMobileTrigger = trigger;
         root.dataset.mobileSidebarOpen = 'true';
         document.body.style.overflow = 'hidden';
-        if (backdrop) {
-            backdrop.classList.remove('hidden');
-        }
+        backdrop?.classList.remove('hidden');
         mobileOpenButtons.forEach((btn) => btn.setAttribute('aria-expanded', 'true'));
+        if (sidebar) sidebar.inert = false;
+        if (workspace) workspace.inert = true;
+        mobileCloseButtons[0]?.focus();
     };
 
     mobileOpenButtons.forEach((btn) => {
@@ -201,15 +210,13 @@ function initSidebarControls() {
             if (root.dataset.mobileSidebarOpen === 'true') {
                 closeMobileSidebar();
             } else {
-                openMobileSidebar();
+                openMobileSidebar(btn);
             }
         });
     });
 
     mobileCloseButtons.forEach((btn) => btn.addEventListener('click', closeMobileSidebar));
-    if (backdrop) {
-        backdrop.addEventListener('click', closeMobileSidebar);
-    }
+    backdrop?.addEventListener('click', closeMobileSidebar);
 
     window.addEventListener('keydown', (event) => {
         if (event.key === 'Escape' && root.dataset.mobileSidebarOpen === 'true') {
@@ -217,11 +224,8 @@ function initSidebarControls() {
         }
     });
 
-    window.addEventListener('resize', () => {
-        if (window.innerWidth >= 1024 && root.dataset.mobileSidebarOpen === 'true') {
-            closeMobileSidebar();
-        }
-    });
+    desktop.addEventListener('change', closeMobileSidebar);
+    closeMobileSidebar();
 }
 
 function initPasswordVisibilityToggles() {
@@ -382,6 +386,7 @@ function initActionMenusAndConfirmDialog() {
     const cancelBtn = modal.querySelector('[data-confirm-modal-cancel]');
     const acceptBtn = modal.querySelector('[data-confirm-modal-accept]');
     const backdrop = modal.querySelector('[data-admin-confirm-backdrop]');
+    const shell = document.querySelector('.admin-shell');
 
     let pendingForm = null;
     let lastTrigger = null;
@@ -389,6 +394,7 @@ function initActionMenusAndConfirmDialog() {
     const closeModal = () => {
         modal.classList.add('hidden');
         modal.classList.remove('flex');
+        if (shell) shell.inert = false;
         pendingForm = null;
         if (lastTrigger) {
             lastTrigger.focus();
@@ -406,7 +412,7 @@ function initActionMenusAndConfirmDialog() {
             if (!targetForm || !targetForm.reportValidity()) return;
 
             pendingForm = targetForm;
-            lastTrigger = trigger;
+            lastTrigger = trigger.closest('[data-action-menu]')?.querySelector('[data-action-menu-trigger]') ?? trigger;
 
             if (titleEl) {
                 titleEl.textContent = trigger.getAttribute('data-confirm-title') || 'Confirm action';
@@ -420,6 +426,7 @@ function initActionMenusAndConfirmDialog() {
 
             modal.classList.remove('hidden');
             modal.classList.add('flex');
+            if (shell) shell.inert = true;
             acceptBtn?.focus();
         });
     });
@@ -434,6 +441,10 @@ function initActionMenusAndConfirmDialog() {
     });
 
     window.addEventListener('keydown', (event) => {
+        if (event.key === 'Tab' && !modal.classList.contains('hidden')) {
+            event.preventDefault();
+            (document.activeElement === acceptBtn ? cancelBtn : acceptBtn)?.focus();
+        }
         if (event.key === 'Escape') {
             closeAllMenus();
             if (!modal.classList.contains('hidden')) {

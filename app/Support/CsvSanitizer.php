@@ -19,7 +19,7 @@ class CsvSanitizer
         // Normalize CR/LF line endings inside cell text cleanly
         $cleaned = str_replace(["\r\n", "\r"], "\n", $value);
 
-        if (preg_match('/^[\t\r\n ]*[=+\-@]/u', $cleaned) === 1 || preg_match('/^[\t\n]/', $cleaned) === 1) {
+        if (preg_match('/^[\p{Z}\p{Cf}\x00-\x20]*(?:[=+@-]|[\t\n])/u', $cleaned) === 1) {
             return "'" . $cleaned;
         }
 

@@ -79,6 +79,9 @@ class AdminMutationObserver
 
     private function record(Model $model, string $action, array $fields = []): void
     {
+        if (! app()->bound('request')) {
+            return;
+        }
         $request = request();
         if (! $request->routeIs('admin.*') || $request->isMethodSafe() || ! ($actor = $request->user())?->isAdmin()) {
             return;

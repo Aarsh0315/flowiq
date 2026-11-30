@@ -13,6 +13,15 @@ use App\Services\Content\Products\VoiceAutomationData;
 
 class ProductContentService
 {
+    private ?\Illuminate\Http\Request $catalogueRequest = null;
+
+    private ?\Illuminate\Support\Collection $catalogueRows = null;
+
+    public function forgetCatalogue(): void
+    {
+        $this->catalogueRows = null;
+    }
+
     /**
      * Return the database-managed public product slugs.
      */
@@ -284,8 +293,18 @@ class ProductContentService
     private function catalogue(bool $publicOnly): array
     {
         $configured = array_column($this->getConfiguredProducts(), null, 'slug');
-        $products = Product::query()->when($publicOnly, fn ($query) => $query->where('is_visible', true))
-            ->inDisplayOrder()->get();
+        $request = app()->bound('request') ? request() : null;
+        if ($request !== $this->catalogueRequest) {
+            $this->catalogueRequest = $request;
+            $this->forgetCatalogue();
+        }
+        $products = $request?->route()
+            ? ($this->catalogueRows ??= Product::query()->inDisplayOrder()->get())
+            : Product::query()->inDisplayOrder()->get();
+
+        if ($publicOnly) {
+            $products = $products->where('is_visible', true);
+        }
 
         $catalogue = [];
         foreach ($products as $product) {

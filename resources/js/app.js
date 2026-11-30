@@ -1,12 +1,7 @@
-import { initVoiceDemo } from './ui/voiceDemo';
-import { initEmailDemo } from './ui/emailDemo';
-import { initChatbotDemo } from './ui/chatbotDemo';
-import { initInstagramDemo } from './ui/instagramDemo';
 import { initHomepageExperience } from './ui/homepageExperience';
 import { initThemeToggle } from './ui/themeToggle';
 import { initIcons } from './ui/icons';
 import { initNavigation } from './ui/navigation';
-import { initAutomationLab } from './ui/automationLab';
 import { initSectionInteractions } from './ui/sectionInteractions';
 import { initProductDemo } from './ui/productDemo';
 import { evaluateVisualCapabilities } from './three/webglDetector';
@@ -16,10 +11,18 @@ document.addEventListener('DOMContentLoaded', async () => {
     initThemeToggle();
     initIcons();
     initHomepageExperience();
-    initInstagramDemo();
-    initChatbotDemo();
-    initEmailDemo();
-    initVoiceDemo();
+    if (document.querySelector('[data-ig-demo]')) {
+        import('./ui/instagramDemo').then(({ initInstagramDemo }) => initInstagramDemo());
+    }
+    if (document.querySelector('[data-bot-demo]')) {
+        import('./ui/chatbotDemo').then(({ initChatbotDemo }) => initChatbotDemo());
+    }
+    if (document.querySelector('[data-em-demo]')) {
+        import('./ui/emailDemo').then(({ initEmailDemo }) => initEmailDemo());
+    }
+    if (document.querySelector('[data-voice-demo]')) {
+        import('./ui/voiceDemo').then(({ initVoiceDemo }) => initVoiceDemo());
+    }
 
     // Probe WebGL only on pages with a 3D canvas.
     const hasWebGLVisual = document.querySelector('[data-hero-stage], [data-product-hero-stage]');
@@ -29,7 +32,9 @@ document.addEventListener('DOMContentLoaded', async () => {
 
     // 3. Initialize responsive navigation, dropdowns, mobile drawer, section interactions & product demo
     initNavigation();
-    initAutomationLab();
+    if (document.querySelector('[data-automation-lab]')) {
+        import('./ui/automationLab').then(({ initAutomationLab }) => initAutomationLab());
+    }
     initSectionInteractions();
     initProductDemo(prefersReducedMotion);
 

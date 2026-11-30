@@ -82,6 +82,10 @@ class ProfileController extends Controller
         DB::transaction(function () use ($audit, $user, $validated): void {
             $user->forceFill(['password' => $validated['password'], 'remember_token' => Str::random(60)])->save();
             $audit->record($user, 'profile', 'password_changed', $user->id);
+            if (config('session.driver') === 'database') {
+                DB::connection(config('session.connection'))->table(config('session.table'))
+                    ->where('user_id', $user->id)->delete();
+            }
         });
         $request->session()->regenerate(true);
 

@@ -8,6 +8,7 @@ use App\Services\Content\ProductContentService;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Support\Str;
 use Illuminate\Validation\Rule;
+use Illuminate\Validation\ValidationException;
 use Illuminate\Validation\Validator;
 
 class StoreContactEnquiryRequest extends FormRequest
@@ -100,21 +101,18 @@ class StoreContactEnquiryRequest extends FormRequest
                     return;
                 }
 
-                // Duplicate submission check within recent window
-                $hash = $this->submissionHash();
-                $duplicateExists = ContactEnquiry::withTrashed()
-                    ->where('submission_hash', $hash)
-                    ->where('submitted_at', '>=', now()->subMinutes(self::DUPLICATE_WINDOW_MINUTES))
-                    ->exists();
-
-                if ($duplicateExists) {
-                    $validator->errors()->add(
-                        'duplicate',
-                        'We have already received this exact enquiry recently. Our team will review it shortly.'
-                    );
-                }
             },
         ];
+    }
+
+    public function ensureNotDuplicate(): void
+    {
+        if (ContactEnquiry::withTrashed()
+            ->where('submission_hash', $this->submissionHash())
+            ->where('submitted_at', '>=', now()->subMinutes(self::DUPLICATE_WINDOW_MINUTES))
+            ->exists()) {
+            throw ValidationException::withMessages(['duplicate' => 'We have already received this exact enquiry recently. Our team will review it shortly.']);
+        }
     }
 
     public function submissionHash(): string

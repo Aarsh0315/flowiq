@@ -8,9 +8,8 @@ use App\Models\Lead;
 use App\Models\LeadSource;
 use App\Models\User;
 use Closure;
-use Illuminate\Database\QueryException;
 use Illuminate\Database\UniqueConstraintViolationException;
-use Illuminate\Support\Facades\DB;
+use App\Support\DatabaseWrite;
 use Illuminate\Support\Str;
 use Illuminate\Validation\ValidationException;
 
@@ -18,17 +17,7 @@ class LeadWorkflow
 {
     public function write(Closure $operation): mixed
     {
-        // SQLite can immediately reject a deferred read transaction that tries to
-        // become a writer. Back off after rollback so the competing writer can finish.
-        return retry([10, 30, 90, 180], fn () => DB::transaction($operation), when: function ($error): bool {
-            if (! $error instanceof QueryException || DB::connection()->getDriverName() !== 'sqlite') {
-                return false;
-            }
-
-            $sqliteCode = (int) ($error->errorInfo[1] ?? 0) & 0xFF;
-
-            return in_array($sqliteCode, [5, 6], true); // SQLITE_BUSY and SQLITE_LOCKED.
-        });
+        return DatabaseWrite::run($operation);
     }
 
     public function submission(string $type, int $id): ContactEnquiry|DemoRequest

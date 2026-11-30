@@ -10,7 +10,7 @@ use App\Services\Content\ProductContentService;
 use App\Services\Email\EmailEvents;
 use Illuminate\Contracts\View\View;
 use Illuminate\Http\RedirectResponse;
-use Illuminate\Support\Facades\DB;
+use App\Support\DatabaseWrite;
 use Illuminate\Http\Request;
 
 class ProductController extends Controller
@@ -95,7 +95,8 @@ class ProductController extends Controller
     {
         $validated = $request->validated();
 
-        $demoRequest = DB::transaction(function () use ($request, $validated, $emails): DemoRequest {
+        $demoRequest = DatabaseWrite::run(function () use ($request, $validated, $emails): DemoRequest {
+            $request->ensureNotDuplicate();
             $demoRequest = DemoRequest::create([
                 'first_name' => $validated['first_name'],
                 'last_name' => $validated['last_name'],
@@ -118,7 +119,7 @@ class ProductController extends Controller
             $emails->submitted($demoRequest);
 
             return $demoRequest;
-        }, 3);
+        });
 
         $product = $this->productService->getProductBySlug($demoRequest->interested_product, true);
 

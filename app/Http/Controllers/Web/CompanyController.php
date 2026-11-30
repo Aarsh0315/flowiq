@@ -11,7 +11,7 @@ use App\Services\Content\ProductContentService;
 use App\Services\Email\EmailEvents;
 use Illuminate\Contracts\View\View;
 use Illuminate\Http\RedirectResponse;
-use Illuminate\Support\Facades\DB;
+use App\Support\DatabaseWrite;
 use Illuminate\Http\Response;
 
 class CompanyController extends Controller
@@ -68,7 +68,8 @@ class CompanyController extends Controller
     {
         $validated = $request->validated();
 
-        $enquiry = DB::transaction(function () use ($request, $validated, $emails): ContactEnquiry {
+        $enquiry = DatabaseWrite::run(function () use ($request, $validated, $emails): ContactEnquiry {
+            $request->ensureNotDuplicate();
             $enquiry = ContactEnquiry::create([
                 'full_name' => $validated['full_name'],
                 'business_email' => $validated['business_email'],
@@ -86,7 +87,7 @@ class CompanyController extends Controller
             $emails->submitted($enquiry);
 
             return $enquiry;
-        }, 3);
+        });
 
         return redirect()
             ->to(route('contact.index') . '#flowiq-contact-form')

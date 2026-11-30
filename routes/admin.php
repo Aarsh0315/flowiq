@@ -29,7 +29,7 @@ Route::middleware('admin.guest')->group(function (): void {
     Route::post('/login', [AuthController::class, 'store'])->name('login.store');
 });
 
-Route::middleware(['auth', 'admin'])->group(function (): void {
+Route::middleware(['auth', 'admin', 'auth.session'])->group(function (): void {
     Route::get('/', [DashboardController::class, 'index'])->name('dashboard');
 
     // Phase F2: Contact Enquiries Management
@@ -100,7 +100,7 @@ Route::middleware(['auth', 'admin'])->group(function (): void {
 
     Route::get('/profile', [ProfileController::class, 'index'])->name('profile.index');
     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
-    Route::patch('/profile/password', [ProfileController::class, 'password'])->name('profile.password');
+    Route::patch('/profile/password', [ProfileController::class, 'password'])->middleware('throttle:10,1,admin-password')->name('profile.password');
 
     Route::post('/logout', [AuthController::class, 'destroy'])->name('logout');
 });

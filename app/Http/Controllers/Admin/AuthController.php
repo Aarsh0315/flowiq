@@ -40,7 +40,18 @@ class AuthController extends Controller
             $audit->record($user, 'authentication', 'login', $user->id);
         });
 
-        return redirect()->intended(route('admin.dashboard'));
+        $intended = $request->session()->pull('url.intended');
+        $parts = is_string($intended) ? parse_url($intended) : false;
+        $path = $parts['path'] ?? '';
+        if (is_array($parts)
+            && ! isset($parts['user']) && ! isset($parts['pass'])
+            && rtrim(($parts['scheme'] ?? '').'://'.($parts['host'] ?? '').(isset($parts['port']) ? ':'.$parts['port'] : ''), '/') === $request->getSchemeAndHttpHost()
+            && preg_match('~^/admin(?:/[a-zA-Z0-9_-]+)*/?$~D', $path)
+            && $path !== '/admin/login') {
+            return redirect()->to($path.(isset($parts['query']) ? '?'.$parts['query'] : ''));
+        }
+
+        return to_route('admin.dashboard');
     }
 
     /**

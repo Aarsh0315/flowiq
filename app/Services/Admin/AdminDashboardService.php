@@ -8,7 +8,7 @@ use App\Models\LeadFollowUp;
 use App\Models\User;
 use App\Services\Content\ProductContentService;
 use App\Services\Settings\WebsiteSettings;
-use Illuminate\Support\Carbon;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Support\Facades\Schema;
 
 class AdminDashboardService
@@ -270,8 +270,18 @@ class AdminDashboardService
             : collect();
 
         // Enquiry Activity 7D / 30D + Demo counts
-        $series7d = $this->buildEnquirySeries(7, $hasEnquiries, $hasDemos);
-        $series30d = $this->buildEnquirySeries(30, $hasEnquiries, $hasDemos);
+        $today = now()->startOfDay();
+        $start = $today->copy()->subDays(29);
+        $end = $today->copy()->addDay();
+        $dailyCounts = fn (Builder $query) => $query
+            ->where('submitted_at', '>=', $start)
+            ->where('submitted_at', '<', $end)
+            ->selectRaw('DATE(submitted_at) AS day, COUNT(*) AS total')
+            ->groupBy('day')->pluck('total', 'day')->all();
+        $enquiryDays = $hasEnquiries ? $dailyCounts(ContactEnquiry::query()) : [];
+        $demoDays = $hasDemos ? $dailyCounts(DemoRequest::query()) : [];
+        $series7d = $this->buildEnquirySeries(7, $enquiryDays, $demoDays);
+        $series30d = $this->buildEnquirySeries(30, $enquiryDays, $demoDays);
 
         // Live Product Interest distribution from Demo Requests
         $countsByProduct = [];
@@ -435,26 +445,9 @@ class AdminDashboardService
      *
      * @return array{total: int, demos_total: int, max_y: int, ticks: list<int>, points: list<array<string, mixed>>, polyline: string}
      */
-    protected function buildEnquirySeries(int $daysCount, bool $hasEnquiries, bool $hasDemos): array
+    protected function buildEnquirySeries(int $daysCount, array $countsByDay, array $demosByDay): array
     {
-        $startDate = now()->subDays($daysCount - 1)->startOfDay();
-
-        $countsByDay = [];
-        if ($hasEnquiries) {
-            $timestamps = ContactEnquiry::query()
-                ->where('submitted_at', '>=', $startDate)
-                ->pluck('submitted_at');
-
-            foreach ($timestamps as $ts) {
-                $key = Carbon::parse($ts)->format('Y-m-d');
-                $countsByDay[$key] = ($countsByDay[$key] ?? 0) + 1;
-            }
-        }
-
-        $demosTotal = $hasDemos
-            ? DemoRequest::query()->where('submitted_at', '>=', $startDate)->count()
-            : 0;
-
+        $demosTotal = 0;
         $rawDays = [];
         $total = 0;
         $peak = 0;
@@ -464,6 +457,7 @@ class AdminDashboardService
             $key = $date->format('Y-m-d');
             $count = $countsByDay[$key] ?? 0;
             $total += $count;
+            $demosTotal += $demosByDay[$key] ?? 0;
             $peak = max($peak, $count);
 
             $rawDays[] = [

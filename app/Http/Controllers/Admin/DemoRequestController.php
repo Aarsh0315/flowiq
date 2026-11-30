@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Models\DemoRequest;
 use App\Services\Admin\AdminDashboardService;
 use App\Services\Content\ProductContentService;
+use App\Services\Email\EmailEvents;
 use App\Services\Settings\WebsiteSettings;
 use App\Support\CsvSanitizer;
 use Illuminate\Contracts\View\View;
@@ -13,6 +14,7 @@ use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Carbon;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\Rule;
 use Symfony\Component\HttpFoundation\StreamedResponse;
 
@@ -96,125 +98,129 @@ class DemoRequestController extends Controller
     /**
      * Update the workflow status of a demo request with transition and schedule validation.
      */
-    public function updateStatus(Request $request, int $id): RedirectResponse
+    public function updateStatus(Request $request, int $id, EmailEvents $emails): RedirectResponse
     {
-        $validated = $request->validate([
-            'status' => ['required', 'string', Rule::in(DemoRequest::validStatuses())],
-        ]);
-
-        /** @var DemoRequest $demoRequest */
-        $demoRequest = DemoRequest::withTrashed()->findOrFail($id);
-        $nextStatus = $validated['status'];
-
-        if (! $demoRequest->canTransitionTo($nextStatus)) {
-            $targetLabel = DemoRequest::STATUS_LABELS[$nextStatus];
-
-            return back()->withErrors([
-                'status' => "Cannot change status from {$demoRequest->statusLabel()} to {$targetLabel}. Choose an available status.",
+        return DB::transaction(function () use ($request, $id, $emails): RedirectResponse {
+            $validated = $request->validate([
+                'status' => ['required', 'string', Rule::in(DemoRequest::validStatuses())],
             ]);
-        }
 
-        if ($nextStatus === DemoRequest::STATUS_SCHEDULED && $demoRequest->scheduled_at === null) {
-            return back()->withErrors([
-                'status' => 'A valid scheduled date and time is required before setting status to Scheduled. Use the Demo Scheduling form to assign a slot.',
-            ]);
-        }
+            /** @var DemoRequest $demoRequest */
+            $demoRequest = DemoRequest::withTrashed()->findOrFail($id);
+            $nextStatus = $validated['status'];
 
-        $demoRequest->status = $nextStatus;
-        if ($demoRequest->isUnread()) {
-            $demoRequest->read_at = now();
-        }
-        $demoRequest->save();
+            if (! $demoRequest->canTransitionTo($nextStatus)) {
+                $targetLabel = DemoRequest::STATUS_LABELS[$nextStatus];
 
-        return back()->with(
-            'admin_notice',
-            "Status for {$demoRequest->reference} updated to {$demoRequest->statusLabel()}."
-        );
+                return back()->withErrors([
+                    'status' => "Cannot change status from {$demoRequest->statusLabel()} to {$targetLabel}. Choose an available status.",
+                ]);
+            }
+
+            if ($nextStatus === DemoRequest::STATUS_SCHEDULED && $demoRequest->scheduled_at === null) {
+                return back()->withErrors([
+                    'status' => 'A valid scheduled date and time is required before setting status to Scheduled. Use the Demo Scheduling form to assign a slot.',
+                ]);
+            }
+
+            $demoRequest->status = $nextStatus;
+            if ($demoRequest->isUnread()) {
+                $demoRequest->read_at = now();
+            }
+            $emails->saveDemo($demoRequest);
+
+            return back()->with(
+                'admin_notice',
+                "Status for {$demoRequest->reference} updated to {$demoRequest->statusLabel()}."
+            );
+        }, 3);
     }
 
     /**
      * Manually schedule (or update/clear) a demo walkthrough with timezone handling and optional HTTPS meeting link.
      */
-    public function updateSchedule(Request $request, int $id): RedirectResponse
+    public function updateSchedule(Request $request, int $id, EmailEvents $emails): RedirectResponse
     {
-        /** @var DemoRequest $demoRequest */
-        $demoRequest = DemoRequest::withTrashed()->findOrFail($id);
+        return DB::transaction(function () use ($request, $id, $emails): RedirectResponse {
+            /** @var DemoRequest $demoRequest */
+            $demoRequest = DemoRequest::withTrashed()->findOrFail($id);
 
-        if ($request->boolean('clear_schedule')) {
-            $demoRequest->scheduled_at = null;
-            $demoRequest->scheduled_timezone = null;
-            $demoRequest->meeting_link = null;
-            if ($demoRequest->status === DemoRequest::STATUS_SCHEDULED) {
-                $demoRequest->status = DemoRequest::STATUS_CONTACTED;
+            if ($request->boolean('clear_schedule')) {
+                $demoRequest->scheduled_at = null;
+                $demoRequest->scheduled_timezone = null;
+                $demoRequest->meeting_link = null;
+                if ($demoRequest->status === DemoRequest::STATUS_SCHEDULED) {
+                    $demoRequest->status = DemoRequest::STATUS_CONTACTED;
+                }
+                $emails->saveDemo($demoRequest);
+
+                return back()->with('admin_notice', "Cleared scheduled slot for {$demoRequest->reference}.");
             }
-            $demoRequest->save();
 
-            return back()->with('admin_notice', "Cleared scheduled slot for {$demoRequest->reference}.");
-        }
-
-        $validated = $request->validate([
-            'scheduled_date' => ['required', 'date_format:Y-m-d'],
-            'scheduled_time' => ['required', 'date_format:H:i'],
-            'scheduled_timezone' => ['required', 'string', 'timezone:all'],
-            'meeting_link' => ['nullable', 'string', 'max:500', 'url:https'],
-        ], [
-            'scheduled_date.required' => 'Please choose a demo date.',
-            'scheduled_date.date_format' => 'Please provide a valid date in YYYY-MM-DD format.',
-            'scheduled_time.required' => 'Please choose a demo time.',
-            'scheduled_time.date_format' => 'Please provide a valid 24-hour time (HH:MM).',
-            'scheduled_timezone.timezone' => 'Please select a valid timezone.',
-            'meeting_link.url' => 'Meeting link must be a valid https:// URL.',
-        ]);
-
-        $wallTime = $validated['scheduled_date'] . ' ' . $validated['scheduled_time'];
-        $timezone = $validated['scheduled_timezone'];
-        $localSlot = Carbon::createFromFormat('!Y-m-d H:i', $wallTime, $timezone);
-
-        if ($localSlot->format('Y-m-d H:i') !== $wallTime) {
-            return back()->withInput()->withErrors([
-                'scheduled_time' => 'This time does not exist in the selected timezone. Choose another time.',
+            $validated = $request->validate([
+                'scheduled_date' => ['required', 'date_format:Y-m-d'],
+                'scheduled_time' => ['required', 'date_format:H:i'],
+                'scheduled_timezone' => ['required', 'string', 'timezone:all'],
+                'meeting_link' => ['nullable', 'string', 'max:500', 'url:https'],
+            ], [
+                'scheduled_date.required' => 'Please choose a demo date.',
+                'scheduled_date.date_format' => 'Please provide a valid date in YYYY-MM-DD format.',
+                'scheduled_time.required' => 'Please choose a demo time.',
+                'scheduled_time.date_format' => 'Please provide a valid 24-hour time (HH:MM).',
+                'scheduled_timezone.timezone' => 'Please select a valid timezone.',
+                'meeting_link.url' => 'Meeting link must be a valid https:// URL.',
             ]);
-        }
 
-        $utcSlot = $localSlot->copy()->utc();
-        $timestamp = $utcSlot->getTimestamp();
-        // Try neighboring UTC offsets to detect a wall time that occurs twice.
-        $transitions = $localSlot->getTimezone()->getTransitions($timestamp - 86400, $timestamp + 86400);
-        foreach ($transitions as $transition) {
-            $candidate = $timestamp + $localSlot->getOffset() - $transition['offset'];
-            if ($candidate !== $timestamp
-                && Carbon::createFromTimestamp($candidate, $timezone)->format('Y-m-d H:i') === $wallTime) {
+            $wallTime = $validated['scheduled_date'] . ' ' . $validated['scheduled_time'];
+            $timezone = $validated['scheduled_timezone'];
+            $localSlot = Carbon::createFromFormat('!Y-m-d H:i', $wallTime, $timezone);
+
+            if ($localSlot->format('Y-m-d H:i') !== $wallTime) {
                 return back()->withInput()->withErrors([
-                    'scheduled_time' => 'This time occurs twice in the selected timezone. Choose another time or use UTC.',
+                    'scheduled_time' => 'This time does not exist in the selected timezone. Choose another time.',
                 ]);
             }
-        }
 
-        if ($utcSlot->lte(now())) {
-            return back()
-                ->withInput()
-                ->withErrors([
-                    'scheduled_date' => 'Scheduled demo date and time must be in the future.',
-                ]);
-        }
+            $utcSlot = $localSlot->copy()->utc();
+            $timestamp = $utcSlot->getTimestamp();
+            // Try neighboring UTC offsets to detect a wall time that occurs twice.
+            $transitions = $localSlot->getTimezone()->getTransitions($timestamp - 86400, $timestamp + 86400);
+            foreach ($transitions as $transition) {
+                $candidate = $timestamp + $localSlot->getOffset() - $transition['offset'];
+                if ($candidate !== $timestamp
+                    && Carbon::createFromTimestamp($candidate, $timezone)->format('Y-m-d H:i') === $wallTime) {
+                    return back()->withInput()->withErrors([
+                        'scheduled_time' => 'This time occurs twice in the selected timezone. Choose another time or use UTC.',
+                    ]);
+                }
+            }
 
-        $meetingLink = isset($validated['meeting_link']) ? trim($validated['meeting_link']) : null;
+            if ($utcSlot->lte(now())) {
+                return back()
+                    ->withInput()
+                    ->withErrors([
+                        'scheduled_date' => 'Scheduled demo date and time must be in the future.',
+                    ]);
+            }
 
-        $demoRequest->scheduled_at = $utcSlot;
-        $demoRequest->scheduled_timezone = $validated['scheduled_timezone'];
-        $demoRequest->meeting_link = $meetingLink !== '' ? $meetingLink : null;
-        $demoRequest->status = DemoRequest::STATUS_SCHEDULED;
+            $meetingLink = isset($validated['meeting_link']) ? trim($validated['meeting_link']) : null;
 
-        if ($demoRequest->isUnread()) {
-            $demoRequest->read_at = now();
-        }
+            $demoRequest->scheduled_at = $utcSlot;
+            $demoRequest->scheduled_timezone = $validated['scheduled_timezone'];
+            $demoRequest->meeting_link = $meetingLink !== '' ? $meetingLink : null;
+            $demoRequest->status = DemoRequest::STATUS_SCHEDULED;
 
-        $demoRequest->save();
+            if ($demoRequest->isUnread()) {
+                $demoRequest->read_at = now();
+            }
 
-        return back()->with(
-            'admin_notice',
-            "Scheduled {$demoRequest->reference} for {$localSlot->format('M j, Y H:i')} ({$validated['scheduled_timezone']})."
-        );
+            $emails->saveDemo($demoRequest);
+
+            return back()->with(
+                'admin_notice',
+                "Scheduled {$demoRequest->reference} for {$localSlot->format('M j, Y H:i')} ({$validated['scheduled_timezone']})."
+            );
+        }, 3);
     }
 
     /**

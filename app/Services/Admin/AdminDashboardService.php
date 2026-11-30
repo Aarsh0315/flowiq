@@ -193,6 +193,15 @@ class AdminDashboardService
                 'badge_count' => 0,
             ],
             [
+                'key' => 'email-logs',
+                'label' => 'Email Logs',
+                'icon' => 'mail',
+                'route' => 'admin.email-logs.index',
+                'params' => [],
+                'coming_soon' => false,
+                'badge_count' => 0,
+            ],
+            [
                 'key' => 'profile',
                 'label' => 'Admin Profile',
                 'icon' => 'user',

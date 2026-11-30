@@ -28,9 +28,9 @@
                                 </label>
                             </div>
                         @else
-                            <label @class(['block min-w-0 text-sm font-semibold', 'sm:col-span-2' => str_contains($type, 'textarea') || $type === 'timezone'])>
+                            <label @class(['block min-w-0 text-sm font-semibold', 'sm:col-span-2' => str_contains($type, 'textarea') || in_array($type, ['timezone', 'email-list'], true)])>
                                 {{ $label }}
-                                @if (str_contains($type, 'textarea'))
+                                @if (str_contains($type, 'textarea') || $type === 'email-list')
                                     <textarea name="{{ $key }}" rows="3" maxlength="{{ $limit }}" @required($type === 'textarea') class="admin-input mt-1.5">{{ $value }}</textarea>
                                 @elseif ($type === 'timezone')
                                     <select name="{{ $key }}" class="admin-input mt-1.5" required>
@@ -50,6 +50,8 @@
                                 @endif
                                 @if ($type === 'whatsapp')
                                     <span class="mt-1 block text-xs font-normal text-[var(--admin-muted)]">Use an international number starting with + and its country code.</span>
+                                @elseif ($type === 'email-list')
+                                    <span class="mt-1 block text-xs font-normal text-[var(--admin-muted)]">Up to ten addresses, one per line or separated by commas.</span>
                                 @elseif ($type === 'url')
                                     <span class="mt-1 block text-xs font-normal text-[var(--admin-muted)]">Use an HTTPS URL.</span>
                                 @endif
@@ -59,6 +61,8 @@
                 </div>
                 @if ($section === 'notifications')
                     <p class="text-sm text-[var(--admin-muted)]">These preferences control in-app alerts. Upcoming follow-up alerts cover the next 24 hours.</p>
+                @elseif ($section === 'email')
+                    <p class="text-sm text-[var(--admin-muted)]">Administrator emails use the recipients above. Follow-up reminders go to the active assigned administrator, or to these recipients when there is no active assignee.</p>
                 @elseif ($section === 'business')
                     <p class="text-sm text-[var(--admin-muted)]">Defaults apply when you create a deal estimate or schedule a demo. Business hours appear on the Contact page when set.</p>
                 @endif

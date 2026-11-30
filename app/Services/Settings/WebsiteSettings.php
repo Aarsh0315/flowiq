@@ -5,6 +5,7 @@ namespace App\Services\Settings;
 use App\Models\Lead;
 use App\Models\WebsiteSetting;
 use Illuminate\Support\Arr;
+use Illuminate\Support\Facades\Validator;
 use Illuminate\Validation\Rule;
 
 class WebsiteSettings
@@ -12,7 +13,7 @@ class WebsiteSettings
     public const SECTIONS = [
         'general' => 'General Settings', 'contact' => 'Contact Information', 'social' => 'Social Media',
         'seo' => 'SEO Settings', 'content' => 'Website Content', 'business' => 'Business Preferences',
-        'notifications' => 'Notification Preferences',
+        'notifications' => 'Notification Preferences', 'email' => 'Email Preferences',
     ];
 
     private ?array $values = null;
@@ -50,6 +51,17 @@ class WebsiteSettings
                         }
                     },
                 ],
+                'email-list' => [
+                    'bail', 'present', 'nullable', 'string', 'max:'.$limit,
+                    function (string $attribute, string $value, \Closure $fail): void {
+                        if (Validator::make(['addresses' => $this->emailList($value)], [
+                            'addresses' => ['array', 'max:10'],
+                            'addresses.*' => ['required', 'email:rfc', 'max:255'],
+                        ])->fails()) {
+                            $fail('Enter up to ten valid email addresses, separated by commas or new lines.');
+                        }
+                    },
+                ],
                 'email' => ['present', 'nullable', 'string', 'email', 'max:'.$limit],
                 'tel' => ['present', 'nullable', 'string', 'regex:/^\+?[0-9 ().-]+$/', 'regex:/^(?:\D*\d){5,}\D*$/', 'max:'.$limit],
                 'whatsapp' => ['present', 'nullable', 'string', 'regex:/^\+[1-9]\d{6,14}$/'],
@@ -66,6 +78,9 @@ class WebsiteSettings
         $changed = [];
         foreach (config('website.'.$section) as $key => [$label, $type]) {
             $value = $type === 'boolean' ? (bool) $validated[$key] : $validated[$key];
+            if ($type === 'email-list' && $value !== null) {
+                $value = implode("\n", $this->emailList($value)) ?: null;
+            }
             $setting = WebsiteSetting::query()->findOrFail($key);
             if ($setting->value !== $value) {
                 $setting->value = $value;
@@ -78,4 +93,11 @@ class WebsiteSettings
 
         return $changed;
     }
+    private function emailList(string $value): array
+    {
+        $addresses = preg_split('/[\r\n,]+/', $value, flags: PREG_SPLIT_NO_EMPTY);
+
+        return array_values(array_unique(array_filter(array_map(fn ($address) => strtolower(trim($address)), $addresses))));
+    }
+
 }

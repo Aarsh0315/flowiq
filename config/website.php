@@ -38,6 +38,13 @@ return [
         'lead_currency' => ['Default lead currency', 'currency', null, 3],
         'business_hours' => ['Business hours', 'optional-textarea', null, 240],
     ],
+    'email' => [
+        'email_customer_ack' => ['Customer acknowledgements', 'boolean', false, null],
+        'email_admin_enabled' => ['Administrator email notifications', 'boolean', false, null],
+        'email_demo_changes' => ['Demo scheduling, rescheduling and cancellation emails', 'boolean', false, null],
+        'email_follow_ups' => ['Follow-up reminder emails', 'boolean', false, null],
+        'email_recipients' => ['Administrator email recipients', 'email-list', null, 2600],
+    ],
     'notifications' => [
         'notify_enquiries' => ['New contact enquiries', 'boolean', true, null],
         'notify_demos' => ['New demo requests', 'boolean', true, null],

@@ -11,7 +11,7 @@ class AdminActivityLog extends Model
     public const MODULES = [
         'authentication' => 'Authentication', 'enquiries' => 'Contact Enquiries', 'demo-requests' => 'Demo Requests',
         'leads' => 'Leads', 'follow-ups' => 'Follow-ups', 'products' => 'Products',
-        'settings' => 'Website Settings', 'profile' => 'Admin Profile',
+        'settings' => 'Website Settings', 'email-logs' => 'Email Logs', 'profile' => 'Admin Profile',
     ];
 
     public const ACTIONS = [
@@ -19,7 +19,7 @@ class AdminActivityLog extends Model
         'stage_changed' => 'Pipeline stage changed', 'status_changed' => 'Status changed', 'scheduled' => 'Scheduled',
         'schedule_cleared' => 'Schedule cleared', 'rescheduled' => 'Rescheduled', 'completed' => 'Completed',
         'cancelled' => 'Cancelled', 'archived' => 'Archived', 'restored' => 'Restored',
-        'source_linked' => 'Source linked', 'publication_changed' => 'Publication changed', 'password_changed' => 'Password changed',
+        'source_linked' => 'Source linked', 'publication_changed' => 'Publication changed', 'password_changed' => 'Password changed', 'retry_requested' => 'Email retry requested',
     ];
 
     protected $fillable = ['actor_id', 'actor_name', 'module', 'action', 'record_id', 'record_reference', 'changed_fields'];

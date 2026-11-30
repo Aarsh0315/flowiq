@@ -7,8 +7,10 @@ use App\Http\Requests\Web\StoreDemoRequest;
 use App\Models\DemoRequest;
 use App\Services\Content\LandingPageContentService;
 use App\Services\Content\ProductContentService;
+use App\Services\Email\EmailEvents;
 use Illuminate\Contracts\View\View;
 use Illuminate\Http\RedirectResponse;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Http\Request;
 
 class ProductController extends Controller
@@ -89,29 +91,34 @@ class ProductController extends Controller
     /**
      * Store a validated public Book a Demo request.
      */
-    public function storeDemo(StoreDemoRequest $request): RedirectResponse
+    public function storeDemo(StoreDemoRequest $request, EmailEvents $emails): RedirectResponse
     {
         $validated = $request->validated();
 
-        $demoRequest = DemoRequest::create([
-            'first_name' => $validated['first_name'],
-            'last_name' => $validated['last_name'],
-            'business_email' => $validated['business_email'],
-            'company_name' => $validated['company_name'],
-            'interested_product' => $validated['interested_product'],
-            'business_requirements' => $validated['business_requirements'],
-            'preferred_contact_method' => $validated['preferred_contact_method'] ?? 'email',
-            'country_code' => ! empty($validated['phone_number']) ? ($validated['country_code'] ?? null) : null,
-            'phone_number' => $validated['phone_number'] ?? null,
-            'country' => $validated['country'] ?? null,
-            'preferred_language' => $validated['preferred_language'] ?? null,
-            'privacy_consent' => true,
-            'status' => DemoRequest::STATUS_NEW,
-            'submission_hash' => $request->submissionHash(),
-            'ip_address' => $request->ip(),
-            'user_agent' => mb_substr((string) $request->userAgent(), 0, 512),
-            'submitted_at' => now(),
-        ]);
+        $demoRequest = DB::transaction(function () use ($request, $validated, $emails): DemoRequest {
+            $demoRequest = DemoRequest::create([
+                'first_name' => $validated['first_name'],
+                'last_name' => $validated['last_name'],
+                'business_email' => $validated['business_email'],
+                'company_name' => $validated['company_name'],
+                'interested_product' => $validated['interested_product'],
+                'business_requirements' => $validated['business_requirements'],
+                'preferred_contact_method' => $validated['preferred_contact_method'] ?? 'email',
+                'country_code' => ! empty($validated['phone_number']) ? ($validated['country_code'] ?? null) : null,
+                'phone_number' => $validated['phone_number'] ?? null,
+                'country' => $validated['country'] ?? null,
+                'preferred_language' => $validated['preferred_language'] ?? null,
+                'privacy_consent' => true,
+                'status' => DemoRequest::STATUS_NEW,
+                'submission_hash' => $request->submissionHash(),
+                'ip_address' => $request->ip(),
+                'user_agent' => mb_substr((string) $request->userAgent(), 0, 512),
+                'submitted_at' => now(),
+            ]);
+            $emails->submitted($demoRequest);
+
+            return $demoRequest;
+        }, 3);
 
         $product = $this->productService->getProductBySlug($demoRequest->interested_product, true);
 

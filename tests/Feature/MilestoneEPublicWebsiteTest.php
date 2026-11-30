@@ -18,7 +18,7 @@ class MilestoneEPublicWebsiteTest extends TestCase
         $this->assertNotEmpty($companyService->getServicesPageData());
     }
 
-    public function test_about_and_contact_pages_render_cleanly_with_non_transmitting_safeguards(): void
+    public function test_about_and_contact_pages_render_cleanly_with_live_csrf_contact_form(): void
     {
         $about = $this->get('/about');
         $about->assertStatus(200);
@@ -29,12 +29,19 @@ class MilestoneEPublicWebsiteTest extends TestCase
         $contact->assertStatus(200);
         $html = $contact->getContent();
 
-        preg_match('/<form[^>]*id="flowiq-contact-preview-form"[^>]*>(.*?)<\/form>/s', $html, $matches);
+        preg_match('/<form[^>]*id="flowiq-contact-form"[^>]*>(.*?)<\/form>/s', $html, $matches);
         $formInner = $matches[1] ?? '';
         $this->assertNotEmpty($formInner);
 
-        $this->assertDoesNotMatchRegularExpression('/<(input|select|textarea)\b[^>]*\bname\s*=/i', $formInner);
-        $this->assertDoesNotMatchRegularExpression('/<button\b[^>]*\btype\s*=\s*["\']submit["\']/i', $formInner);
+        $this->assertStringContainsString('name="_token"', $formInner);
+        $this->assertStringContainsString('name="full_name"', $formInner);
+        $this->assertStringContainsString('name="business_email"', $formInner);
+        $this->assertStringContainsString('name="company_name"', $formInner);
+        $this->assertStringContainsString('name="enquiry_type"', $formInner);
+        $this->assertStringContainsString('name="related_product"', $formInner);
+        $this->assertStringContainsString('name="message"', $formInner);
+        $this->assertStringContainsString('name="privacy_consent"', $formInner);
+        $this->assertMatchesRegularExpression('/<button\b[^>]*\btype\s*=\s*["\']submit["\']/i', $formInner);
         $this->assertStringNotContainsString('mailto:', $html);
         $this->assertStringNotContainsString('tel:', $html);
     }

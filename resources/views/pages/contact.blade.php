@@ -16,24 +16,181 @@
                     </div>
                 </div>
 
-                <x-forms.preview-panel title="Business enquiry" id="flowiq-contact-preview-form" description="Live enquiries are not yet available. You can explore this form using fictional details.">
-                    <p class="sales-required-note"><span aria-hidden="true">*</span> Required for preview</p>
-                    <div class="sales-field-row">
-                        <x-forms.preview-field id="contact_full_name" field="full_name" label="Full name" autocomplete="name" placeholder="Avery Morgan" required />
-                        <x-forms.preview-field id="contact_business_email" field="business_email" label="Business email" type="email" autocomplete="email" placeholder="avery@example.com" required />
-                        <x-forms.preview-field id="contact_company_name" field="company_name" label="Company name" autocomplete="organization" placeholder="Example Company" required />
-                        <x-forms.preview-field id="contact_enquiry_type" field="enquiry_type" label="Enquiry focus" type="select" required>
-                            <option value="">Choose a topic</option>
-                            @foreach ($enquiry_types as $type)<option value="{{ $type }}">{{ $type }}</option>@endforeach
-                        </x-forms.preview-field>
+                <div class="sales-panel">
+                    <div class="sales-panel-heading">
+                        <h2 id="flowiq-contact-form-title">Business enquiry</h2>
+                        <p>Share your requirements and our team will review your enquiry.</p>
                     </div>
-                    <x-forms.preview-field id="contact_related_product" field="related_product" label="Product of interest" type="select" optional>
-                        <option value="">Choose a product</option>
-                        @foreach ($products as $product)<option value="{{ $product['slug'] }}">{{ $product['name'] }}</option>@endforeach
-                    </x-forms.preview-field>
-                    <x-forms.preview-field id="contact_message" field="message" label="Project or workflow overview" type="textarea" placeholder="Describe the task or customer interaction you’d like to improve." required />
-                    <x-forms.preview-actions prefix="contact" action="Preview enquiry" />
-                </x-forms.preview-panel>
+
+                    @if (session('contact_submitted'))
+                        @php $submitted = session('contact_submitted'); @endphp
+                        <div role="status" aria-live="polite" class="sales-feedback" style="margin-top: 14px;">
+                            <strong style="display: block; font-weight: 640;">Thank you, {{ $submitted['full_name'] ?? 'there' }} — your enquiry has been received.</strong>
+                            <span style="display: block; margin-top: 4px;">
+                                Reference <code>{{ $submitted['reference'] ?? '' }}</code> has been logged for our team to review.
+                            </span>
+                        </div>
+                    @endif
+
+                    @if ($errors->any())
+                        <div role="alert" class="sales-feedback sales-feedback--error" style="margin-top: 14px;">
+                            <strong style="display: block; font-weight: 640;">Please review your submission:</strong>
+                            <ul style="margin-top: 4px; padding-left: 18px; list-style: disc;">
+                                @foreach ($errors->all() as $error)
+                                    <li>{{ $error }}</li>
+                                @endforeach
+                            </ul>
+                        </div>
+                    @endif
+
+                    <form
+                        id="flowiq-contact-form"
+                        method="POST"
+                        action="{{ route('contact.store') }}"
+                        aria-labelledby="flowiq-contact-form-title"
+                        data-live-contact-form
+                        style="scroll-margin-top: 210px;"
+                        novalidate
+                    >
+                        @csrf
+
+                        {{-- Honeypot spam protection trap --}}
+                        <div class="sr-only" aria-hidden="true">
+                            <label for="contact_website_url">Website</label>
+                            <input
+                                type="text"
+                                id="contact_website_url"
+                                name="website_url"
+                                value=""
+                                tabindex="-1"
+                                autocomplete="off"
+                            >
+                        </div>
+
+                        <p class="sales-required-note"><span aria-hidden="true">*</span> Required fields</p>
+
+                        <div class="sales-field-row">
+                            <div class="sales-field">
+                                <label for="contact_full_name">Full name <span aria-hidden="true">*</span></label>
+                                <input
+                                    type="text"
+                                    id="contact_full_name"
+                                    name="full_name"
+                                    value="{{ old('full_name') }}"
+                                    autocomplete="name"
+                                    placeholder="Avery Morgan"
+                                    required
+                                    aria-required="true"
+                                    @if ($errors->has('full_name')) aria-invalid="true" @endif
+                                    class="sales-input"
+                                >
+                            </div>
+
+                            <div class="sales-field">
+                                <label for="contact_business_email">Business email <span aria-hidden="true">*</span></label>
+                                <input
+                                    type="email"
+                                    id="contact_business_email"
+                                    name="business_email"
+                                    value="{{ old('business_email') }}"
+                                    autocomplete="email"
+                                    placeholder="avery@example.com"
+                                    required
+                                    aria-required="true"
+                                    @if ($errors->has('business_email')) aria-invalid="true" @endif
+                                    class="sales-input"
+                                >
+                            </div>
+
+                            <div class="sales-field">
+                                <label for="contact_company_name">Company name <span aria-hidden="true">*</span></label>
+                                <input
+                                    type="text"
+                                    id="contact_company_name"
+                                    name="company_name"
+                                    value="{{ old('company_name') }}"
+                                    autocomplete="organization"
+                                    placeholder="Example Company"
+                                    required
+                                    aria-required="true"
+                                    @if ($errors->has('company_name')) aria-invalid="true" @endif
+                                    class="sales-input"
+                                >
+                            </div>
+
+                            <div class="sales-field">
+                                <label for="contact_enquiry_type">Enquiry focus <span aria-hidden="true">*</span></label>
+                                <select
+                                    id="contact_enquiry_type"
+                                    name="enquiry_type"
+                                    required
+                                    aria-required="true"
+                                    @if ($errors->has('enquiry_type')) aria-invalid="true" @endif
+                                    class="sales-input"
+                                >
+                                    <option value="">Choose a topic</option>
+                                    @foreach ($enquiry_types as $type)
+                                        <option value="{{ $type }}" @selected(old('enquiry_type') === $type)>{{ $type }}</option>
+                                    @endforeach
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="sales-field">
+                            <label for="contact_related_product">Product of interest <small>Optional</small></label>
+                            <select
+                                id="contact_related_product"
+                                name="related_product"
+                                @if ($errors->has('related_product')) aria-invalid="true" @endif
+                                class="sales-input"
+                            >
+                                <option value="">Choose a product</option>
+                                @foreach ($products as $product)
+                                    <option value="{{ $product['slug'] }}" @selected(old('related_product') === $product['slug'])>{{ $product['name'] }}</option>
+                                @endforeach
+                            </select>
+                        </div>
+
+                        <div class="sales-field">
+                            <label for="contact_message">Project or workflow overview <span aria-hidden="true">*</span></label>
+                            <textarea
+                                id="contact_message"
+                                name="message"
+                                rows="3"
+                                placeholder="Describe the task or customer interaction you’d like to improve."
+                                required
+                                aria-required="true"
+                                @if ($errors->has('message')) aria-invalid="true" @endif
+                                class="sales-input"
+                            >{{ old('message') }}</textarea>
+                        </div>
+
+                        <div class="sales-consent">
+                            <input
+                                type="checkbox"
+                                id="contact_privacy_consent"
+                                name="privacy_consent"
+                                value="1"
+                                @checked(old('privacy_consent'))
+                                required
+                                aria-required="true"
+                                @if ($errors->has('privacy_consent')) aria-invalid="true" @endif
+                            >
+                            <label for="contact_privacy_consent">
+                                I agree to share these details so FlowIQ can review and respond to my business enquiry. <span aria-hidden="true">*</span>
+                            </label>
+                        </div>
+
+                        <div class="sales-form-actions">
+                            <button type="submit" data-contact-submit class="marketing-button marketing-button--pink">
+                                Send enquiry
+                            </button>
+                            <button type="reset" class="marketing-button marketing-button--outline">
+                                Clear fields
+                            </button>
+                        </div>
+                    </form>
+                </div>
             </div>
         </div>
     </section>

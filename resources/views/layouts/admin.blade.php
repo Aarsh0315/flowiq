@@ -53,21 +53,52 @@
                 :heading="$pageHeading ?? 'Dashboard'"
                 :subheading="$pageSubheading ?? ''"
                 :admin-user="$adminUser ?? auth()->user()"
+                :unread-count="$unreadEnquiriesCount ?? 0"
+                :unread-notifications="$unreadNotifications ?? collect()"
             />
 
-            <main id="admin-main-content" class="flex-1 px-4 py-6 sm:px-6 lg:px-8 lg:py-8">
-                <div class="mx-auto max-w-7xl">
+            <main id="admin-main-content" class="flex-1 px-3 py-5 sm:px-6 sm:py-6 lg:px-8 lg:py-8">
+                <div class="mx-auto max-w-7xl space-y-5">
+                    @if (session('admin_notice'))
+                        <div
+                            role="status"
+                            aria-live="polite"
+                            class="flex items-center justify-between gap-3 rounded-2xl border border-[var(--admin-pink-border)] bg-[var(--admin-pink-soft)] px-4 py-3 text-xs font-semibold text-[var(--admin-ink)]"
+                        >
+                            <span class="flex items-center gap-2.5">
+                                <i data-lucide="check-circle-2" class="h-4 w-4 shrink-0 text-[var(--admin-pink-ink)]"></i>
+                                <span>{{ session('admin_notice') }}</span>
+                            </span>
+                        </div>
+                    @endif
+
+                    @if ($errors->any())
+                        <div
+                            role="alert"
+                            class="rounded-2xl border border-red-500/40 bg-red-500/10 px-4 py-3 text-xs font-medium text-red-700 dark:text-red-300"
+                        >
+                            <ul class="list-disc space-y-1 pl-4">
+                                @foreach ($errors->all() as $error)
+                                    <li>{{ $error }}</li>
+                                @endforeach
+                            </ul>
+                        </div>
+                    @endif
+
                     @yield('content')
                 </div>
             </main>
 
             <footer class="border-t border-[var(--admin-line)] px-4 py-4 text-xs text-[var(--admin-muted)] sm:px-6 lg:px-8">
                 <div class="mx-auto flex max-w-7xl flex-col items-start justify-between gap-2 sm:flex-row sm:items-center">
-                    <span>FlowIQ Admin Foundation · Phase F1</span>
-                    <span>Intelligence in Motion · Internal Console</span>
+                    <span>FlowIQ Admin Console</span>
+                    <span>Intelligence in Motion · Internal Workspace</span>
                 </div>
             </footer>
         </div>
     </div>
+
+    {{-- Reusable Confirmation Dialog --}}
+    <x-admin.confirm-dialog />
 </body>
 </html>

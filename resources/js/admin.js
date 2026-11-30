@@ -2,31 +2,43 @@ import {
     createIcons,
     Activity,
     AlertCircle,
+    Archive,
+    ArrowLeft,
     ArrowRight,
     ArrowUpRight,
     BarChart3,
     Bell,
     Boxes,
+    Building2,
     Calendar,
     Check,
     CheckCircle2,
+    ChevronLeft,
+    ChevronRight,
     Clock,
     Copy,
+    Download,
     ExternalLink,
     Eye,
     EyeOff,
+    FileText,
     Inbox,
     Layers,
     LayoutDashboard,
     Lock,
     LogOut,
     Mail,
+    MailOpen,
     Menu,
     Moon,
+    MoreHorizontal,
     PanelLeftClose,
     PanelLeftOpen,
+    RotateCcw,
+    Search,
     Settings,
     ShieldCheck,
+    SlidersHorizontal,
     Sparkles,
     Sun,
     Terminal,
@@ -41,31 +53,43 @@ import {
 const ADMIN_ICONS = {
     Activity,
     AlertCircle,
+    Archive,
+    ArrowLeft,
     ArrowRight,
     ArrowUpRight,
     BarChart3,
     Bell,
     Boxes,
+    Building2,
     Calendar,
     Check,
     CheckCircle2,
+    ChevronLeft,
+    ChevronRight,
     Clock,
     Copy,
+    Download,
     ExternalLink,
     Eye,
     EyeOff,
+    FileText,
     Inbox,
     Layers,
     LayoutDashboard,
     Lock,
     LogOut,
     Mail,
+    MailOpen,
     Menu,
     Moon,
+    MoreHorizontal,
     PanelLeftClose,
     PanelLeftOpen,
+    RotateCcw,
+    Search,
     Settings,
     ShieldCheck,
+    SlidersHorizontal,
     Sparkles,
     Sun,
     Terminal,
@@ -250,13 +274,18 @@ function initDashboardInteractions() {
         });
     }
 
-    // Period switcher on zero-state Enquiry Activity Chart
+    // Period switcher on Enquiry Activity Chart (7D vs 30D)
     const periodButtons = document.querySelectorAll('[data-chart-period]');
     const periodCaption = document.querySelector('[data-chart-period-label]');
+    const legendCount = document.querySelector('[data-chart-legend-count]');
+    const chartPanels = document.querySelectorAll('[data-chart-panel]');
+
     if (periodButtons.length > 0) {
         periodButtons.forEach((btn) => {
             btn.addEventListener('click', () => {
-                const selected = btn.getAttribute('data-chart-period');
+                const selected = btn.getAttribute('data-chart-period') || '7d';
+                const total = btn.getAttribute('data-period-total') || '0';
+
                 periodButtons.forEach((peer) => {
                     const active = peer === btn;
                     peer.setAttribute('aria-pressed', String(active));
@@ -264,14 +293,27 @@ function initDashboardInteractions() {
                     peer.classList.toggle('text-[var(--admin-bg)]', active);
                     peer.classList.toggle('text-[var(--admin-muted)]', !active);
                 });
+
+                chartPanels.forEach((panel) => {
+                    const match = panel.getAttribute('data-chart-panel') === selected;
+                    panel.classList.toggle('hidden', !match);
+                });
+
                 if (periodCaption) {
-                    periodCaption.textContent = selected === '30d' ? 'Last 30 days · 0 enquiries' : 'Last 7 days · 0 enquiries';
+                    const noun = Number(total) === 1 ? 'enquiry' : 'enquiries';
+                    periodCaption.textContent = selected === '30d'
+                        ? `Last 30 days · ${total} ${noun}`
+                        : `Last 7 days · ${total} ${noun}`;
+                }
+
+                if (legendCount) {
+                    legendCount.textContent = `Enquiries (${total})`;
                 }
             });
         });
     }
 
-    // Copy CLI command helper
+    // Copy CLI / text helper
     document.querySelectorAll('[data-copy-command]').forEach((btn) => {
         btn.addEventListener('click', async () => {
             const cmd = btn.getAttribute('data-copy-command') || '';
@@ -286,9 +328,110 @@ function initDashboardInteractions() {
                     }, 1800);
                 }
             } catch {
-                // Clipboard unavailable in restricted contexts; command text remains selectable.
+                // Clipboard unavailable in restricted contexts.
             }
         });
+    });
+}
+
+function initActionMenusAndConfirmDialog() {
+    // Responsive row action dropdown menus
+    const menuTriggers = Array.from(document.querySelectorAll('[data-action-menu-toggle]'));
+
+    const closeAllMenus = () => {
+        document.querySelectorAll('[data-action-menu]').forEach((menu) => menu.classList.add('hidden'));
+        menuTriggers.forEach((btn) => btn.setAttribute('aria-expanded', 'false'));
+    };
+
+    menuTriggers.forEach((trigger) => {
+        trigger.addEventListener('click', (event) => {
+            event.stopPropagation();
+            const targetId = trigger.getAttribute('data-action-menu-toggle');
+            const menu = targetId ? document.getElementById(targetId) : null;
+            if (!menu) return;
+
+            const wasHidden = menu.classList.contains('hidden');
+            closeAllMenus();
+            if (wasHidden) {
+                menu.classList.remove('hidden');
+                trigger.setAttribute('aria-expanded', 'true');
+            }
+        });
+    });
+
+    document.addEventListener('click', (event) => {
+        if (!event.target.closest('[data-action-menu]')) {
+            closeAllMenus();
+        }
+    });
+
+    // Confirmation dialog for Archive / Restore actions
+    const modal = document.querySelector('[data-admin-confirm-modal]');
+    if (!modal) return;
+
+    const titleEl = modal.querySelector('[data-confirm-modal-title]');
+    const messageEl = modal.querySelector('[data-confirm-modal-message]');
+    const cancelBtn = modal.querySelector('[data-confirm-modal-cancel]');
+    const acceptBtn = modal.querySelector('[data-confirm-modal-accept]');
+    const backdrop = modal.querySelector('[data-admin-confirm-backdrop]');
+
+    let pendingForm = null;
+    let lastTrigger = null;
+
+    const closeModal = () => {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+        pendingForm = null;
+        if (lastTrigger) {
+            lastTrigger.focus();
+            lastTrigger = null;
+        }
+    };
+
+    document.querySelectorAll('[data-confirm-form]').forEach((trigger) => {
+        trigger.addEventListener('click', (event) => {
+            event.preventDefault();
+            closeAllMenus();
+
+            const formId = trigger.getAttribute('data-confirm-form');
+            const targetForm = formId ? document.getElementById(formId) : null;
+            if (!targetForm) return;
+
+            pendingForm = targetForm;
+            lastTrigger = trigger;
+
+            if (titleEl) {
+                titleEl.textContent = trigger.getAttribute('data-confirm-title') || 'Confirm action';
+            }
+            if (messageEl) {
+                messageEl.textContent = trigger.getAttribute('data-confirm-message') || 'Are you sure you want to proceed?';
+            }
+            if (acceptBtn) {
+                acceptBtn.textContent = trigger.getAttribute('data-confirm-action') || 'Confirm';
+            }
+
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            acceptBtn?.focus();
+        });
+    });
+
+    cancelBtn?.addEventListener('click', closeModal);
+    backdrop?.addEventListener('click', closeModal);
+
+    acceptBtn?.addEventListener('click', () => {
+        if (pendingForm) {
+            pendingForm.submit();
+        }
+    });
+
+    window.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape') {
+            closeAllMenus();
+            if (!modal.classList.contains('hidden')) {
+                closeModal();
+            }
+        }
     });
 }
 
@@ -298,4 +441,5 @@ document.addEventListener('DOMContentLoaded', () => {
     initSidebarControls();
     initPasswordVisibilityToggles();
     initDashboardInteractions();
+    initActionMenusAndConfirmDialog();
 });

@@ -279,9 +279,15 @@ class AdminFoundationTest extends TestCase
             $dashboard->assertSee($text, false);
         }
 
-        // Unfinished sidebar modules render Coming Soon previews cleanly
+        // Active Contact Enquiries module renders live inbox (not Coming Soon)
+        $enquiriesResp = $this->actingAs($admin)->get('/admin/enquiries');
+        $enquiriesResp->assertStatus(200);
+        $enquiriesResp->assertSee('Contact Enquiries', false);
+        $enquiriesResp->assertSee('Active Inbox', false);
+        $enquiriesResp->assertSee('Export CSV', false);
+
+        // Remaining 6 unfinished sidebar modules render Coming Soon previews cleanly
         $comingSoonModules = [
-            'enquiries' => 'Contact Enquiries',
             'demo-requests' => 'Demo Requests',
             'leads' => 'Leads',
             'products' => 'Products',

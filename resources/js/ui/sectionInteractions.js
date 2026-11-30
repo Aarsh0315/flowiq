@@ -10,6 +10,20 @@ export function initSectionInteractions() {
     initProductEnquiryPreselector();
     initFaqAccordion();
     initConsultationPreviewForms();
+    initLiveContactForm();
+}
+
+function initLiveContactForm() {
+    const form = document.querySelector('[data-live-contact-form]');
+    if (!form) return;
+
+    const submitBtn = form.querySelector('[data-contact-submit]');
+    form.addEventListener('submit', () => {
+        if (submitBtn && !submitBtn.disabled) {
+            submitBtn.disabled = true;
+            submitBtn.textContent = 'Sending...';
+        }
+    });
 }
 
 function initProductCategoryFilter() {

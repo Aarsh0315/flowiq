@@ -14,6 +14,9 @@ Route::get('/products/{slug}', [ProductController::class, 'show'])
 
 Route::get('/about', [CompanyController::class, 'about'])->name('about.index');
 Route::get('/contact', [CompanyController::class, 'contact'])->name('contact.index');
+Route::post('/contact', [CompanyController::class, 'storeContact'])
+    ->middleware('throttle:contact-submissions')
+    ->name('contact.store');
 Route::get('/book-demo', [ProductController::class, 'bookDemo'])->name('demo.show');
 
 Route::get('/legal/{slug}', [CompanyController::class, 'legal'])

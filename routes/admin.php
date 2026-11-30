@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Admin\AuthController;
+use App\Http\Controllers\Admin\ContactEnquiryController;
 use App\Http\Controllers\Admin\DashboardController;
 use Illuminate\Support\Facades\Route;
 
@@ -22,9 +23,21 @@ Route::middleware('admin.guest')->group(function (): void {
 Route::middleware(['auth', 'admin'])->group(function (): void {
     Route::get('/', [DashboardController::class, 'index'])->name('dashboard');
 
+    // Phase F2: Contact Enquiries Management
+    Route::prefix('enquiries')->name('enquiries.')->group(function (): void {
+        Route::get('/', [ContactEnquiryController::class, 'index'])->name('index');
+        Route::get('/export', [ContactEnquiryController::class, 'export'])->name('export');
+        Route::get('/{id}', [ContactEnquiryController::class, 'show'])->whereNumber('id')->name('show');
+        Route::patch('/{id}/status', [ContactEnquiryController::class, 'updateStatus'])->whereNumber('id')->name('update-status');
+        Route::patch('/{id}/notes', [ContactEnquiryController::class, 'updateNotes'])->whereNumber('id')->name('update-notes');
+        Route::patch('/{id}/read', [ContactEnquiryController::class, 'toggleRead'])->whereNumber('id')->name('toggle-read');
+        Route::delete('/{id}', [ContactEnquiryController::class, 'archive'])->whereNumber('id')->name('archive');
+        Route::patch('/{id}/restore', [ContactEnquiryController::class, 'restore'])->whereNumber('id')->name('restore');
+    });
+
+    // Unfinished Sidebar Modules (Coming Soon)
     Route::get('/{module}', [DashboardController::class, 'module'])
         ->whereIn('module', [
-            'enquiries',
             'demo-requests',
             'leads',
             'products',

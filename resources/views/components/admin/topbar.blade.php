@@ -2,12 +2,14 @@
     'heading' => 'Dashboard',
     'subheading' => '',
     'adminUser' => null,
+    'unreadCount' => 0,
+    'unreadNotifications' => collect(),
 ])
 
 <header class="sticky top-0 z-30 border-b border-[var(--admin-line)] bg-[var(--admin-surface)]/90 backdrop-blur-md">
-    <div class="mx-auto flex h-16 max-w-7xl items-center justify-between gap-3 px-4 sm:px-6 lg:px-8">
+    <div class="mx-auto flex h-16 max-w-7xl items-center justify-between gap-2.5 px-3 sm:gap-3 sm:px-6 lg:px-8">
         {{-- Left: Mobile Drawer Button & Page Heading --}}
-        <div class="flex min-w-0 items-center gap-3">
+        <div class="flex min-w-0 items-center gap-2.5 sm:gap-3">
             <button
                 type="button"
                 data-mobile-sidebar-open-btn
@@ -20,7 +22,7 @@
             </button>
 
             <div class="min-w-0">
-                <h1 class="truncate font-display text-lg font-bold tracking-tight text-[var(--admin-ink)] sm:text-xl">
+                <h1 class="truncate font-display text-base font-bold tracking-tight text-[var(--admin-ink)] sm:text-xl">
                     {{ $heading }}
                 </h1>
                 @if ($subheading)
@@ -32,7 +34,7 @@
         </div>
 
         {{-- Right: Public Site Link, Theme Switcher, Notifications & Admin Badge --}}
-        <div class="flex shrink-0 items-center gap-2 sm:gap-2.5">
+        <div class="flex shrink-0 items-center gap-1.5 sm:gap-2.5">
             <a
                 href="{{ route('home') }}"
                 target="_blank"
@@ -60,29 +62,68 @@
                 <button
                     type="button"
                     data-notifications-toggle
-                    aria-label="Notifications (0 unread)"
+                    aria-label="Notifications ({{ (int) $unreadCount }} unread)"
                     aria-expanded="false"
                     class="relative inline-flex h-9 w-9 items-center justify-center rounded-xl admin-btn-secondary"
                 >
                     <i data-lucide="bell" class="h-4 w-4"></i>
+                    @if ((int) $unreadCount > 0)
+                        <span
+                            data-unread-bell-badge
+                            class="absolute -right-1 -top-1 inline-flex min-w-[18px] items-center justify-center rounded-full bg-[#FFB5C5] px-1 text-[10px] font-bold leading-[18px] text-[#141414] ring-2 ring-[var(--admin-surface)]"
+                        >
+                            {{ (int) $unreadCount > 99 ? '99+' : (int) $unreadCount }}
+                        </span>
+                    @endif
                 </button>
 
                 <div
                     data-notifications-panel
                     role="region"
                     aria-label="Admin notifications"
-                    class="hidden absolute right-0 mt-2 w-80 rounded-2xl border border-[var(--admin-line)] bg-[var(--admin-surface)] p-4 shadow-xl"
+                    class="hidden fixed inset-x-3 top-[68px] sm:absolute sm:inset-x-auto sm:right-0 sm:top-full sm:mt-2 sm:w-80 rounded-2xl border border-[var(--admin-line)] bg-[var(--admin-surface)] p-4 shadow-xl"
                 >
                     <div class="flex items-center justify-between border-b border-[var(--admin-line)] pb-2.5">
                         <span class="font-display text-xs font-bold text-[var(--admin-ink)]">Notifications</span>
-                        <x-admin.badge variant="neutral">0 unread</x-admin.badge>
+                        <x-admin.badge :variant="(int) $unreadCount > 0 ? 'pink' : 'neutral'">
+                            {{ (int) $unreadCount }} unread
+                        </x-admin.badge>
                     </div>
-                    <x-admin.empty-state
-                        icon="bell"
-                        title="No unread alerts"
-                        description="New enquiry and demo request alerts will appear here once forms are connected."
-                        :compact="true"
-                    />
+
+                    @if (count($unreadNotifications) > 0)
+                        <div class="mt-2.5 divide-y divide-[var(--admin-line)] max-h-64 overflow-y-auto">
+                            @foreach ($unreadNotifications as $notif)
+                                <a
+                                    href="{{ route('admin.enquiries.show', $notif->id) }}"
+                                    class="block py-2.5 transition-colors hover:opacity-85"
+                                >
+                                    <div class="flex items-center justify-between gap-2">
+                                        <span class="truncate text-xs font-bold text-[var(--admin-ink)]">
+                                            {{ $notif->full_name }}
+                                        </span>
+                                        <span class="shrink-0 font-mono text-[10px] text-[var(--admin-muted)]">
+                                            {{ $notif->submitted_at?->diffForHumans(short: true) }}
+                                        </span>
+                                    </div>
+                                    <p class="mt-0.5 truncate text-[11px] text-[var(--admin-muted)]">
+                                        {{ $notif->company_name }} · {{ $notif->enquiry_type }}
+                                    </p>
+                                </a>
+                            @endforeach
+                        </div>
+                        <div class="mt-2.5 border-t border-[var(--admin-line)] pt-2.5 text-right">
+                            <a href="{{ route('admin.enquiries.index', ['read' => 'unread']) }}" class="text-xs font-semibold text-[var(--admin-pink-ink)] hover:underline">
+                                View unread enquiries →
+                            </a>
+                        </div>
+                    @else
+                        <x-admin.empty-state
+                            icon="bell"
+                            title="No unread alerts"
+                            description="New contact enquiries will appear here as soon as they arrive."
+                            :compact="true"
+                        />
+                    @endif
                 </div>
             </div>
 
@@ -90,7 +131,7 @@
             @if ($adminUser)
                 <a
                     href="{{ route('admin.modules.show', ['module' => 'profile']) }}"
-                    class="inline-flex items-center gap-2.5 rounded-xl border border-[var(--admin-line)] bg-[var(--admin-subtle)] px-2.5 py-1.5 transition-colors hover:border-[var(--admin-pink-border)]"
+                    class="inline-flex items-center gap-2 rounded-xl border border-[var(--admin-line)] bg-[var(--admin-subtle)] px-2 py-1.5 sm:px-2.5 transition-colors hover:border-[var(--admin-pink-border)]"
                     title="{{ $adminUser->name }} · {{ $adminUser->roleLabel() }}"
                 >
                     <span class="inline-flex h-7 w-7 items-center justify-center rounded-lg bg-[#141414] text-[11px] font-bold text-[#FFB5C5]">

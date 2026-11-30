@@ -188,6 +188,10 @@ html[data-theme='dark'] {
     transition: border-color 0.16s ease, box-shadow 0.16s ease;
 }
 
+.admin-input-search {
+    padding-left: 2.35rem;
+}
+
 .admin-input::placeholder {
     color: var(--admin-faint);
 }

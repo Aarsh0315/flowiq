@@ -2,7 +2,11 @@
 
 namespace App\Services\Admin;
 
+use App\Models\ContactEnquiry;
+use App\Models\User;
 use App\Services\Content\ProductContentService;
+use Illuminate\Support\Carbon;
+use Illuminate\Support\Facades\Schema;
 
 class AdminDashboardService
 {
@@ -11,11 +15,41 @@ class AdminDashboardService
     ) {}
 
     /**
+     * Shared layout context for every authenticated Admin view.
+     *
+     * @return array<string, mixed>
+     */
+    public function getSharedAdminContext(?User $user, string $activeNav = 'dashboard'): array
+    {
+        $hasTable = Schema::hasTable('contact_enquiries');
+
+        $unreadCount = $hasTable
+            ? ContactEnquiry::query()->whereNull('read_at')->count()
+            : 0;
+
+        $unreadNotifications = $hasTable
+            ? ContactEnquiry::query()
+                ->whereNull('read_at')
+                ->orderByDesc('submitted_at')
+                ->limit(5)
+                ->get()
+            : collect();
+
+        return [
+            'activeNav' => $activeNav,
+            'sidebarItems' => $this->getSidebarNavigation($unreadCount),
+            'unreadEnquiriesCount' => $unreadCount,
+            'unreadNotifications' => $unreadNotifications,
+            'adminUser' => $user,
+        ];
+    }
+
+    /**
      * Returns the complete FlowIQ Admin sidebar navigation definition.
      *
      * @return array<int, array<string, mixed>>
      */
-    public function getSidebarNavigation(): array
+    public function getSidebarNavigation(int $unreadEnquiriesCount = 0): array
     {
         return [
             [
@@ -25,14 +59,16 @@ class AdminDashboardService
                 'route' => 'admin.dashboard',
                 'params' => [],
                 'coming_soon' => false,
+                'badge_count' => 0,
             ],
             [
                 'key' => 'enquiries',
                 'label' => 'Contact Enquiries',
                 'icon' => 'mail',
-                'route' => 'admin.modules.show',
-                'params' => ['module' => 'enquiries'],
-                'coming_soon' => true,
+                'route' => 'admin.enquiries.index',
+                'params' => [],
+                'coming_soon' => false,
+                'badge_count' => $unreadEnquiriesCount,
             ],
             [
                 'key' => 'demo-requests',
@@ -41,6 +77,7 @@ class AdminDashboardService
                 'route' => 'admin.modules.show',
                 'params' => ['module' => 'demo-requests'],
                 'coming_soon' => true,
+                'badge_count' => 0,
             ],
             [
                 'key' => 'leads',
@@ -49,6 +86,7 @@ class AdminDashboardService
                 'route' => 'admin.modules.show',
                 'params' => ['module' => 'leads'],
                 'coming_soon' => true,
+                'badge_count' => 0,
             ],
             [
                 'key' => 'products',
@@ -57,6 +95,7 @@ class AdminDashboardService
                 'route' => 'admin.modules.show',
                 'params' => ['module' => 'products'],
                 'coming_soon' => true,
+                'badge_count' => 0,
             ],
             [
                 'key' => 'settings',
@@ -65,6 +104,7 @@ class AdminDashboardService
                 'route' => 'admin.modules.show',
                 'params' => ['module' => 'settings'],
                 'coming_soon' => true,
+                'badge_count' => 0,
             ],
             [
                 'key' => 'activity-logs',
@@ -73,6 +113,7 @@ class AdminDashboardService
                 'route' => 'admin.modules.show',
                 'params' => ['module' => 'activity-logs'],
                 'coming_soon' => true,
+                'badge_count' => 0,
             ],
             [
                 'key' => 'profile',
@@ -81,19 +122,43 @@ class AdminDashboardService
                 'route' => 'admin.modules.show',
                 'params' => ['module' => 'profile'],
                 'coming_soon' => true,
+                'badge_count' => 0,
             ],
         ];
     }
 
     /**
-     * Zero-state dashboard data ahead of backend form integration in subsequent phases.
+     * Dashboard data integrating live Contact Enquiries while preserving unrelated zero-state modules.
      *
      * @return array<string, mixed>
      */
     public function getDashboardData(): array
     {
-        $publicProducts = $this->productService->getAllProducts();
+        $hasTable = Schema::hasTable('contact_enquiries');
 
+        $totalEnquiries = $hasTable ? ContactEnquiry::query()->count() : 0;
+        $newEnquiries = $hasTable
+            ? ContactEnquiry::query()->where('status', ContactEnquiry::STATUS_NEW)->count()
+            : 0;
+        $unreadEnquiries = $hasTable
+            ? ContactEnquiry::query()->whereNull('read_at')->count()
+            : 0;
+        $todayEnquiries = $hasTable
+            ? ContactEnquiry::query()->where('submitted_at', '>=', now()->startOfDay())->count()
+            : 0;
+
+        $recentEnquiries = $hasTable
+            ? ContactEnquiry::query()
+                ->orderByDesc('submitted_at')
+                ->orderByDesc('id')
+                ->limit(5)
+                ->get()
+            : collect();
+
+        $series7d = $this->buildEnquirySeries(7, $hasTable);
+        $series30d = $this->buildEnquirySeries(30, $hasTable);
+
+        $publicProducts = $this->productService->getAllProducts();
         $productInterest = array_map(fn (array $product) => [
             'name' => $product['name'],
             'slug' => $product['slug'],
@@ -102,26 +167,21 @@ class AdminDashboardService
             'percentage' => 0,
         ], $publicProducts);
 
-        $days = [];
-        for ($i = 6; $i >= 0; $i--) {
-            $date = now()->subDays($i);
-            $days[] = [
-                'label' => $date->format('D'),
-                'full_date' => $date->format('M j'),
-                'enquiries' => 0,
-                'demos' => 0,
-            ];
-        }
-
         return [
+            'enquirySummary' => [
+                'total' => $totalEnquiries,
+                'new' => $newEnquiries,
+                'unread' => $unreadEnquiries,
+                'today' => $todayEnquiries,
+            ],
             'metrics' => [
                 [
                     'key' => 'total_enquiries',
                     'label' => 'Total Enquiries',
-                    'value' => 0,
+                    'value' => $totalEnquiries,
                     'icon' => 'mail',
-                    'badge' => '0 today',
-                    'footnote' => 'Contact form capture not yet connected',
+                    'badge' => $newEnquiries . ' new',
+                    'footnote' => $unreadEnquiries . ' unread · ' . $todayEnquiries . ' received today',
                 ],
                 [
                     'key' => 'total_demo_requests',
@@ -149,22 +209,36 @@ class AdminDashboardService
                 ],
             ],
             'enquiryActivity' => [
-                'total' => 0,
-                'days' => $days,
+                'total_7d' => $series7d['total'],
+                'total_30d' => $series30d['total'],
+                'max_y_7d' => $series7d['max_y'],
+                'max_y_30d' => $series30d['max_y'],
+                'ticks_7d' => $series7d['ticks'],
+                'ticks_30d' => $series30d['ticks'],
+                'days_7d' => $series7d['points'],
+                'days_30d' => $series30d['points'],
+                'polyline_7d' => $series7d['polyline'],
+                'polyline_30d' => $series30d['polyline'],
             ],
             'productInterest' => [
                 'total' => 0,
                 'items' => $productInterest,
             ],
-            'recentEnquiries' => [],
+            'recentEnquiries' => $recentEnquiries,
             'recentDemoRequests' => [],
-            'notifications' => [],
             'quickActions' => [
                 [
-                    'title' => 'Open Public Website',
-                    'description' => 'Inspect the live FlowIQ marketing homepage in a new tab.',
+                    'title' => 'Manage Contact Enquiries',
+                    'description' => 'Triage, annotate, and export incoming business enquiries.',
+                    'icon' => 'mail',
+                    'href' => route('admin.enquiries.index'),
+                    'external' => false,
+                ],
+                [
+                    'title' => 'Open Public Contact Page',
+                    'description' => 'Inspect the live Contact submission form in a new tab.',
                     'icon' => 'external-link',
-                    'href' => route('home'),
+                    'href' => route('contact.index'),
                     'external' => true,
                 ],
                 [
@@ -172,13 +246,6 @@ class AdminDashboardService
                     'description' => 'Review the public product walkthrough request page.',
                     'icon' => 'calendar',
                     'href' => route('demo.show'),
-                    'external' => true,
-                ],
-                [
-                    'title' => 'Preview Contact Page',
-                    'description' => 'Review the public business enquiry interface.',
-                    'icon' => 'mail',
-                    'href' => route('contact.index'),
                     'external' => true,
                 ],
                 [
@@ -193,24 +260,88 @@ class AdminDashboardService
     }
 
     /**
-     * Metadata for unfinished sidebar modules marked as Coming Soon in Phase F1.
+     * Build SVG coordinate series for the Enquiry Activity chart over N days.
+     *
+     * @return array{total: int, max_y: int, ticks: list<int>, points: list<array<string, mixed>>, polyline: string}
+     */
+    protected function buildEnquirySeries(int $daysCount, bool $hasTable): array
+    {
+        $startDate = now()->subDays($daysCount - 1)->startOfDay();
+
+        $countsByDay = [];
+        if ($hasTable) {
+            $timestamps = ContactEnquiry::query()
+                ->where('submitted_at', '>=', $startDate)
+                ->pluck('submitted_at');
+
+            foreach ($timestamps as $ts) {
+                $key = Carbon::parse($ts)->format('Y-m-d');
+                $countsByDay[$key] = ($countsByDay[$key] ?? 0) + 1;
+            }
+        }
+
+        $rawDays = [];
+        $total = 0;
+        $peak = 0;
+
+        for ($i = $daysCount - 1; $i >= 0; $i--) {
+            $date = now()->subDays($i);
+            $key = $date->format('Y-m-d');
+            $count = $countsByDay[$key] ?? 0;
+            $total += $count;
+            $peak = max($peak, $count);
+
+            $rawDays[] = [
+                'date_key' => $key,
+                'label' => $daysCount <= 7 ? $date->format('D') : $date->format('M j'),
+                'full_date' => $date->format('M j, Y'),
+                'enquiries' => $count,
+            ];
+        }
+
+        $maxY = max(6, (int) ceil(max(1, $peak) / 3) * 3);
+        $ticks = [$maxY, (int) round($maxY * 2 / 3), (int) round($maxY / 3), 0];
+
+        $xStart = 58.0;
+        $xEnd = 526.0;
+        $yTop = 24.0;
+        $yBottom = 144.0;
+        $stepX = count($rawDays) > 1 ? ($xEnd - $xStart) / (count($rawDays) - 1) : 0.0;
+
+        $points = [];
+        $polyCoords = [];
+        foreach ($rawDays as $idx => $day) {
+            $cx = round($xStart + ($idx * $stepX), 1);
+            $ratio = $maxY > 0 ? ($day['enquiries'] / $maxY) : 0;
+            $cy = round($yBottom - ($ratio * ($yBottom - $yTop)), 1);
+
+            $showLabel = $daysCount <= 7 || ($idx % 5 === 0) || ($idx === count($rawDays) - 1);
+
+            $points[] = array_merge($day, [
+                'cx' => $cx,
+                'cy' => $cy,
+                'show_label' => $showLabel,
+            ]);
+            $polyCoords[] = "{$cx},{$cy}";
+        }
+
+        return [
+            'total' => $total,
+            'max_y' => $maxY,
+            'ticks' => $ticks,
+            'points' => $points,
+            'polyline' => implode(' ', $polyCoords),
+        ];
+    }
+
+    /**
+     * Metadata for unfinished sidebar modules marked as Coming Soon.
      *
      * @return array<string, mixed>|null
      */
     public function getModulePlaceholder(string $module): ?array
     {
         $modules = [
-            'enquiries' => [
-                'key' => 'enquiries',
-                'title' => 'Contact Enquiries',
-                'icon' => 'mail',
-                'summary' => 'Centralized inbox for reviewing, filtering, and responding to public Contact submissions.',
-                'planned_capabilities' => [
-                    'Structured submission storage from the public Contact page',
-                    'Read / unread triage status and internal team notes',
-                    'Search, date-range filtering, and spam protection',
-                ],
-            ],
             'demo-requests' => [
                 'key' => 'demo-requests',
                 'title' => 'Demo Requests',

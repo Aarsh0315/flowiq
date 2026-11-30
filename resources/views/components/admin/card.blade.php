@@ -2,9 +2,10 @@
     'title' => null,
     'subtitle' => null,
     'padded' => true,
+    'overflowVisible' => false,
 ])
 
-<section {{ $attributes->merge(['class' => 'rounded-2xl admin-card overflow-hidden']) }}>
+<section {{ $attributes->merge(['class' => 'rounded-2xl admin-card ' . ($overflowVisible ? 'overflow-visible' : 'overflow-hidden')]) }}>
     @if ($title || isset($headerActions))
         <div class="flex flex-wrap items-start justify-between gap-3 border-b border-[var(--admin-line)] px-5 py-4 sm:px-6">
             <div>

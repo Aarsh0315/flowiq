@@ -3,10 +3,13 @@
 namespace App\Http\Controllers\Web;
 
 use App\Http\Controllers\Controller;
+use App\Http\Requests\Web\StoreContactEnquiryRequest;
+use App\Models\ContactEnquiry;
 use App\Services\Content\CompanyContentService;
 use App\Services\Content\LandingPageContentService;
 use App\Services\Content\ProductContentService;
 use Illuminate\Contracts\View\View;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Response;
 
 class CompanyController extends Controller
@@ -57,6 +60,33 @@ class CompanyController extends Controller
             $this->sharedLayoutData(),
             $this->companyService->getContactPageData()
         ));
+    }
+
+    public function storeContact(StoreContactEnquiryRequest $request): RedirectResponse
+    {
+        $validated = $request->validated();
+
+        $enquiry = ContactEnquiry::create([
+            'full_name' => $validated['full_name'],
+            'business_email' => $validated['business_email'],
+            'company_name' => $validated['company_name'],
+            'enquiry_type' => $validated['enquiry_type'],
+            'related_product' => $validated['related_product'] ?? null,
+            'message' => $validated['message'],
+            'privacy_consent' => true,
+            'status' => ContactEnquiry::STATUS_NEW,
+            'submission_hash' => $request->submissionHash(),
+            'ip_address' => $request->ip(),
+            'user_agent' => mb_substr((string) $request->userAgent(), 0, 512),
+            'submitted_at' => now(),
+        ]);
+
+        return redirect()
+            ->to(route('contact.index') . '#flowiq-contact-form')
+            ->with('contact_submitted', [
+                'reference' => $enquiry->reference,
+                'full_name' => $enquiry->full_name,
+            ]);
     }
 
     public function legal(string $slug): View

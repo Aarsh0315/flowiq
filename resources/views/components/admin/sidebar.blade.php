@@ -35,11 +35,12 @@
                     $isActive = $activeNav === $item['key'];
                     $href = route($item['route'], $item['params'] ?? []);
                     $isComingSoon = ! empty($item['coming_soon']);
+                    $badgeCount = (int) ($item['badge_count'] ?? 0);
                 @endphp
 
                 <a
                     href="{{ $href }}"
-                    title="{{ $item['label'] }}{{ $isComingSoon ? ' (Coming Soon)' : '' }}"
+                    title="{{ $item['label'] }}{{ $isComingSoon ? ' (Coming Soon)' : ($badgeCount > 0 ? " ({$badgeCount} unread)" : '') }}"
                     @if ($isActive) aria-current="page" @endif
                     class="admin-sidebar-link group relative flex items-center justify-between gap-2.5 rounded-xl px-3 py-2.5 text-sm font-medium transition-colors {{ $isActive ? 'bg-[#222225] text-[#FFFFFF]' : 'text-[#A6A6AC] hover:bg-[#1C1C1F] hover:text-[#F5F5F5]' }}"
                 >
@@ -51,10 +52,15 @@
                     @endif
 
                     <span class="flex min-w-0 items-center gap-3">
-                        <i
-                            data-lucide="{{ $item['icon'] }}"
-                            class="h-4 w-4 shrink-0 transition-colors {{ $isActive ? 'text-[#FFB5C5]' : 'text-[#8E8E95] group-hover:text-[#FFB5C5]' }}"
-                        ></i>
+                        <span class="relative inline-flex shrink-0">
+                            <i
+                                data-lucide="{{ $item['icon'] }}"
+                                class="h-4 w-4 shrink-0 transition-colors {{ $isActive ? 'text-[#FFB5C5]' : 'text-[#8E8E95] group-hover:text-[#FFB5C5]' }}"
+                            ></i>
+                            @if (! $isComingSoon && $badgeCount > 0)
+                                <span class="absolute -right-1 -top-1 h-2 w-2 rounded-full bg-[#FFB5C5] lg:hidden" aria-hidden="true"></span>
+                            @endif
+                        </span>
                         <span class="admin-sidebar-collapsible truncate">
                             {{ $item['label'] }}
                         </span>
@@ -63,6 +69,10 @@
                     @if ($isComingSoon)
                         <span class="admin-sidebar-collapsible shrink-0 rounded-full border border-[#323238] bg-[#1B1B1E] px-2 py-0.5 text-[10px] font-semibold text-[#FFB5C5]">
                             Coming Soon
+                        </span>
+                    @elseif ($badgeCount > 0)
+                        <span class="admin-sidebar-collapsible shrink-0 rounded-full bg-[#FFB5C5] px-2 py-0.5 text-[10px] font-bold text-[#141414]">
+                            {{ $badgeCount > 99 ? '99+' : $badgeCount }}
                         </span>
                     @endif
                 </a>

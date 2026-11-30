@@ -19,14 +19,12 @@ class DashboardController extends Controller
     public function index(Request $request): View
     {
         return view('admin.dashboard', array_merge(
+            $this->dashboardService->getSharedAdminContext($request->user(), 'dashboard'),
             $this->dashboardService->getDashboardData(),
             [
                 'pageTitle' => 'Dashboard — FlowIQ Admin',
                 'pageHeading' => 'Dashboard',
                 'pageSubheading' => 'Overview of enquiries, product demo requests, and lead activity.',
-                'activeNav' => 'dashboard',
-                'sidebarItems' => $this->dashboardService->getSidebarNavigation(),
-                'adminUser' => $request->user(),
             ]
         ));
     }
@@ -40,14 +38,14 @@ class DashboardController extends Controller
 
         abort_if($moduleData === null, 404);
 
-        return view('admin.module-coming-soon', [
-            'pageTitle' => $moduleData['title'] . ' (Coming Soon) — FlowIQ Admin',
-            'pageHeading' => $moduleData['title'],
-            'pageSubheading' => $moduleData['summary'],
-            'activeNav' => $moduleData['key'],
-            'module' => $moduleData,
-            'sidebarItems' => $this->dashboardService->getSidebarNavigation(),
-            'adminUser' => $request->user(),
-        ]);
+        return view('admin.module-coming-soon', array_merge(
+            $this->dashboardService->getSharedAdminContext($request->user(), $moduleData['key']),
+            [
+                'pageTitle' => $moduleData['title'] . ' (Coming Soon) — FlowIQ Admin',
+                'pageHeading' => $moduleData['title'],
+                'pageSubheading' => $moduleData['summary'],
+                'module' => $moduleData,
+            ]
+        ));
     }
 }
